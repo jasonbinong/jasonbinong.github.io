@@ -1,0 +1,245 @@
+player_id,minutes,goals,assists,player,role_name,club,league,value_m,valued,age,ga90,score,fee_m,destination,next_minutes,next_ga
+412932,1043,9,1,Myron Boadu,Centre-Forward,VfL Bochum,L1,7.0,2025-03-27,24,0.863,88.848,0.8,PSV,,
+655012,1868,12,5,Lucas Stassin,Centre-Forward,AS Saint-Étienne,FR1,7.0,2025-03-24,20,0.819,87.119,,,,
+569389,1052,6,5,Sofiane Diop,Left Winger,OGC Nice,FR1,12.0,2024-12-10,24,0.941,86.42,,,2145,10
+583699,943,7,0,Andrej Ilic,Centre-Forward,1.FC Union Berlin,L1,2.5,2024-12-20,25,0.668,85.473,5.0,Union Berlin,2257,15
+729814,1434,11,6,Georges Mikautadze,Centre-Forward,Olympique Lyon,FR1,20.0,2025-03-24,24,1.067,81.934,31.0,Villarreal,2297,20
+550580,1959,11,3,Shuto Machino,Centre-Forward,Holstein Kiel,L1,3.5,2025-03-27,25,0.643,80.864,8.0,Mönchengladbach,1063,4
+398184,1101,10,6,Ferran Torres,Centre-Forward,FC Barcelona,ES1,28.0,2024-12-27,25,1.308,79.753,,,1975,18
+565821,1239,13,2,Mika Biereth,Centre-Forward,AS Monaco,FR1,25.0,2025-03-24,22,1.09,79.753,,,1063,4
+596153,945,3,4,Justin Njinmah,Right Winger,SV Werder Bremen,L1,7.0,2025-03-27,24,0.667,79.63,,,1955,5
+735571,950,8,1,Rodrigo Muniz,Centre-Forward,Fulham FC,GB1,20.0,2025-05-30,24,0.853,78.765,,,997,2
+455661,1620,12,2,Nick Woltemade,Centre-Forward,VfB Stuttgart,L1,17.0,2025-03-27,23,0.778,78.148,75.0,Newcastle,2004,11
+764859,1347,4,5,Williot Swedberg,Left Winger,Celta de Vigo,ES1,5.0,2024-12-27,21,0.601,76.955,,,1268,10
+776798,1237,7,2,Abdallah Sima,Left Winger,Stade Brestois 29,FR1,10.0,2024-12-10,23,0.655,75.514,4.5,Lens,711,4
+418659,2089,13,5,Amine Gouiri,Centre-Forward,Olympique Marseille,FR1,20.0,2024-12-10,25,0.775,75.021,,,1331,11
+333647,2125,18,3,Jonathan Burkardt,Centre-Forward,1.FSV Mainz 05,L1,35.0,2025-03-27,24,0.889,74.815,21.0,Frankfurt,1340,14
+550550,1063,10,3,Gonçalo Ramos,Centre-Forward,Paris Saint-Germain,FR1,45.0,2025-03-24,23,1.101,74.115,,,1309,7
+569140,2307,5,9,Lassine Sinayoko,Centre-Forward,AJ Auxerre,FR1,3.5,2024-12-10,25,0.546,73.663,,,2781,16
+578392,1590,8,6,Maximilian Beier,Centre-Forward,Borussia Dortmund,L1,25.0,2025-03-27,22,0.792,73.416,,,2037,18
+532826,2818,21,6,Mason Greenwood,Right Winger,Olympique Marseille,FR1,35.0,2024-12-10,23,0.862,73.374,,,2471,23
+584769,1371,4,8,Dwight McNeil,Left Winger,Everton FC,GB1,25.0,2025-05-30,25,0.788,73.128,,,1169,1
+585959,2591,17,4,Arnaud Kalimuendo,Centre-Forward,Stade Rennais FC,FR1,20.0,2024-12-10,23,0.729,72.716,30.0,Nott'm Forest,1509,7
+607223,2048,8,11,Rayan Cherki,Attacking Midfield,Olympique Lyon,FR1,35.0,2025-03-24,21,0.835,72.51,36.5,Man City,1786,16
+656681,1011,8,2,Victor Boniface,Centre-Forward,Bayer 04 Leverkusen,L1,45.0,2024-12-20,24,0.89,72.387,,,326,2
+746910,2486,10,12,Mohamed Amoura,Centre-Forward,VfL Wolfsburg,L1,32.0,2025-03-27,25,0.796,71.893,14.75,Wolfsburg,1928,12
+724129,1065,4,3,Matias Fernandez-Pardo,Centre-Forward,LOSC Lille,FR1,10.0,2024-12-10,20,0.592,71.481,,,2382,13
+566723,2347,12,18,Michael Olise,Right Winger,Bayern Munich,L1,80.0,2025-03-27,23,1.15,71.07,,,2320,36
+905997,1394,4,4,Pablo Durán,Centre-Forward,Celta de Vigo,ES1,3.5,2025-03-21,24,0.516,71.07,,,1425,4
+500689,2575,12,9,Evann Guessand,Right Winger,OGC Nice,FR1,25.0,2025-03-24,23,0.734,70.823,30.0,Aston Villa,916,2
+523318,1270,5,3,Anastasios Douvikas,Centre-Forward,Como 1907,IT1,8.0,2025-03-25,25,0.567,70.741,,,2278,16
+573775,2172,11,3,Hugo Duro,Centre-Forward,Valencia CF,ES1,10.0,2025-03-21,25,0.58,70.617,,,1982,10
+496094,1441,7,6,Karim Adeyemi,Right Winger,Borussia Dortmund,L1,40.0,2025-03-27,23,0.812,70.412,,,1196,11
+708265,2193,14,11,Bradley Barcola,Left Winger,Paris Saint-Germain,FR1,70.0,2025-03-24,22,1.026,70.412,,,1750,13
+559328,2307,14,3,Emmanuel Emegha,Centre-Forward,RC Strasbourg Alsace,FR1,20.0,2025-03-24,22,0.663,69.835,,,440,6
+571020,1626,15,1,Oihan Sancet,Attacking Midfield,Athletic Bilbao,ES1,60.0,2025-03-21,25,0.886,69.712,,,1804,4
+503160,2349,10,6,Paul Nebel,Attacking Midfield,1.FSV Mainz 05,L1,17.0,2025-03-27,22,0.613,69.218,,,2078,7
+1061282,1531,9,3,Assane Diao,Left Winger,Como 1907,IT1,25.0,2025-03-25,19,0.705,69.095,,,1084,3
+937941,2325,11,4,Thierno Barry,Centre-Forward,Villarreal CF,ES1,14.0,2024-12-27,22,0.581,68.807,30.0,Everton,1915,8
+349066,2774,23,6,Alexander Isak,Centre-Forward,Newcastle United,GB1,120.0,2025-05-30,25,0.941,68.724,145.0,Liverpool,702,4
+429874,1605,4,6,Ansgar Knauff,Right Winger,Eintracht Frankfurt,L1,10.0,2024-12-20,23,0.561,68.601,,,1322,6
+433177,1736,6,11,Bukayo Saka,Right Winger,Arsenal FC,GB1,150.0,2025-05-30,23,0.881,67.202,,,2226,14
+427572,2763,9,8,Zuriko Davitashvili,Left Winger,AS Saint-Étienne,FR1,10.0,2025-03-24,24,0.554,67.16,,,,
+461607,1631,9,0,Estéban Lepaul,Centre-Forward,Angers SCO,FR1,5.0,2025-03-24,25,0.497,67.16,13.5,Stade Rennais,2705,26
+598577,2356,10,13,Florian Wirtz,Attacking Midfield,Bayer 04 Leverkusen,L1,140.0,2024-12-20,22,0.879,67.037,125.0,Liverpool,2390,9
+505653,1878,10,3,Fábio Silva,Centre-Forward,UD Las Palmas,ES1,20.0,2025-03-21,22,0.623,66.955,22.5,Dortmund,805,8
+709726,2582,15,8,Hugo Ekitiké,Centre-Forward,Eintracht Frankfurt,L1,55.0,2025-03-27,22,0.802,66.914,95.0,Liverpool,1811,15
+707242,1094,3,3,Badredine Bouanani,Right Winger,OGC Nice,FR1,5.0,2024-12-10,20,0.494,66.872,15.0,Stuttgart,551,0
+636703,1245,6,5,Fermín López,Attacking Midfield,FC Barcelona,ES1,50.0,2024-12-27,22,0.795,66.543,,,1798,15
+536835,1903,8,8,Amad Diallo,Right Winger,Manchester United,GB1,45.0,2025-05-30,22,0.757,66.337,,,2346,6
+364135,2711,19,3,Moise Kean,Centre-Forward,ACF Fiorentina,IT1,40.0,2025-03-25,25,0.73,66.091,,,2041,9
+533738,2559,16,5,Jonathan David,Centre-Forward,LOSC Lille,FR1,45.0,2024-12-10,25,0.739,65.761,,,1784,10
+471055,2225,7,5,Marvin Pieringer,Centre-Forward,1. Fußballclub Heidenheim 1846,L1,5.5,2024-12-20,25,0.485,65.473,,,1655,5
+371998,2258,11,10,Vinicius Junior,Left Winger,Real Madrid,ES1,200.0,2024-12-27,24,0.837,65.391,,,2825,22
+418560,2743,22,3,Erling Haaland,Centre-Forward,Manchester City,GB1,180.0,2025-05-30,24,0.82,64.938,,,2959,35
+916920,1177,4,2,Shavy Babicka,Right Winger,FC Toulouse,FR1,3.0,2024-12-10,25,0.459,64.609,4.0,Red Star,,
+580195,1805,12,4,Jamal Musiala,Attacking Midfield,Bayern Munich,L1,140.0,2024-12-20,22,0.798,64.156,,,679,7
+626724,1953,10,6,João Pedro,Centre-Forward,Brighton & Hove Albion,GB1,50.0,2025-05-30,23,0.737,63.951,63.7,Chelsea,2674,23
+557149,1667,6,6,Kang-in Lee,Attacking Midfield,Paris Saint-Germain,FR1,30.0,2024-12-10,24,0.648,63.786,,,1522,7
+413039,3417,20,8,Bryan Mbeumo,Right Winger,Brentford FC,GB1,55.0,2025-05-30,25,0.737,63.745,75.0,Man Utd,2625,14
+568698,1904,5,4,Issa Soumaré,Left Winger,Le Havre AC,FR1,1.5,2025-03-24,24,0.425,63.663,,,2949,13
+357498,1784,10,4,Dušan Vlahović,Centre-Forward,Juventus FC,IT1,45.0,2025-03-25,25,0.706,63.457,,,970,8
+393238,1910,7,4,Zakaria Aboukhlal,Right Winger,FC Toulouse,FR1,12.0,2025-03-24,25,0.518,63.086,7.5,Torino,507,0
+405885,1097,6,1,Giacomo Raspadori,Second Striker,SSC Napoli,IT1,20.0,2025-03-25,25,0.574,62.922,22.0,Atlético,1019,6
+763182,2006,4,6,Josué Casimir,Right Winger,Le Havre AC,FR1,3.5,2024-12-10,23,0.449,62.716,,,1521,1
+470607,2179,11,5,Brennan Johnson,Right Winger,Tottenham Hotspur,GB1,40.0,2025-05-30,24,0.661,62.634,,,1723,3
+576024,2519,17,4,Julián Alvarez,Centre-Forward,Atlético de Madrid,ES1,90.0,2025-03-21,25,0.75,62.593,,,1903,12
+939964,919,2,3,Jean-Mattéo Bahoya,Left Winger,Eintracht Frankfurt,L1,9.0,2025-03-27,20,0.49,62.593,,,1330,7
+435772,2080,7,8,Charles De Ketelaere,Attacking Midfield,Atalanta BC,IT1,38.0,2024-12-18,24,0.649,62.469,,,2190,8
+429983,2603,14,4,Jørgen Strand Larsen,Centre-Forward,Wolverhampton Wanderers,GB1,30.0,2025-05-30,25,0.622,62.346,27.0,Wolves,2315,5
+914562,1732,6,8,Désiré Doué,Right Winger,Paris Saint-Germain,FR1,60.0,2025-03-24,19,0.727,61.934,,,1356,13
+464598,1531,6,2,Casper Tengstedt,Centre-Forward,Hellas Verona,IT1,7.0,2024-12-18,25,0.47,61.77,6.0,Feyenoord,,
+540664,2513,6,9,Dilane Bakwa,Right Winger,RC Strasbourg Alsace,FR1,18.0,2025-03-24,22,0.537,61.193,35.0,Nott'm Forest,657,6
+566931,2157,10,7,Xavi Simons,Attacking Midfield,RB Leipzig,L1,70.0,2025-03-27,22,0.709,60.905,65.0,Tottenham,1847,7
+576028,949,1,5,Thiago Almada,Left Winger,Olympique Lyon,FR1,25.0,2025-03-24,24,0.569,60.165,21.0,Atlético,1312,4
+627442,2398,13,5,Benjamin Sesko,Centre-Forward,RB Leipzig,L1,65.0,2025-03-27,22,0.676,60.123,76.5,Man Utd,1637,12
+552057,1875,8,3,Adam Hlozek,Centre-Forward,TSG 1899 Hoffenheim,L1,18.0,2024-12-20,22,0.528,60.041,,,37,0
+357164,2330,8,10,Rafael Leão,Left Winger,AC Milan,IT1,75.0,2024-12-18,25,0.695,59.918,,,1861,12
+546543,1118,5,3,Darwin Núñez,Centre-Forward,Liverpool FC,GB1,45.0,2025-05-30,25,0.644,59.424,53.0,Al-Hilal,,
+453870,2555,9,4,Benedict Hollerbach,Centre-Forward,1.FC Union Berlin,L1,7.5,2025-03-27,24,0.458,59.383,10.0,Mainz,884,4
+391065,2108,10,2,Hamed Traoré,Left Winger,AJ Auxerre,FR1,18.0,2024-12-10,25,0.512,59.177,,,636,4
+583189,2510,6,11,Anthony Elanga,Right Winger,Nottingham Forest,GB1,42.0,2025-05-30,23,0.61,59.053,61.4,Newcastle,1313,1
+368887,2464,9,9,Loïs Openda,Centre-Forward,RB Leipzig,L1,60.0,2024-12-20,25,0.657,58.765,,,702,1
+720518,1509,6,1,Roberto Fernández,Centre-Forward,RCD Espanyol Barcelona,ES1,4.0,2025-03-21,22,0.417,58.519,6.2,Espanyol,2387,11
+651569,1363,5,1,Daniel Mosquera,Centre-Forward,Hellas Verona,IT1,1.5,2024-12-18,25,0.396,58.477,,,585,2
+568177,3200,15,9,Cole Palmer,Attacking Midfield,Chelsea FC,GB1,120.0,2025-05-30,23,0.675,58.354,,,1965,11
+711337,2336,10,5,Evanilson,Centre-Forward,AFC Bournemouth,GB1,35.0,2025-05-30,25,0.578,58.107,,,2762,9
+572265,2363,12,2,Lorenzo Lucca,Centre-Forward,Udinese Calcio,IT1,22.0,2025-03-25,24,0.533,57.984,,,528,2
+607034,1210,3,3,Akor Adams,Centre-Forward,Sevilla FC,ES1,7.5,2025-03-21,25,0.446,57.942,,,2060,13
+538964,1145,3,3,Thijs Dallinga,Centre-Forward,Bologna Football Club 1909,IT1,12.0,2024-12-18,24,0.472,57.901,,,804,5
+568157,1950,4,8,Yéremy Pino,Right Winger,Villarreal CF,ES1,30.0,2024-12-27,22,0.554,56.584,30.0,Crystal Palace,2252,5
+670882,1784,8,4,Jamie Gittens,Left Winger,Borussia Dortmund,L1,50.0,2024-12-20,20,0.605,56.173,56.0,Chelsea,490,2
+434433,3070,11,5,Nikola Krstović,Centre-Forward,US Lecce,IT1,14.0,2025-03-25,25,0.469,56.132,25.0,Atalanta,1786,15
+776890,2240,10,5,Nicolas Jackson,Centre-Forward,Chelsea FC,GB1,50.0,2025-05-30,23,0.603,55.885,,,1004,10
+581678,2493,9,9,Jude Bellingham,Attacking Midfield,Real Madrid,ES1,180.0,2024-12-27,21,0.65,55.72,,,1918,10
+668951,1792,5,5,Matías Soulé,Right Winger,Associazione Sportiva Roma,IT1,22.0,2024-12-18,22,0.502,55.679,,,2162,11
+502670,2107,9,6,Khvicha Kvaratskhelia,Left Winger,Paris Saint-Germain,FR1,80.0,2025-03-24,24,0.641,55.514,,,1482,12
+505674,1139,3,2,Sergio Camello,Centre-Forward,Rayo Vallecano,ES1,3.5,2024-12-27,24,0.395,55.226,,,818,6
+861410,1249,3,5,Arda Güler,Attacking Midfield,Real Madrid,ES1,45.0,2024-12-27,20,0.576,55.103,,,2027,13
+548111,2608,7,10,Álex Baena,Left Winger,Villarreal CF,ES1,50.0,2024-12-27,23,0.587,55.021,42.0,Atlético,1572,5
+745200,2408,5,10,Maghnes Akliouche,Right Winger,AS Monaco,FR1,40.0,2024-12-10,23,0.561,54.856,,,2410,13
+405397,2662,11,2,Keito Nakamura,Left Winger,Stade Reims,FR1,10.0,2025-03-24,24,0.44,54.774,,,,
+743386,1586,5,4,Malick Fofana,Left Winger,Olympique Lyon,FR1,25.0,2024-12-10,20,0.511,54.691,,,754,3
+617081,2760,8,5,Diego López,Right Winger,Valencia CF,ES1,10.0,2024-12-27,23,0.424,53.621,,,1763,5
+365108,2151,8,4,Dan Ndoye,Right Winger,Bologna Football Club 1909,IT1,25.0,2024-12-18,24,0.502,53.539,42.0,Nott'm Forest,1176,2
+807689,1514,5,1,Frank Magri,Centre-Forward,FC Toulouse,FR1,2.5,2024-12-10,25,0.357,53.498,,,1264,6
+569366,1851,6,5,Enzo Millot,Attacking Midfield,VfB Stuttgart,L1,35.0,2025-03-27,22,0.535,53.21,30.0,Al-Ahli,,
+892929,1570,4,3,Hugo Álvarez,Left Winger,Celta de Vigo,ES1,7.5,2024-12-27,21,0.401,52.757,,,1337,6
+473050,2301,11,2,Kevin Schade,Left Winger,Brentford FC,GB1,30.0,2025-05-30,23,0.508,52.551,,,2758,12
+628366,1958,5,5,Lucas Beltrán,Centre-Forward,ACF Fiorentina,IT1,18.0,2024-12-18,24,0.46,52.551,,,1366,3
+309400,1875,9,3,Kai Havertz,Centre-Forward,Arsenal FC,GB1,65.0,2025-05-30,25,0.576,52.346,,,583,5
+743591,1772,1,10,Savinho,Left Winger,Manchester City,GB1,50.0,2025-05-30,21,0.559,51.852,,,821,3
+585700,2265,5,4,Juan Cruz,Left Winger,CD Leganés,ES1,4.0,2024-12-27,25,0.358,51.605,,,,
+580657,1285,3,3,Osame Sahraoui,Left Winger,LOSC Lille,FR1,12.0,2024-12-10,23,0.42,51.564,,,495,3
+823231,2011,7,4,Dango Ouattara,Right Winger,AFC Bournemouth,GB1,28.0,2025-05-30,23,0.492,51.523,42.8,Brentford,2282,15
+849520,2302,8,5,Santiago Castro,Centre-Forward,Bologna Football Club 1909,IT1,35.0,2025-03-25,20,0.508,50.905,,,2365,10
+539134,1566,6,1,Daniel Maldini,Attacking Midfield,Atalanta BC,IT1,10.0,2025-03-25,23,0.402,50.453,,,952,3
+297583,1271,3,2,Woo-yeong Jeong,Attacking Midfield,1.FC Union Berlin,L1,4.0,2024-12-20,25,0.354,50.165,4.0,Union Berlin,1193,5
+429014,2824,7,10,Morgan Gibbs-White,Attacking Midfield,Nottingham Forest,GB1,50.0,2025-05-30,25,0.542,50.123,,,3113,19
+948294,2695,6,9,Nico Paz,Attacking Midfield,Como 1907,IT1,35.0,2025-03-25,20,0.501,50.041,,,2886,19
+1012534,1844,6,4,Yankuba Minteh,Right Winger,Brighton & Hove Albion,GB1,30.0,2025-05-30,20,0.488,49.959,,,2401,7
+503743,3131,8,11,Morgan Rogers,Attacking Midfield,Aston Villa,GB1,55.0,2025-05-30,22,0.546,49.918,,,3285,17
+579928,2124,6,4,Sebastian Nanasi,Left Winger,RC Strasbourg Alsace,FR1,15.0,2024-12-10,23,0.424,49.877,,,1047,9
+486049,1514,3,6,Jérémy Doku,Left Winger,Manchester City,GB1,50.0,2025-05-30,23,0.535,49.547,,,1786,12
+412363,1938,6,6,Rodrygo,Right Winger,Real Madrid,ES1,100.0,2024-12-27,24,0.557,49.095,,,676,5
+432092,3145,10,3,Roberto Piccoli,Centre-Forward,Cagliari Calcio,IT1,8.0,2025-03-25,24,0.372,48.272,12.5,Cagliari,1664,5
+943837,1237,4,2,Vitor Roque,Centre-Forward,Real Betis Balompié,ES1,20.0,2024-12-27,20,0.437,47.942,,,,
+652275,1766,5,3,Hákon Arnar Haraldsson,Attacking Midfield,LOSC Lille,FR1,15.0,2025-03-24,22,0.408,47.86,,,2477,11
+1124005,2504,4,6,Christantus Uche,Centre-Forward,Getafe CF,ES1,8.0,2025-03-21,22,0.359,47.695,,,429,3
+624942,2346,4,5,Raúl Moro,Left Winger,Real Valladolid CF,ES1,5.0,2024-12-27,22,0.345,47.284,11.0,Ajax,623,2
+676411,932,1,2,Dailon Livramento,Centre-Forward,Hellas Verona,IT1,0.8,2024-12-18,24,0.29,46.872,,,,
+503987,2047,7,4,Noni Madueke,Right Winger,Chelsea FC,GB1,40.0,2025-05-30,23,0.484,46.79,56.0,Arsenal,1217,4
+810895,1750,6,3,Eliesse Ben Seghir,Left Winger,AS Monaco,FR1,30.0,2024-12-10,20,0.463,46.79,32.0,Leverkusen,289,0
+487474,1338,3,4,Francisco Conceição,Right Winger,Juventus FC,IT1,36.0,2024-12-18,22,0.471,46.749,32.0,Juventus,2098,8
+855015,1008,1,3,Farès Chaïbi,Attacking Midfield,Eintracht Frankfurt,L1,9.0,2025-03-27,22,0.357,46.749,,,1797,11
+671594,1319,3,2,Kamory Doumbia,Attacking Midfield,Stade Brestois 29,FR1,5.0,2024-12-10,22,0.341,46.708,,,1766,9
+610849,2616,12,2,Liam Delap,Centre-Forward,Ipswich Town,GB1,40.0,2025-05-30,22,0.482,46.502,35.5,Chelsea,1101,2
+659518,1782,4,3,Félix Lemaréchal,Attacking Midfield,RC Strasbourg Alsace,FR1,7.0,2025-03-24,21,0.354,46.502,,,555,2
+602105,1500,5,2,Antony,Right Winger,Real Betis Balompié,ES1,20.0,2024-12-16,25,0.42,46.214,22.0,Real Betis,2460,14
+583255,3210,11,6,Antoine Semenyo,Right Winger,AFC Bournemouth,GB1,40.0,2025-05-30,25,0.477,46.214,,,3205,21
+501709,932,2,1,Theo Bair,Centre-Forward,AJ Auxerre,FR1,1.8,2024-12-10,25,0.29,46.132,,,8,0
+983989,1514,5,2,Facundo Buonanotte,Attacking Midfield,Leicester City,GB1,20.0,2025-05-30,20,0.416,45.638,,,81,0
+616344,1893,6,2,Tiago Tomás,Right Winger,VfL Wolfsburg,L1,12.0,2025-03-27,22,0.38,45.226,13.0,Stuttgart,1013,8
+600041,922,0,3,Mattia Felici,Left Winger,Cagliari Calcio,IT1,3.0,2025-03-25,24,0.293,44.733,,,408,3
+463613,2342,5,4,Yann Gboho,Left Winger,FC Toulouse,FR1,8.0,2025-03-24,24,0.346,44.527,,,2610,11
+340322,1363,2,4,Nathan Tella,Right Winger,Bayer 04 Leverkusen,L1,18.0,2024-12-20,25,0.396,43.909,,,870,7
+670847,1636,3,4,Mohamed-Ali Cho,Right Winger,OGC Nice,FR1,15.0,2025-03-24,21,0.385,43.539,,,1681,7
+538977,1666,5,3,Georginio Rutter,Centre-Forward,Brighton & Hove Albion,GB1,32.0,2025-05-30,23,0.432,43.086,,,1791,7
+633668,1010,3,1,Giovanni Fabbian,Attacking Midfield,Bologna Football Club 1909,IT1,13.0,2024-12-18,22,0.356,42.963,,,1168,2
+659543,2788,9,2,Matthis Abline,Centre-Forward,FC Nantes,FR1,12.0,2025-03-24,22,0.355,42.922,,,2497,11
+487843,2240,6,2,Lorenzo Colombo,Centre-Forward,FC Empoli,IT1,6.0,2024-12-18,23,0.321,42.881,,,2346,9
+538918,2344,8,1,Sebastiano Esposito,Second Striker,FC Empoli,IT1,10.0,2025-03-25,22,0.346,42.387,,,2702,12
+628498,2178,3,4,Jofre Carreras,Right Winger,RCD Espanyol Barcelona,ES1,4.0,2024-12-27,23,0.289,42.387,,,921,1
+655488,2299,8,4,Gabriel Martinelli,Left Winger,Arsenal FC,GB1,55.0,2025-05-30,23,0.47,41.852,,,1073,5
+401173,1765,3,5,Jadon Sancho,Left Winger,Chelsea FC,GB1,28.0,2025-05-30,25,0.408,41.728,,,873,2
+694928,1560,3,4,Samuel Lino,Left Winger,Atlético de Madrid,ES1,25.0,2024-12-27,25,0.404,41.728,22.0,Flamengo,,
+894914,1556,3,4,Antonio Nusa,Left Winger,RB Leipzig,L1,28.0,2024-12-20,20,0.405,41.152,,,2040,7
+586853,1334,2,3,Vitinha,Centre-Forward,Genoa CFC,IT1,10.0,2025-03-25,25,0.337,40.947,,,2242,7
+462250,1123,3,2,João Félix,Second Striker,AC Milan,IT1,25.0,2025-03-25,25,0.401,40.864,35.0,Al-Nassr,,
+845654,2409,7,5,Kenan Yıldız,Left Winger,Juventus FC,IT1,45.0,2024-12-18,20,0.448,40.7,,,2844,17
+491296,1407,2,3,Anass Zaroury,Left Winger,RC Lens,FR1,8.0,2024-12-10,24,0.32,40.494,,,,
+660867,1165,2,3,Julio Enciso,Attacking Midfield,Ipswich Town,GB1,22.0,2025-05-30,21,0.386,40.412,9.5,R. Strasbourg,1893,9
+674806,1940,4,2,Santiago Pierotti,Right Winger,US Lecce,IT1,4.0,2025-03-25,24,0.278,40.37,,,2616,3
+406973,1385,1,3,Moritz Broschinski,Centre-Forward,VfL Bochum,L1,2.5,2024-12-20,24,0.26,40.247,1.8,Basel,,
+618813,1335,2,2,Carlos Martín,Left Winger,Deportivo Alavés,ES1,3.0,2025-03-21,23,0.27,40.123,,,452,0
+533295,1782,3,4,Patrick Wimmer,Right Winger,VfL Wolfsburg,L1,15.0,2025-03-27,24,0.354,40.082,,,1634,7
+713644,1852,1,6,Bryan Zaragoza,Left Winger,CA Osasuna,ES1,12.0,2024-12-27,23,0.34,39.753,,,1270,3
+540941,2930,2,11,Mikkel Damsgaard,Attacking Midfield,Brentford FC,GB1,28.0,2025-05-30,24,0.399,39.712,,,2058,8
+451276,2497,6,7,Dominik Szoboszlai,Attacking Midfield,Liverpool FC,GB1,80.0,2025-05-30,24,0.469,39.671,,,3233,13
+961022,1287,3,2,Benja Domínguez,Left Winger,Bologna Football Club 1909,IT1,15.0,2025-03-25,21,0.35,39.506,,,542,3
+386455,947,1,2,Riccardo Sottil,Left Winger,AC Milan,IT1,6.0,2024-12-18,25,0.285,39.424,,,1072,3
+852727,1190,3,0,Diego García,Centre-Forward,CD Leganés,ES1,1.5,2024-12-27,25,0.227,38.601,,,,
+400489,1068,4,0,Eljif Elmas,Attacking Midfield,Torino FC,IT1,14.0,2025-03-25,25,0.337,38.56,,,1783,4
+834752,1278,1,3,Unai Gómez,Attacking Midfield,Athletic Bilbao,ES1,6.0,2025-03-21,22,0.282,38.56,,,933,2
+709187,1998,5,5,Nico Williams,Left Winger,Athletic Bilbao,ES1,70.0,2024-12-27,22,0.45,38.436,,,1689,10
+749552,1649,1,4,Alieu Fadera,Left Winger,Como 1907,IT1,5.0,2024-12-18,23,0.273,38.354,,,976,4
+955070,1054,3,1,Ernest Nuamah,Right Winger,Olympique Lyon,FR1,15.0,2024-12-10,21,0.342,38.354,,,32,0
+406635,1781,7,2,Phil Foden,Attacking Midfield,Manchester City,GB1,100.0,2025-05-30,25,0.455,37.86,,,2085,12
+503733,2446,6,6,Anthony Gordon,Left Winger,Newcastle United,GB1,65.0,2025-05-30,24,0.442,37.654,,,1814,8
+392765,2060,6,3,Emile Smith Rowe,Attacking Midfield,Fulham FC,GB1,30.0,2025-05-30,24,0.393,37.284,,,1928,3
+742201,1941,2,6,Giuliano Simeone,Right Winger,Atlético de Madrid,ES1,25.0,2025-03-21,22,0.371,37.119,,,2110,10
+827734,2546,6,4,Ange-Yoan Bonny,Centre-Forward,Parma Calcio 1913,IT1,20.0,2024-12-18,21,0.353,36.708,23.0,Inter,1130,11
+480883,1719,1,3,Miguel de la Fuente,Centre-Forward,CD Leganés,ES1,2.0,2024-12-27,25,0.209,36.502,,,,
+847279,1642,4,1,Oumar Diakité,Centre-Forward,Stade Reims,FR1,7.0,2025-03-24,21,0.274,36.42,,,,
+748382,1921,4,1,Amin Sarr,Centre-Forward,Hellas Verona,IT1,4.0,2024-12-18,24,0.234,36.049,3.5,Hellas Verona,1086,1
+645774,1194,0,4,Eren Dinkçi,Right Winger,SC Freiburg,L1,12.0,2024-12-20,23,0.302,36.008,,,1381,6
+340376,1358,4,0,Abel Ruiz,Centre-Forward,Girona FC,ES1,6.0,2025-03-21,25,0.265,35.967,,,178,0
+431755,2391,7,4,Dejan Kulusevski,Attacking Midfield,Tottenham Hotspur,GB1,50.0,2025-05-30,25,0.414,35.72,,,,
+789252,1312,1,3,Bence Dárdai,Attacking Midfield,VfL Wolfsburg,L1,9.0,2025-03-27,19,0.274,35.226,,,34,0
+801734,1166,2,3,Mathys Tel,Centre-Forward,Tottenham Hotspur,GB1,35.0,2025-05-30,20,0.386,35.062,35.0,Tottenham,1342,5
+907813,1236,1,2,Pablo Marín,Attacking Midfield,Real Sociedad,ES1,3.0,2025-03-21,21,0.218,34.938,,,1494,1
+346853,2846,5,5,Romano Schmid,Attacking Midfield,SV Werder Bremen,L1,15.0,2024-12-20,25,0.316,34.897,,,2993,12
+503866,956,2,1,Albert Grønbaek,Attacking Midfield,Southampton FC,GB1,11.0,2025-05-30,24,0.282,34.774,,,596,3
+623521,1391,3,0,Juanmi Latasa,Centre-Forward,Real Valladolid CF,ES1,2.5,2024-12-27,24,0.194,34.774,,,,
+537382,1734,3,3,Bryan Gil,Left Winger,Girona FC,ES1,15.0,2024-12-27,24,0.311,34.609,6.0,Girona,1587,3
+618425,1461,3,0,Tanguy Coulibaly,Right Winger,Montpellier HSC,FR1,1.8,2024-12-10,24,0.185,34.609,,,,
+407098,1123,0,3,Jakub Kamiński,Left Winger,VfL Wolfsburg,L1,6.0,2024-12-20,22,0.24,34.527,,,3023,12
+1028162,933,0,2,Antoine Joujou,Left Winger,Le Havre AC,FR1,2.5,2024-12-10,22,0.193,34.486,,,,
+535469,1296,0,3,Valentin Mihăilă,Left Winger,Parma Calcio 1913,IT1,3.0,2024-12-18,25,0.208,34.362,1.95,C. Rizespor,,
+559794,1170,0,4,Jack Clarke,Left Winger,Ipswich Town,GB1,15.0,2025-05-30,24,0.308,34.321,,,,
+452477,1554,2,2,Junior Adamu,Centre-Forward,SC Freiburg,L1,6.0,2024-12-20,23,0.232,33.663,,,449,2
+613393,2332,3,3,Gaetano Oristanio,Attacking Midfield,Venezia FC,IT1,6.5,2024-12-18,22,0.232,33.251,,,858,1
+623570,2440,9,0,Iliman Ndiaye,Right Winger,Everton FC,GB1,22.0,2025-05-30,25,0.332,33.21,,,2789,9
+487465,2269,4,6,Pedro Neto,Right Winger,Chelsea FC,GB1,50.0,2025-05-30,25,0.397,33.128,,,2643,11
+666547,1613,2,2,Zito Luvumbo,Right Winger,Cagliari Calcio,IT1,5.5,2025-03-25,23,0.223,32.922,,,830,2
+314678,1382,4,2,Brahim Díaz,Right Winger,Real Madrid,ES1,45.0,2025-03-21,25,0.391,32.922,,,1252,9
+300532,1106,1,1,Pontus Almqvist,Right Winger,Parma Calcio 1913,IT1,2.5,2024-12-18,25,0.163,32.181,,,452,1
+1033005,1008,1,1,Coba da Costa,Left Winger,Getafe CF,ES1,3.0,2025-03-21,22,0.179,32.058,,,339,0
+834744,1021,0,1,Antoniu Roca,Right Winger,RCD Espanyol Barcelona,ES1,1.5,2025-03-21,22,0.088,31.399,,,280,0
+904662,1043,0,1,Louis Mouton,Attacking Midfield,AS Saint-Étienne,FR1,0.8,2024-12-10,22,0.086,31.317,,,1905,3
+660438,937,3,0,Orri Óskarsson,Centre-Forward,Real Sociedad,ES1,18.0,2025-03-21,20,0.288,31.235,,,830,9
+687609,2171,4,2,Isaac Romero,Centre-Forward,Sevilla FC,ES1,10.0,2025-03-21,25,0.249,31.152,,,1490,6
+616369,1258,1,3,Ander Barrenetxea,Left Winger,Real Sociedad,ES1,18.0,2025-03-21,23,0.286,30.947,,,1769,8
+1190411,1120,2,1,Jesús Rodríguez,Left Winger,Real Betis Balompié,ES1,10.0,2025-03-21,19,0.241,30.864,22.5,Como,1735,11
+592979,2849,6,1,Himad Abdelli,Attacking Midfield,Angers SCO,FR1,7.0,2025-03-24,25,0.221,30.658,,,1081,2
+550106,1430,3,0,Matteo Cancellieri,Right Winger,Parma Calcio 1913,IT1,5.0,2024-12-18,23,0.189,30.576,,,1731,6
+392768,2205,5,3,Callum Hudson-Odoi,Left Winger,Nottingham Forest,GB1,25.0,2025-05-30,24,0.327,30.494,,,1848,7
+658536,1093,2,2,Simon Adingra,Left Winger,Brighton & Hove Albion,GB1,28.0,2025-05-30,23,0.329,30.206,24.4,Sunderland,1520,7
+639733,1134,1,1,Peque Fernández,Second Striker,Sevilla FC,ES1,3.5,2025-03-21,22,0.159,30.165,,,978,3
+634131,2983,5,4,Aimar Oroz,Attacking Midfield,CA Osasuna,ES1,15.0,2024-12-27,23,0.272,29.424,,,2154,2
+672803,1087,1,0,Bertuğ Yıldırım,Centre-Forward,Getafe CF,ES1,2.5,2025-03-21,22,0.083,29.3,,,2,0
+434990,1037,0,1,Álex Sola,Right Winger,Getafe CF,ES1,3.0,2024-12-27,25,0.087,28.889,,,12,0
+888493,1123,1,0,Alejo Veliz,Centre-Forward,RCD Espanyol Barcelona,ES1,2.8,2025-03-21,21,0.08,28.889,,,,
+462823,2228,4,3,Gustav Isaksen,Right Winger,Società Sportiva Lazio S.p.A.,IT1,20.0,2025-03-25,24,0.283,28.642,,,1598,6
+435648,1394,3,2,Joshua Zirkzee,Centre-Forward,Manchester United,GB1,30.0,2025-05-30,24,0.323,28.354,,,609,3
+724520,1995,2,3,Abde Ezzalzouli,Left Winger,Real Betis Balompié,ES1,12.0,2025-03-21,23,0.226,27.078,,,2255,19
+375382,1988,0,4,André Almeida,Attacking Midfield,Valencia CF,ES1,8.0,2025-03-21,25,0.181,26.667,,,1016,2
+857818,1402,3,1,Yáser Asprilla,Right Winger,Girona FC,ES1,18.0,2024-12-27,21,0.257,26.626,,,605,1
+518505,1677,2,3,Jamie Leweling,Right Winger,VfB Stuttgart,L1,20.0,2024-12-20,24,0.268,25.761,,,2379,16
+811779,2196,6,2,Alejandro Garnacho,Left Winger,Manchester United,GB1,45.0,2025-05-30,20,0.328,24.856,46.2,Chelsea,1268,5
+563137,1286,1,0,Robert Navarro,Right Winger,RCD Mallorca,ES1,6.0,2024-12-27,23,0.07,23.868,,,1293,7
+528833,1149,2,1,Lazar Samardžić,Attacking Midfield,Atalanta BC,IT1,20.0,2024-12-18,23,0.235,23.745,16.6,Atalanta,1022,4
+540333,2097,0,1,Tomas Suslov,Attacking Midfield,Hellas Verona,IT1,6.0,2024-12-18,22,0.043,23.58,,,445,0
+746695,1406,1,1,Kamaldeen Sulemana,Left Winger,Southampton FC,GB1,13.0,2025-05-30,23,0.128,20.782,17.5,Atalanta,1002,3
+533662,1433,2,0,Cameron Archer,Centre-Forward,Southampton FC,GB1,12.0,2025-05-30,23,0.126,20.741,,,,
+324278,1609,2,1,Christoph Baumgartner,Attacking Midfield,RB Leipzig,L1,15.0,2025-03-27,25,0.168,20.494,,,2793,22
+608832,967,0,1,Merlin Röhl,Attacking Midfield,SC Freiburg,L1,12.0,2024-12-20,22,0.093,20.453,,,743,1
+733576,2728,6,1,Alberto Moleiro,Left Winger,UD Las Palmas,ES1,25.0,2024-12-27,21,0.231,20.123,16.0,Villarreal,2491,16
+543499,2603,5,3,Mohammed Kudus,Right Winger,West Ham United,GB1,45.0,2025-05-30,24,0.277,19.095,63.8,Tottenham,1546,8
+741238,2593,3,2,Omari Hutchinson,Attacking Midfield,Ipswich Town,GB1,22.0,2025-05-30,21,0.174,17.078,43.4,Nott'm Forest,1684,8
+654982,2197,2,3,Bilal El Khannouss,Attacking Midfield,Leicester City,GB1,28.0,2025-05-30,21,0.205,16.667,,,1635,9
+610442,2014,4,1,Rasmus Højlund,Centre-Forward,Manchester United,GB1,35.0,2025-05-30,22,0.223,16.049,,,2762,18
+513245,1241,0,1,Jesper Lindstrøm,Right Winger,Everton FC,GB1,18.0,2025-05-30,25,0.073,15.391,,,374,0
+866655,1874,2,1,Tyler Dibling,Right Winger,Southampton FC,GB1,25.0,2025-05-30,19,0.144,14.074,40.5,Everton,350,0
+926952,2685,3,1,Patrick Dorgu,Left Winger,Manchester United,GB1,25.0,2025-05-30,20,0.134,13.786,,,1445,8
+405398,2381,5,0,Takefusa Kubo,Right Winger,Real Sociedad,ES1,40.0,2024-12-27,23,0.189,12.222,,,1509,6
