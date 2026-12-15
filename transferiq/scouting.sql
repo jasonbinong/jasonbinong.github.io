@@ -3,7 +3,7 @@ WITH matches AS (
  SELECT a.player_id, a.player_club_id, a.date AS played, a.game_id,
         g.competition_id, CAST(g.season AS INT64) AS yr,
         a.minutes_played AS mins, a.goals, a.assists
- FROM transferiq.appearances a JOIN transferiq.games g ON a.game_id=g.game_id
+ FROM transferiq.appearances a JOIN transferiq.games g ON a.game_id=CAST(g.game_id AS INT64)
  WHERE g.competition_id IN ('GB1','FR1','IT1','ES1','L1')
  AND CAST(g.season AS INT64) IN (2024,2025) AND a.minutes_played>0
 ), latest AS (
@@ -25,7 +25,7 @@ WITH matches AS (
  (EXTRACT(MONTH FROM p.date_of_birth)=6 AND EXTRACT(DAY FROM p.date_of_birth)>1) THEN 1 ELSE 0 END AS age,
  90.0*(t.goals+t.assists)/t.minutes AS ga90
  FROM totals t JOIN latest l USING(player_id) JOIN prices v USING(player_id)
- JOIN transferiq.players p USING(player_id) JOIN transferiq.clubs c ON c.club_id=l.player_club_id
+ JOIN transferiq.players p USING(player_id) JOIN transferiq.clubs c ON CAST(c.club_id AS INT64)=l.player_club_id
  WHERE p.sub_position IN ('Centre-Forward','Left Winger','Right Winger','Second Striker','Attacking Midfield')
  AND v.value_m>0
 ), ranked AS (

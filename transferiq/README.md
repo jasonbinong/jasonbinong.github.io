@@ -14,7 +14,9 @@ Download [the DuckDB source](https://pub-e682421888d945d684bcae8890b0ec20.r2.dev
     python build.py path/to/transfermarkt-datasets.duckdb
     python workbook.py
 
-The web page uses a local DuckDB execution of scouting.sql translated from GoogleSQL with SQLGlot. To run in BigQuery, use export.py with the same source path, load the six Parquet files as same-named tables into a dataset called transferiq in the active project, and run scouting.sql. Compare by player_id allowing for three-decimal rounding. The cloud run is pending account access.
+The web page uses a static DuckDB export of scouting.sql translated from GoogleSQL with SQLGlot. On December 14, 2026, the BigQuery Sandbox view reproduced the published totals across six tables. There were 244 rows and 244 distinct players, 138 within the €20m ceiling, 32 with positive fees and 11 over budget. These are aggregate checks.
+
+To reproduce in BigQuery, run export.py with the same source path and load the six Parquet files as same-named tables in a dataset called transferiq. Prefix scouting.sql with `CREATE VIEW transferiq.scouting_board AS` and run it. Then run validation.sql.
 
 Open TransferIQ.twbx in Tableau Desktop. The hand-authored workbook includes two scatterplots with the player CSV. XML and archive structure checked, Tableau rendering unverified. The published web dashboard uses JavaScript. To rebuild in Tableau use player on Detail, value_m on Columns and ga90 or fee_m on Rows. Filter null fees in the second view.
 
