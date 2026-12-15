@@ -1,7 +1,11 @@
 name: Refresh Big Five scores
 on:
   schedule:
-    - cron: '31 7 * * *'
+    - cron: '31 */4 * * *'
+  push:
+    paths:
+      - transferiq/results.py
+      - .github/workflows/results.yml
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,9 +19,9 @@ jobs:
       - run: python3 transferiq/results.py
       - name: Publish changed results only
         run: |
-          git diff --quiet -- transferiq/results.json && exit 0
+          git diff --quiet -- transferiq/season.json && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add transferiq/results.json
+          git add transferiq/season.json
           git commit -m "Refresh football results"
           git push origin HEAD:main

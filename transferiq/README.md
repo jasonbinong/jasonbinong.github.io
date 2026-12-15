@@ -5,7 +5,7 @@
 
 Run `python directory.py path/to/transfermarkt-datasets.duckdb` with the July 2026 archive below. The 2025–26 directory combines appearances, matchday squads and players whose last season is 2025 at one of the 96 participating clubs. Coverage depends on upstream records. The club filter limits playing totals to that club. Values end June 12, 2026 or earlier. This archive no longer receives updates.
 
-The GitHub Actions workflow checks [Football-Data](https://www.football-data.co.uk/data.php) daily at 07:31 UTC for 2026–27 completed matches and commits only changed results. The page reads the latest main-branch JSON with a bundled fallback. This feed does not change player records. Change the season paths before 2027–28.
+The GitHub Actions workflow checks [Football-Data](https://www.football-data.co.uk/data.php) every four hours at minute 31 UTC. It saves all completed league matches when scores change or once per UTC day. The source season advances each July. Until all five leagues have reported results the previous season remains visible with its original date. The page uses the newer of the main-branch and bundled snapshots. This feed does not change player records.
 
 ## June 2025 scouting study
 

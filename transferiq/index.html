@@ -1,8 +1,13 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TransferIQ • Big Five player directory</title>
+<title>TransferIQ • Big Five results and player directory</title>
 <link rel="stylesheet" href="directory.css">
 <header><a class="logo" href="./">↗ Transfer<span>IQ</span></a><nav><a href="study.html">€20m study</a><a href="https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard">Tableau ↗</a><a href="../">Portfolio</a></nav></header>
-<main><div class="hero"><div><small>Europe &nbsp; / &nbsp; 2025–26 season</small><h1>Player directory</h1><p>3,582 players across 96 clubs. Select a player to explore their season and market history.</p></div>
+<main><section id="scores"><div class="line"><small id="season">Big Five · Full time</small><a href="#directory">Player directory ↓</a></div>
+<h1>Match results</h1><p id="fresh" aria-live="polite">Checking results…</p>
+<div class="tabs" id="competitions"></div>
+<div class="line"><label>Find a team<input type="search" id="team" placeholder="Search home or away"></label><b id="total"></b></div>
+<div id="fixtures"></div><div class="line"><button id="older">Show more matches</button><a href="https://www.football-data.co.uk/data.php">Football-Data ↗</a></div></section>
+<div id="directory" class="hero"><div><small>Player archive &nbsp; / &nbsp; 2025–26 season</small><h2>Player directory</h2><p>3,582 players across 96 clubs. Select a player to explore their season and market history.</p></div>
 <div class="pitch" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <div id="leagues" class="tabs"></div>
 <form id="filters"><label>Search<input type="search" id="find" placeholder="Player, club or country" autocomplete="off"></label>
@@ -11,6 +16,13 @@
 <div class="layout"><section><div class="line"><b id="count" aria-live="polite">Loading players…</b><small>Season totals</small></div>
 <div id="rows"></div><div class="line"><button id="prev">← Prev</button><span id="page"></span><button id="next">Next →</button></div></section>
 <aside id="profile" aria-live="polite"></aside></div>
-<section id="scores"><small>Separate match feed &nbsp; / &nbsp; 2026–27</small><h2>Recent results</h2><div id="matches"></div></section>
 <footer><details><summary>Coverage and sources</summary><p>The <a href="https://github.com/dcaribou/transfermarkt-datasets">Transfermarkt archive</a> stops in July 2026. Players appear through league match records, named lineups including unused substitutes, or 2025–26 player records attached to participating clubs. Club lists can include players who moved during the season. Age is at June 30, 2026. Missing appearances can reflect incomplete records. Starts come from lineups. Apps require positive minutes.</p><p>Valuation and transfer histories begin July 2023. Latest valuations vary by player and end June 12, 2026 at the latest. Transfer fees may include loans. Zero recorded fees may reflect moves without a reported payment. Market estimates are distinct from fees. <a href="https://www.football-data.co.uk/data.php">Football-Data</a> supplies the separate results feed. Dates indicate matches played.</p></details><p>Jason Binong &nbsp; / &nbsp; <a href="https://github.com/jasonbinong/jasonbinong.github.io/tree/main/transferiq">Source & methodology ↗</a></p></footer></main>
-<script src="directory.js"></script></html>
+<style>
+#scores .line{padding:12px 0}#scores .tabs{margin-top:20px}#team{max-width:360px}
+#fixtures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px}
+.fixture{padding:13px;background:#1c3029;border-radius:9px;text-align:center}
+.fixture div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:8px}
+.fixture span:first-child{text-align:right}.fixture span:last-child{text-align:left}.fixture b{background:#0f1b18;padding:4px 9px;border-radius:5px;color:#c0fa79}
+.fixture small{color:#b8cfc6;letter-spacing:.4px}#fresh.stale{color:#ffd493}
+</style>
+<script src="directory.js?v=season2"></script></html>

@@ -22,7 +22,7 @@ function board(){
  const k=['value','minutes','goals','assists','name','age'][$('order').selectedIndex]
  rows.sort((a,b)=>(k==='name'?0:k==='age'?(a.age??999)-(b.age??999):(b[k]??-1)-(a[k]??-1))||a.name.localeCompare(b.name))
  const visible=rows.slice(page*10,page*10+10),p=visible.find(x=>x.id===id)||visible[0]
- $('count').textContent=rows.length.toLocaleString('en-US')+' players'
+ $('count').textContent=rows.length.toLocaleString('en-US')+(rows.length===1?' player':' players')
  $('rows').innerHTML=p?`<div class="row labels"><span>Player / club</span><span>Min</span><span>G</span><span>A</span><span>Value</span></div>`+visible.map(x=>`<button data-player="${x.id}" class="row ${x===p?'picked':''}" aria-pressed="${x===p}"><span><b>${clean(x.name)}</b><em>${clean(x.clubs)} · ${clean(x.role||x.pos)}</em></span><span>${x.minutes}</span><span>${x.goals}</span><span>${x.assists}</span><b>${eur(x.value)}</b></button>`).join(''):'<p class="line">No matching players. Try a different filter.</p>'
  $('prev').disabled=!page
  $('next').disabled=(page+1)*10>=rows.length
@@ -45,14 +45,25 @@ function report(p){
  <small>Transfers · Jul 2023 – Jun 2026</small>${p.moves.map(([d,a,b,f])=>`<div class="entry">${clean(a||'Unknown')} → ${clean(b||'Unknown')}<span>${d} · ${f===null?'Fee unavailable':eur(f)+' recorded'}</span></div>`).join('')||'<p>No moves recorded.</p>'}
  <br>${p.url?`<a href="${p.url}" target="_blank" rel="noopener">Transfermarkt profile ↗</a>`:''}<button id="back">↑ Back to players</button>`
 }
+let competition='',limit=9
 function scores(){
- $('matches').innerHTML=Object.entries(results).filter(([k])=>!league||league===k).map(([k,g])=>`<div><h3>${leagues[k]}</h3>${g.slice(0,league?12:3).map(([date,a,b,x,y])=>`<div class="entry"><span>${clean(date)}</span>${clean(a)} <b>${x}–${y}</b> ${clean(b)}</div>`).join('')}</div>`).join('')
+ const q=norm($('team').value.trim())
+ const games=Object.entries(results).filter(([k])=>!competition||competition===k)
+  .flatMap(([k,g])=>g.map(row=>[...row,k])).filter(([,a,b])=>norm(a+' '+b).includes(q))
+  .sort((a,b)=>b[0].localeCompare(a[0]))
+ $('competitions').innerHTML=Object.entries({'':'All leagues',...leagues}).map(([k,v])=>`<button data-comp="${k}" aria-pressed="${k===competition}">${v}</button>`).join('')
+ $('total').textContent=games.length+' '+(games.length===1?'match':'matches')
+ $('fixtures').innerHTML=games.slice(0,limit).map(([date,a,b,x,y,k])=>`<div class="fixture"><small>${leagues[k]} · ${clean(date)}</small><div><span>${clean(a)}</span><b>${x} – ${y}</b><span>${clean(b)}</span></div></div>`).join('')||'No matching teams.'
+ $('older').hidden=limit>=games.length
 }
+$('competitions').onclick=e=>{if(e.target.dataset.comp!==undefined){competition=e.target.dataset.comp;limit=9;scores()}}
+$('team').oninput=()=>{limit=9;scores()}
+$('older').onclick=()=>{limit+=24;scores()}
 function refresh(){page=0;id=null;board()}
 $('filters').onsubmit=e=>e.preventDefault()
 $('filters').oninput=refresh
-$('filters').onreset=()=>{league='';setTimeout(()=>{clubs();refresh();scores()},0)}
-$('leagues').onclick=e=>{if(e.target.dataset.league!==undefined){league=e.target.dataset.league;clubs();refresh();scores()}}
+$('filters').onreset=()=>{league='';setTimeout(()=>{clubs();refresh()},0)}
+$('leagues').onclick=e=>{if(e.target.dataset.league!==undefined){league=e.target.dataset.league;clubs();refresh()}}
 $('rows').onclick=e=>{const b=e.target.closest('[data-player]');if(!b)return;id=+b.dataset.player;board();if(innerWidth<=880)$('profile').scrollIntoView()}
 $('profile').onclick=e=>{if(e.target.id==='back')$('filters').scrollIntoView()}
 for(const k of ['prev','next'])$(k).onclick=()=>{page+=k==='next'?1:-1;id=null;board();$('filters').scrollIntoView()}
@@ -61,10 +72,22 @@ fetch('directory.json').then(r=>r.json()).then(data=>{
  clubs();refresh()
 }).catch(()=>{$('count').textContent='Unable to load players. Refresh to retry.'})
 async function getScores(url){
- const r=await fetch(url,{signal:AbortSignal.timeout(6000)})
+ const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)})
  if(!r.ok)throw Error('Results unavailable')
- return r.json()
+ const data=await r.json()
+ if(!Object.keys(leagues).every(k=>data.games[k]?.length))throw Error('Incomplete results')
+ return data
 }
-getScores('https://raw.githubusercontent.com/jasonbinong/jasonbinong.github.io/main/transferiq/results.json')
- .catch(()=>getScores('results.json')).then(data=>{results=data;scores()})
- .catch(()=>{$('matches').textContent='Results temporarily unavailable.'})
+async function updateScores(){
+ const feeds=await Promise.allSettled([getScores('https://raw.githubusercontent.com/jasonbinong/jasonbinong.github.io/main/transferiq/season.json'),getScores('season.json')])
+ const data=feeds.map(f=>f.value).filter(Boolean).sort((a,b)=>Date.parse(b.checked)-Date.parse(a.checked))[0]
+ if(!data){$('fresh').textContent='Could not refresh results. Please retry later.';return}
+ results=data.games
+ const stale=Date.now()-Date.parse(data.checked)>48*3600000
+ $('season').textContent='Big Five · '+data.year+'–'+String(data.year+1).slice(-2)+' · Full time'
+ $('fresh').classList.toggle('stale',stale)
+ $('fresh').textContent=(stale?'Refresh overdue. ':'')+'Latest match '+Object.values(results).map(r=>r[0][0]).sort().at(-1)+' · Snapshot '+new Date(data.checked).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})+' · Checks every four hours'
+ scores()
+}
+updateScores()
+setInterval(updateScores,30*60*1000)
