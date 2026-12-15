@@ -39,7 +39,8 @@ function report(p){
  const v=p.values.at(-1)
  return `<div class="identity"><div class="badge">${clean(p.name.split(' ').slice(0,2).map(x=>x[0]).join(''))}</div><div><small>${clean(p.role||p.pos)}</small><h2>${clean(p.name)}</h2></div></div>
  <p>${clean([p.nation,p.age&&'Age '+p.age,p.foot&&p.foot+' foot'].filter(Boolean).join(' · '))}</p>
- <div class="metric">${['apps','minutes','goals','assists'].map(k=>`<div>${p[k]}<small>${k}</small></div>`).join('')}</div>
+ <div style="margin-top:18px"><small>2025–26 · Full season · League only</small></div>
+ <div class="metric" style="margin-top:7px">${['apps','minutes','goals','assists'].map(k=>`<div>${p[k]}<small>${k}</small></div>`).join('')}</div>
  <small>All 2025–26 clubs</small>${p.teams.map(t=>`<div class="entry">${clean(t[1])} · ${leagues[t[0]]}<span>${t[2]?t[3]+' apps · '+t[4]+' starts · '+t[5]+' min':'Squad record only'}</span></div>`).join('')}
  <div class="history"><small>Last recorded estimate</small>${v?`<div class="line" style="padding:0"><b class="price">${eur(v[1])}</b><span>${v[0]}</span></div>${chart(p.values)}<details><summary>Valuation history (${p.values.length})</summary>${[...p.values].reverse().map(([d,m])=>`<div class="entry">${d} &nbsp; ${eur(m)}</div>`).join('')}</details>`:'<p>Unavailable</p>'}</div>
  <small>Transfers · Jul 2023 – Jun 2026</small>${p.moves.map(([d,a,b,f])=>`<div class="entry">${clean(a||'Unknown')} → ${clean(b||'Unknown')}<span>${d} · ${f===null?'Fee unavailable':eur(f)+' recorded'}</span></div>`).join('')||'<p>No moves recorded.</p>'}
