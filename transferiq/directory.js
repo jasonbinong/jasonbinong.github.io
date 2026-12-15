@@ -67,9 +67,42 @@ $('leagues').onclick=e=>{if(e.target.dataset.league!==undefined){league=e.target
 $('rows').onclick=e=>{const b=e.target.closest('[data-player]');if(!b)return;id=+b.dataset.player;board();if(innerWidth<=880)$('profile').scrollIntoView()}
 $('profile').onclick=e=>{if(e.target.id==='back')$('filters').scrollIntoView()}
 for(const k of ['prev','next'])$(k).onclick=()=>{page+=k==='next'?1:-1;id=null;board();$('filters').scrollIntoView()}
+function route(){
+ const [path,query]=location.hash.slice(1).split('?')
+ const view=['clubs','results','directory'].includes(path)?path:'home'
+ const params=new URLSearchParams(query)
+ const code=Object.hasOwn(leagues,params.get('league'))?params.get('league'):''
+ for(const panel of document.querySelectorAll('[data-view]'))panel.hidden=panel.dataset.view!==view
+ for(const link of document.querySelectorAll('header nav a')){
+  if(link.hash===(view==='home'?'':'#'+view))link.setAttribute('aria-current','page')
+  else link.removeAttribute('aria-current')
+ }
+ document.title='TransferIQ • '+({home:'European football',clubs:'Clubs',directory:'Player directory',results:'Results'})[view]
+ if(view==='directory'){
+  league=code;clubs()
+  $('club').value=params.get('club')||''
+  $('find').value=params.get('q')||''
+  $('position').selectedIndex=0;$('order').selectedIndex=0;refresh()
+ }
+ if(view==='results'){
+  competition=code;limit=9;$('team').value=''
+  if(Object.keys(results).length)scores()
+ }
+ if(view==='clubs'){
+  $('clubList').innerHTML=(code?'<p><a href="#clubs">← All leagues</a></p>':'')+Object.entries(leagues).filter(([k])=>!code||k===code).map(([k,label])=>{
+   const names=[...new Set(all.flatMap(p=>p.teams.filter(t=>t[0]===k).map(t=>t[1])))].sort()
+   return `<h2>${label}</h2><div>${names.map(n=>`<a href="#directory?league=${k}&amp;club=${encodeURIComponent(n)}">${clean(n)}</a>`).join('')}</div>`
+  }).join('')
+ }
+ window.scrollTo(0,0)
+}
+$('lookup').onsubmit=e=>{e.preventDefault();location.hash='directory?q='+encodeURIComponent($('query').value.trim())}
+window.addEventListener('hashchange',route)
+route()
 fetch('directory.json').then(r=>r.json()).then(data=>{
  all=data.map(p=>({...p,pos:!p.pos||p.pos==='Missing'?'Unlisted':p.pos,key:norm(p.name+' '+(p.nation||'')),value:p.values.at(-1)?.[1]}))
- clubs();refresh()
+ $('browse').innerHTML=Object.entries(leagues).map(([k,name])=>`<a href="#clubs?league=${k}"><b>${name}</b><span>${new Set(all.flatMap(p=>p.teams.filter(s=>s[0]===k).map(s=>s[1]))).size} clubs <b>→</b></span></a>`).join('')
+ if(location.hash)route()
 }).catch(()=>{$('count').textContent='Unable to load players. Refresh to retry.'})
 async function getScores(url){
  const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)})
@@ -81,9 +114,12 @@ async function getScores(url){
 async function updateScores(){
  const feeds=await Promise.allSettled([getScores('https://raw.githubusercontent.com/jasonbinong/jasonbinong.github.io/main/transferiq/season.json'),getScores('season.json')])
  const data=feeds.map(f=>f.value).filter(Boolean).sort((a,b)=>Date.parse(b.checked)-Date.parse(a.checked))[0]
- if(!data){$('fresh').textContent='Could not refresh results. Please retry later.';return}
+ if(!data){$('summary').textContent=$('fresh').textContent='Could not refresh results. Please retry later.';return}
  results=data.games
  const stale=Date.now()-Date.parse(data.checked)>48*3600000
+ const latest=Object.entries(results).flatMap(([k,g])=>g.map(row=>[...row,k])).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,3)
+ $('summary').textContent=(stale?'Refresh overdue · ':'')+data.year+'–'+String(data.year+1).slice(-2)+' · Full time'
+ $('recent').innerHTML=latest.map(([date,a,b,x,y,k])=>`<a href="#results?league=${k}"><small>${leagues[k]} · ${clean(date)}</small><div>${clean(a)}<b>${x}</b></div><div>${clean(b)}<b>${y}</b></div></a>`).join('')
  $('season').textContent='Big Five · '+data.year+'–'+String(data.year+1).slice(-2)+' · Full time'
  $('fresh').classList.toggle('stale',stale)
  $('fresh').textContent=(stale?'Refresh overdue. ':'')+'Latest match '+Object.values(results).map(r=>r[0][0]).sort().at(-1)+' · Snapshot '+new Date(data.checked).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})+' · Checks every four hours'

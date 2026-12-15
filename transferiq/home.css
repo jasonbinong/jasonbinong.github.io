@@ -1,0 +1,27 @@
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:3;background:#0c1513;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+header nav{display:flex;gap:22px}
+header a{color:#cadad3;text-decoration:none;font-weight:550}
+header .logo{font-size:24px;color:white;font-weight:800;letter-spacing:-1px}
+.logo span,header a[aria-current]{color:#c0fa79}
+header a[aria-current]{box-shadow:0 3px #c0fa79}
+.welcome{background:linear-gradient(110deg,#192e27 30%,#194837);overflow:hidden;position:relative;display:flex;align-items:center;border:1px solid #365746;border-radius:20px;padding:38px;margin:26px 0}
+.welcome>div{position:relative;z-index:1;width:65%}
+.welcome svg{position:absolute;width:40%;right:-1%;top:50%;transform:translateY(-50%)}
+.welcome form{display:flex;flex-wrap:nowrap;max-width:550px;gap:8px;margin:20px 0 8px}
+.welcome input{min-width:0;border-color:#55836c;background:#0c1916}
+.welcome button{background:#c0fa79;color:#12251b;white-space:nowrap;font-weight:700;height:44px}
+.welcome p,#summary{font-size:14px}
+#recent,#browse,#clubList>div{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin:12px 0 24px}
+#recent{grid-template-columns:repeat(3,minmax(0,1fr))}
+#recent a,#browse a,#clubList a{color:#f2f8f5;background:#162823;padding:18px;border:1px solid #29443b;border-radius:12px;text-decoration:none}
+#recent a:hover,#browse a:hover,#clubList a:hover{border-color:#bdf07a}
+#recent div,#browse span{display:flex;justify-content:space-between;gap:6px;margin-top:9px}
+#recent b,#browse span{color:#bdf07a}
+#browse span{font-size:14px}
+#clubList h2{margin-top:30px}
+[data-view]>.line{padding:10px 0}
+.research{border-top:1px solid #29443b;padding-top:20px;margin-top:35px;font-size:14px}
+.research a{color:#b8ccc4}
+#filters,#profile{scroll-margin-top:110px}
+@media(max-width:770px){.welcome>div{width:100%}.welcome{padding:22px 16px}.welcome svg{opacity:.14;width:85%}.welcome h1{font-size:36px}#recent{grid-template-columns:1fr}header nav{gap:15px;font-size:14px}header{flex-wrap:wrap;padding:12px 0}.welcome button,.welcome input{padding:8px}.welcome p{font-size:12px}#browse{grid-template-columns:repeat(2,minmax(0,1fr))}#browse a{padding:12px}.research{flex-wrap:wrap}}

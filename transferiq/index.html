@@ -1,13 +1,24 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TransferIQ • Big Five results and player directory</title>
+<title>TransferIQ • European football</title>
 <link rel="stylesheet" href="directory.css">
-<header><a class="logo" href="./">↗ Transfer<span>IQ</span></a><nav><a href="study.html">€20m study</a><a href="https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard">Tableau ↗</a><a href="../">Portfolio</a></nav></header>
-<main><section id="scores"><div class="line"><small id="season">Big Five · Full time</small><a href="#directory">Player directory ↓</a></div>
+<link rel="stylesheet" href="home.css">
+<header><a class="logo" href="./" aria-label="TransferIQ home">↗ Transfer<span>IQ</span></a><nav><a href="./">Home</a><a href="#results">Results</a><a href="#clubs">Clubs</a><a href="#directory">Players</a></nav></header>
+<main>
+<div data-view="home">
+<div class="welcome"><div><small>European football &nbsp; / &nbsp; Big Five</small><h1>Football at a glance</h1>
+<form id="lookup" action="#directory"><input aria-label="Find players or clubs" id="query" type="search" placeholder="Search players or clubs" required><button>Search ↗</button></form>
+<p>2025–26 archive · 3,582 players · 96 clubs</p></div>
+<svg viewBox="0 0 450 290" aria-hidden="true"><g fill="none" stroke="#62997c" stroke-width="2" transform="rotate(-21 225 145)"><rect x="40" y="-75" width="370" height="420" rx="5"/><path d="M40 165H410M115 345V235H335V345M170 345V305H280V345"/><circle cx="225" cy="165" r="53"/><path d="M87 180L196 92L331 166L256 255" stroke="#d0ff80" stroke-dasharray="6 7" stroke-width="3"/><g fill="#c0fa79" stroke="#163e30" stroke-width="5"><circle cx="87" cy="180" r="11"/><circle cx="196" cy="92" r="11"/><circle cx="331" cy="166" r="11"/><circle cx="256" cy="255" r="11"/></g></g></svg></div>
+<div class="line"><h2>Latest results</h2><a href="#results">All results →</a></div>
+<p id="summary">Loading match results…</p><div id="recent"></div>
+<div class="line"><h2>Explore leagues</h2><small>2025–26 clubs</small></div><div id="browse"></div></div>
+<div data-view="clubs" hidden><h1>Clubs</h1><p>2025–26 season · Choose a club to see its players.</p><div id="clubList"></div></div>
+<section data-view="results" hidden id="scores"><div class="line"><small id="season">Big Five · Full time</small><a href="#directory">Player directory →</a></div>
 <h1>Match results</h1><p id="fresh" aria-live="polite">Checking results…</p>
 <div class="tabs" id="competitions"></div>
 <div class="line"><label>Find a team<input type="search" id="team" placeholder="Search home or away"></label><b id="total"></b></div>
 <div id="fixtures"></div><div class="line"><button id="older">Show more matches</button><a href="https://www.football-data.co.uk/data.php">Football-Data ↗</a></div></section>
-<div id="directory" class="hero"><div><small>Player archive &nbsp; / &nbsp; 2025–26 season</small><h2>Player directory</h2><p>3,582 players across 96 clubs. Select a player to explore their season and market history.</p></div>
+<div data-view="directory" hidden><div class="hero"><div><small>Player archive &nbsp; / &nbsp; 2025–26 season</small><h1>Player directory</h1><p>3,582 players across 96 clubs. Select a player to explore their season and market history.</p></div>
 <div class="pitch" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <div id="leagues" class="tabs"></div>
 <form id="filters"><label>Search<input type="search" id="find" placeholder="Player, club or country" autocomplete="off"></label>
@@ -15,7 +26,8 @@
 <label>Sort by<select id="order"><option>Market value</option><option>Minutes</option><option>Goals</option><option>Assists</option><option>Name</option><option>Youngest</option></select></label><button type="reset">Reset</button></form>
 <div class="layout"><section><div class="line"><b id="count" aria-live="polite">Loading players…</b><small>Season totals</small></div>
 <div id="rows"></div><div class="line"><button id="prev">← Prev</button><span id="page"></span><button id="next">Next →</button></div></section>
-<aside id="profile" aria-live="polite"></aside></div>
+<aside id="profile" aria-live="polite"></aside></div></div>
+<nav class="research"><small>Research</small><a href="study.html">€20m scouting study</a><a href="https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard">Tableau ↗</a></nav>
 <footer><details><summary>Coverage and sources</summary><p>The <a href="https://github.com/dcaribou/transfermarkt-datasets">Transfermarkt archive</a> stops in July 2026. Players appear through league match records, named lineups including unused substitutes, or 2025–26 player records attached to participating clubs. Club lists can include players who moved during the season. Age is at June 30, 2026. Missing appearances can reflect incomplete records. Starts come from lineups. Apps require positive minutes.</p><p>Valuation and transfer histories begin July 2023. Latest valuations vary by player and end June 12, 2026 at the latest. Transfer fees may include loans. Zero recorded fees may reflect moves without a reported payment. Market estimates are distinct from fees. <a href="https://www.football-data.co.uk/data.php">Football-Data</a> supplies the separate results feed. Dates indicate matches played.</p></details><p>Jason Binong &nbsp; / &nbsp; <a href="https://github.com/jasonbinong/jasonbinong.github.io/tree/main/transferiq">Source & methodology ↗</a></p></footer></main>
 <style>
 #scores .line{padding:12px 0}#scores .tabs{margin-top:20px}#team{max-width:360px}
@@ -25,4 +37,4 @@
 .fixture span:first-child{text-align:right}.fixture span:last-child{text-align:left}.fixture b{background:#0f1b18;padding:4px 9px;border-radius:5px;color:#c0fa79}
 .fixture small{color:#b8cfc6;letter-spacing:.4px}#fresh.stale{color:#ffd493}
 </style>
-<script src="directory.js?v=season2"></script></html>
+<script src="directory.js?v=home1"></script></html>
