@@ -1347,3 +1347,22 @@ footer {
     flex-direction: column;
   }
 }
+
+/* TransferIQ study */
+.fee-chart {
+  margin: 0;
+  padding: clamp(18px, 3vw, 36px);
+  --estimate: #85bcff;
+}
+.fee-chart figcaption {font-size: 1.28rem; font-weight: 700; line-height: 1.3}
+.fee-chart .key {display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 22px; font-size: .85rem}
+.fee-chart .key span::before {content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 2px; background: var(--estimate)}
+.fee-chart .key span + span::before, .fee-chart .track + .track i {background: var(--gold)}
+.fee-chart .pair {margin-bottom: 16px; font-size: .91rem}
+.fee-chart .track {display: flex; align-items: center; margin-top: 4px; width: calc(100% - 52px); gap: 9px; font-size: .8rem; font-variant-numeric: tabular-nums}
+.fee-chart .track i {flex-shrink: 0; height: 9px; border-radius: 2px; background: var(--estimate)}
+.fee-chart .bar-label {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)}
+.fee-chart small {color: #bdcce1}
+.fee-chart a {color: white; text-decoration: underline}
+.case-copy p strong {color: var(--gold)}
+.project-card .project-actions a[href$="case-study.html"] {display: inline-flex}

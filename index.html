@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Jason Binong portfolio: AI, data, information systems, and student technology projects.">
-  <title>Jason Binong | AI & Information Systems Portfolio</title>
+  <meta name="description" content="Jason Binong builds football analytics tools and full-stack software, and evaluates AI model outputs. Explore TransferIQ, Nexus AI and 15 Weeks at UMBC.">
+  <title>Jason Binong | Data Analytics & Software Development</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="styles.css?v=35">
 </head>
 <body>
   <header class="site-header">
@@ -29,10 +29,10 @@
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Information Systems Student | Builder</p>
-        <h1>Building AI Systems That Help Students Plan, Learn, And Launch</h1>
+        <p class="eyebrow">Jason Binong · Information Systems at UMBC</p>
+        <h1>I build software and analyze data.</h1>
         <p class="hero-text">
-          I design full-stack dashboards, recommendation systems, and interactive products that turn messy student workflows into clear decisions, saved records, and next actions.
+          I built TransferIQ to compare football players across seasons and Nexus AI to track job applications. At Handshake, I evaluate AI responses for accuracy and reasoning.
         </p>
         <div class="hero-actions">
           <a class="button primary" href="#work"><span class="button-icon grid-icon" aria-hidden="true"></span>View Projects</a>
@@ -71,45 +71,15 @@
         <span class="hero-node node-lime"></span>
       </div>
 
-      <aside class="hero-panel" aria-label="Portfolio overview">
-        <div class="panel-topline">
-          <span>Career Product Lab</span>
-          <span>2026</span>
-        </div>
-        <div class="signal-grid">
-          <div>
-            <strong>4</strong>
-            <span>deployed products</span>
-          </div>
-          <div>
-            <strong>API</strong>
-            <span>FastAPI backend</span>
-          </div>
-          <div>
-            <strong>SQL</strong>
-          <span>database-backed workflows</span>
-          </div>
-          <div>
-            <strong>AI</strong>
-            <span>student decision support</span>
-          </div>
-        </div>
-        <div class="live-card">
-          <img src="assets/nexus-thumbnail.png?v=18" alt="Nexus AI career path thumbnail">
-          <div>
-            <span class="status-dot"></span>
-            <p>Nexus AI is the flagship project: a career operating system with application tracking, resume coaching, skill gaps, and a hosted backend.</p>
-          </div>
-        </div>
-      </aside>
+
     </section>
 
     <section class="section-strip" aria-label="Project focus areas">
-      <span>Generative AI</span>
+      <span>AI Evaluation</span>
       <span>Data Analysis</span>
       <span>Full-Stack Development</span>
       <span>Information Systems</span>
-      <span>Student Success</span>
+      <span>Data Visualization</span>
     </section>
 
     <section class="stack-strip" aria-label="Featured technology stack">
@@ -118,7 +88,7 @@
       <span>FastAPI</span>
       <span>SQLite</span>
       <span>SQL</span>
-      <span>Power BI</span>
+      <span>BigQuery</span><span>Tableau</span><span>Power BI</span>
       <span>GitHub Pages</span>
       <span>Render</span>
     </section>
@@ -127,10 +97,24 @@
       <div class="section-heading">
         <p class="eyebrow">Selected Work</p>
         <h2>Featured Projects</h2>
-        <p>Three projects exploring career planning, football recruitment, and campus life.</p>
+        <p>Explore a football analytics platform, a career tracker, and a strategy game.</p>
       </div>
 
       <div class="project-grid">
+        <article class="project-card">
+          <img src="assets/transferiq-seasons.png" alt="TransferIQ comparing the 2025–26 and 2026–27 football seasons">
+          <div class="project-content">
+            <div class="project-badges"><span>Sports analytics</span><span>SQL</span></div>
+            <div class="project-meta"><span>Football</span><span>SQL + BigQuery + Tableau</span></div>
+            <h3>TransferIQ</h3>
+            <p>Compare season stats for 3,000+ players across 96 clubs. Python and GitHub Actions check for new results and player stats every four hours.</p>
+            <div class="project-actions">
+              <a href="transferiq/">Explore TransferIQ</a>
+              <a href="https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard">Tableau Public</a>
+              <a href="https://github.com/jasonbinong/jasonbinong.github.io/tree/main/transferiq">GitHub</a>
+            </div>
+          </div>
+        </article>
         <article class="project-card featured">
           <img src="assets/nexus-thumbnail.png?v=18" alt="Nexus AI project thumbnail">
           <div class="project-content">
@@ -143,11 +127,11 @@
               <span>In progress</span>
             </div>
             <div class="project-meta">
-              <span>Flagship Product</span>
+              <span>Career Tools</span>
               <span>JavaScript + FastAPI + SQLite</span>
             </div>
             <h3>Nexus AI</h3>
-            <p>A student career operating system for tracking applications, certifications, projects, networking, interviews, resume notes, goals, account profile details, and skill gaps.</p>
+            <p>Track applications, interviews, and skill gaps in one workspace. I built the FastAPI and SQLite backend to save progress and generate career reports.</p>
             <div class="project-impact">
               <strong>Impact</strong>
               <span>Centralizes application tracking, readiness scoring, resume notes, projects, contacts, and career reports in one workflow.</span>
@@ -172,21 +156,6 @@
             </div>
           </div>
         </article>
-
-        <article class="project-card">
-          <img src="assets/transferiq-seasons.png" alt="TransferIQ comparing the 2025–26 and 2026–27 football seasons">
-          <div class="project-content">
-            <div class="project-badges"><span>Sports analytics</span><span>SQL</span></div>
-            <div class="project-meta"><span>Football</span><span>SQL + BigQuery + Tableau</span></div>
-            <h3>TransferIQ</h3>
-            <p>Follow results across Europe’s top five leagues and explore market value histories in a searchable archive of 3,582 players across 96 clubs.</p>
-            <div class="project-actions">
-              <a href="transferiq/">Live Dashboard</a>
-              <a href="https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard">Tableau Public</a>
-              <a href="https://github.com/jasonbinong/jasonbinong.github.io/tree/main/transferiq">GitHub</a>
-            </div>
-          </div>
-        </article>
         <article class="project-card">
           <img src="assets/umbc-game-thumbnail-pixel.png?v=2" alt="15 Weeks at UMBC project thumbnail">
           <div class="project-content">
@@ -201,7 +170,7 @@
               <span>Java + Processing + JavaScript</span>
             </div>
             <h3>15 Weeks at UMBC</h3>
-            <p>A choice-based campus-life strategy game where players manage health, food, grades, money, stress, support, and career readiness through a semester.</p>
+            <p>Balance grades, money, and health over a simulated semester. I adapted my Java and Processing game for the browser with saved progress and multiple endings.</p>
             <div class="project-impact">
               <strong>Impact</strong>
               <span>Transforms campus-life decisions into a playable simulation with tracked stats, achievements, and semester outcomes.</span>
@@ -231,87 +200,62 @@
 
     <section class="case-study" id="case-study">
       <div class="case-copy">
-        <p class="eyebrow">Featured Case Study</p>
-        <h2>Nexus AI: from scattered career prep to one student operating system</h2>
-        <p>
-          Nexus AI started from a simple problem: students prepare for internships across too many disconnected places. The product turns applications, skills, projects, resume notes, networking, and deadlines into one workspace with readiness signals and next actions.
-        </p>
-        <div class="case-stats">
-          <div>
-            <strong>8</strong>
-            <span>career modules</span>
-          </div>
-          <div>
-            <strong>3</strong>
-            <span>API roadmap issues</span>
-          </div>
-          <div>
-            <strong>API</strong>
-            <span>career report endpoint</span>
-          </div>
-        </div>
+        <p class="eyebrow">TransferIQ · Data visualization</p>
+        <h2>How far does €20 million go in football?</h2>
+        <p>I used SQL in BigQuery to screen 244 young attackers across five European leagues. In June 2025, 138 had estimated market values within a €20 million budget.</p>
+        <p>Of those 138, only 32 had a positive transfer fee on record that summer. <strong>11 of the 32 exceeded the budget.</strong> Nick Woltemade’s fee reached €75 million against a €17 million estimate.</p>
+        <p>I’d use market value to build a shortlist, then check the asking price before sending a scout.</p>
         <div class="case-link-row">
-          <a class="button primary" href="nexus-case-study.html">Read Full Case Study</a>
-          <a class="button secondary dark" href="https://github.com/jasonbinong/Nexus-AI" target="_blank" rel="noopener">View Repository</a>
+          <a class="button primary" href="https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard" target="_blank" rel="noopener">Explore in Tableau</a>
+          <a class="button secondary dark" href="transferiq/study.html">Read the study</a>
         </div>
       </div>
-      <div class="case-media">
-        <img src="assets/nexus-showcase.gif?v=2" alt="Animated Nexus AI product showcase">
-      </div>
+      <figure class="case-media fee-chart">
+        <figcaption>Five highest reported fees on the shortlist</figcaption>
+        <div class="key"><span>Estimated value</span><span>Summer 2025 fee</span></div>
+        <div class="pair"><strong>Nick Woltemade</strong><div class="track"><i style="width:22.666666666666664%"></i><span><span class="bar-label">Estimate </span>€17m</span></div><div class="track"><i style="width:100%"></i><span><span class="bar-label">Fee </span>€75m</span></div></div>
+<div class="pair"><strong>Dilane Bakwa</strong><div class="track"><i style="width:24%"></i><span><span class="bar-label">Estimate </span>€18m</span></div><div class="track"><i style="width:46.666666666666664%"></i><span><span class="bar-label">Fee </span>€35m</span></div></div>
+<div class="pair"><strong>Georges Mikautadze</strong><div class="track"><i style="width:26.666666666666668%"></i><span><span class="bar-label">Estimate </span>€20m</span></div><div class="track"><i style="width:41.333333333333336%"></i><span><span class="bar-label">Fee </span>€31m</span></div></div>
+<div class="pair"><strong>Arnaud Kalimuendo</strong><div class="track"><i style="width:26.666666666666668%"></i><span><span class="bar-label">Estimate </span>€20m</span></div><div class="track"><i style="width:40%"></i><span><span class="bar-label">Fee </span>€30m</span></div></div>
+<div class="pair"><strong>Thierno Barry</strong><div class="track"><i style="width:18.666666666666668%"></i><span><span class="bar-label">Estimate </span>€14m</span></div><div class="track"><i style="width:40%"></i><span><span class="bar-label">Fee </span>€30m</span></div></div>
+        <small>Source: Transfermarkt via <a href="transferiq/players.csv">TransferIQ study data</a>. Missing fees are excluded.</small>
+      </figure>
     </section>
 
     <section class="section split" id="skills">
       <div class="section-heading compact">
         <p class="eyebrow">Capabilities</p>
-        <h2>What I bring into project work</h2>
-        <p>I focus on building tools that explain what matters, store useful data, and guide people toward the next action.</p>
+        <h2>How I work with data</h2>
+        <p>I collect and check records, write queries, and build interfaces that let people explore the results.</p>
       </div>
       <div class="skill-board proof-board">
-        <div>
-          <h3>FastAPI + SQLite</h3>
-          <p><strong>Nexus AI:</strong> Built a hosted backend for storing profile data, applications, goals, projects, contacts, resume notes, and career reports.</p>
-        </div>
-        <div>
-          <h3>Data Analysis</h3>
-          <p><strong>TransferIQ</strong> used SQL and BigQuery to compare estimated market values with reported summer transfer fees across five European leagues.</p>
-        </div>
-        <div>
-          <h3>Data Visualization</h3>
-          <p><strong>TransferIQ</strong> lets scouts explore 244 young attackers in Tableau by position, valuation, and attacking output.</p>
-        </div>
-        <div>
-          <h3>Interactive Systems</h3>
-          <p><strong>15 Weeks at UMBC:</strong> Designed a decision engine where each action changes player stats and endings.</p>
-        </div>
-        <div>
-          <h3>Deployment</h3>
-          <p><strong>Portfolio + Projects:</strong> Shipped browser-ready apps through GitHub Pages and hosted backend services through Render.</p>
-        </div>
-        <div>
-          <h3>Product Thinking</h3>
-          <p>I designed each project around a decision, from choosing a transfer target to planning a semester.</p>
-        </div>
+        <div><h3>Data pipelines</h3><p>I use Python to collect match results and player statistics from separate sources. Automated checks flag incomplete rosters and duplicate player IDs.</p></div>
+        <div><h3>SQL and BigQuery</h3><p>I joined player performance, valuation, and transfer records to compare estimates with reported fees. I kept missing fees separate from zeroes.</p></div>
+        <div><h3>Data visualization</h3><p>I built a Tableau scouting board with position and market value filters. TransferIQ also charts each player’s historical valuations when records are available.</p></div>
+        <div><h3>Record matching</h3><p>I matched 1,986 players across seasons using names and birth dates so fans can compare the same player across two squads or seasons.</p></div>
+        <div><h3>Backend development</h3><p>I built Nexus AI’s FastAPI endpoints to store applications in SQLite, import and export workspaces, and generate career reports.</p></div>
+        <div><h3>AI evaluation</h3><p>At Handshake, I use scoring rubrics to rank model responses and flag factual errors, flawed reasoning, and inconsistencies across text, code, images, and video.</p></div>
       </div>
     </section>
 
     <section class="section about-section" id="about">
       <div class="section-heading">
         <p class="eyebrow">About</p>
-        <h2>Information systems student building practical AI products</h2>
-        <p>I am a UMBC Information Systems student focused on AI, data analysis, and software tools that help students make better academic and career decisions. My work combines front-end product design, backend data storage, recommendation logic, and deployment so each project can be used, tested, and explained beyond a classroom setting.</p>
+        <h2>What I look for in a project</h2>
+        <p>I’m studying Information Systems at the University of Maryland, Baltimore County. I like projects where I get to work on both the data and the interface. In TransferIQ, that meant figuring out how to recognize a player who changed clubs, then making it easy to switch seasons without losing that player’s profile.</p>
       </div>
       <div class="about-proof-grid" aria-label="Portfolio focus areas">
         <div>
-          <strong>Product Focus</strong>
-          <span>Career planning, learning decisions, campus-life tradeoffs, and student productivity.</span>
+          <strong>Experience</strong>
+          <span>As an AI Data Trainer Fellow at Handshake, I’ve evaluated more than 1,000 AI outputs.</span>
         </div>
         <div>
-          <strong>Build Style</strong>
-          <span>Usable interfaces, saved user data, clear next actions, and case-study documentation.</span>
+          <strong>Certifications</strong>
+          <span>Google Data Analytics Professional Certificate, IBM Artificial Intelligence Fundamentals, and Oracle Cloud Infrastructure 2025 Certified Foundations Associate.</span>
         </div>
         <div>
-          <strong>Direction</strong>
-          <span>Turning Nexus into a stronger full-stack product with authentication, database upgrades, and AI coaching.</span>
+          <strong>Interests</strong>
+          <span>I’m interested in internships in data analytics, software development, and applied AI.</span>
         </div>
       </div>
     </section>
@@ -320,7 +264,7 @@
       <div class="resume-copy">
         <p class="eyebrow">Resume</p>
         <h2>My Resume</h2>
-        <p>A concise snapshot of my Information Systems coursework, AI/data skills, deployed projects, certifications, and technical experience.</p>
+        <p>See my experience at Handshake, technical projects, certifications, and Information Systems coursework.</p>
       </div>
       <div class="resume-card">
         <div class="resume-card-top">
@@ -330,12 +274,12 @@
           </div>
         </div>
         <div class="resume-details" aria-label="Resume highlights">
-          <span>3 Resume Projects</span>
-          <span>AI + Data Focus</span>
-          <span>Backend Experience</span>
+          <span>Data Analytics</span>
+          <span>AI Evaluation</span>
+          <span>Software Development</span>
         </div>
         <div class="resume-actions">
-          <a class="button primary" href="assets/Jason-Binong-Resume.pdf?v=20260720" target="_blank" rel="noopener">Open Resume</a>
+          <a class="button primary" href="assets/Jason-Binong-Resume.pdf?v=20261214" target="_blank" rel="noopener">Open Resume</a>
           <a class="button secondary" href="https://github.com/jasonbinong" target="_blank" rel="noopener">
             <svg class="button-icon github-mark" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
               <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.08 1.84 2.82 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5Z"/>
@@ -362,7 +306,7 @@
 
   <footer>
     <span>Jason Binong</span>
-    <span>AI, data, and student technology portfolio</span>
+    <span>Data analytics, software development, and AI evaluation</span>
   </footer>
 
   <script src="script.js?v=11"></script>
