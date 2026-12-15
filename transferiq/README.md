@@ -1,5 +1,5 @@
 # TransferIQ
-[Interactive scouting board](https://jasonbinong.github.io/transferiq/) · [Data source](https://github.com/dcaribou/transfermarkt-datasets) · [Tableau package](TransferIQ.twbx)
+[Interactive scouting board](https://jasonbinong.github.io/transferiq/) · [Tableau Public](https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard) · [Data source](https://github.com/dcaribou/transfermarkt-datasets)
 
 Which attackers would merit a closer look for a Premier League team with a €20m ceiling in June 2025?
 
@@ -18,7 +18,7 @@ The web page uses a static DuckDB export of scouting.sql translated from GoogleS
 
 To reproduce in BigQuery, run export.py with the same source path and load the six Parquet files as same-named tables in a dataset called transferiq. Prefix scouting.sql with `CREATE VIEW transferiq.scouting_board AS` and run it. Then run validation.sql.
 
-Open TransferIQ.twbx in Tableau Desktop. The hand-authored workbook includes two scatterplots with the player CSV. XML and archive structure checked, Tableau rendering unverified. The published web dashboard uses JavaScript. To rebuild in Tableau use player on Detail, value_m on Columns and ga90 or fee_m on Rows. Filter null fees in the second view.
+The Tableau Public worksheet uses a static players.csv extract. Each circle represents a player. The axes show estimated valuation in millions of euros and goals plus assists per 90 minutes. Darker blue marks indicate higher scouting scores. Filter by position or adjust the valuation range. The initial €20m cap shows 138 players. The separate TransferIQ.twbx file is an earlier two-chart desktop prototype whose rendering has not been verified.
 
 ## Scope
 2024/25 domestic league minutes across England, Spain, Italy, France and Germany. Last appearance determines club and league. Snapshot positions may have changed. Age on June 1, 2025 must be 18–25. Require 900 minutes and a positive last valuation from December 2024 through May 2025. Rank by 70% attacking production percentile and 30% affordability percentile. Fees and next-season appearances join after scoring. The data lack salary, scouting grades, defensive contributions and tactical context.
