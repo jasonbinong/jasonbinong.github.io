@@ -1,0 +1,6 @@
+.shirt{display:grid;position:relative;align-items:center;width:40px;height:46px;flex:none;border-radius:9px;overflow:hidden;background:#203931}
+.shirt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.playerName{display:flex;gap:10px;align-items:center}.identity .shirt{width:92px;height:108px}
+#seasonTabs,.seasons{margin:16px 0}.seasons button{padding:6px 12px}.metric{grid-template-columns:repeat(auto-fit,minmax(55px,1fr))}
+.credit,.credit a{font-size:11px;color:#acbfb6}
+@media(max-width:600px){.playerName{gap:5px}.shirt{width:31px;height:38px}.identity .shirt{width:73px;height:90px}.row{grid-template-columns:minmax(0,1fr) 36px 25px 22px 44px}}

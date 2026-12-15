@@ -33,3 +33,6 @@ The Tableau Public worksheet uses a static players.csv extract. Each circle repr
 
 ## Portfolio summary
 Built a SQL recruitment screen for 244 footballers across five European leagues and compared estimated values with subsequent transfer fees and playing time.
+
+## Player seasons
+The default 2026-27 league figures come from ESPN team rosters, checked every four hours by players.yml using python3 transferiq/rosters.py. Missing data stays blank (a dash in the UI). Minutes and market estimates are historical only. The site checks raw main and falls back to the deployed snapshot. Season rollover requires updating the year and rebuilding links. The 2025-26 Transfermarkt archive remains independently searchable. Cross-season links use normalized names and birthdays. Wikimedia Commons portraits have individual attribution on profiles. Shirt icons cover unavailable images.
