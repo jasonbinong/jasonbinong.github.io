@@ -1,55 +1,36 @@
-# Jason Binong Portfolio
+# Binong Arcade · Jason Binong
 
-Personal portfolio for Jason Binong, focused on AI, data, information systems, and student technology projects.
+[![Open the portfolio](assets/binong-arcade-linkedin.png)](https://jasonbinong.github.io/)
 
-## Quick Links
+I build software and analyze data. On the [live portfolio](https://jasonbinong.github.io/), use the arrow keys to switch projects and select **Start** to try one.
 
-- [Live Portfolio](https://jasonbinong.github.io/)
-- [Resume](https://jasonbinong.github.io/assets/Jason-Binong-Resume.pdf)
-- [GitHub Profile](https://github.com/jasonbinong)
-- [LinkedIn](https://www.linkedin.com/in/jason-binong-59195a391/)
+## TransferIQ · Football analytics
 
-## Currently Building
+Can a model beat the simple strategy of carrying last year's player value forward? I compared Ridge, Random Forest and XGBoost across four historical windows. Ridge reduced average absolute error by €0.51m against that baseline. The separate €20m scouting study examines actual fees.
 
-Nexus AI is the flagship product. Current priorities include authentication, PostgreSQL migration, AI coaching workflows, and cleaner career-readiness reporting.
+[Play the €50m challenge](https://jasonbinong.github.io/transferiq/challenge.html) · [Read the report](transferiq/TransferIQ-report.pdf) · [Inspect the models and SQL](transferiq/)
 
-## Live Projects Featured
+## Beyond Apply · Job search
 
-| Project | Live App | Case Study | Tech Stack | Focus |
-| --- | --- | --- | --- | --- |
-| Nexus AI | [Open](https://jasonbinong.github.io/Nexus-AI/) | [Read](https://jasonbinong.github.io/nexus-case-study.html) | JavaScript, Python, FastAPI, SQLite, Render | Career operating system with backend API, readiness scoring, and student career tracking |
-| CareerLens | [Open](https://jasonbinong.github.io/CareerLens/) | [Read](https://jasonbinong.github.io/careerlens-case-study.html) | JavaScript, Python, SQL, CSV Workflow | Labor market dashboard with skill demand, resume gaps, decision briefs, and application packet outputs |
-| LearnWise | [Open](https://jasonbinong.github.io/LearnWise/) | [Read](https://jasonbinong.github.io/learnwise-case-study.html) | JavaScript, HTML/CSS, Recommendation Logic | Academic resource recommendation system for study prioritization |
-| 15 Weeks at UMBC | [Play](https://jasonbinong.github.io/15-Weeks-At-UMBC/) | [Read](https://jasonbinong.github.io/umbc-game-case-study.html) | JavaScript, HTML/CSS, Game State Logic | Arcade-style campus-life strategy game with branching choices and semester outcomes |
+Search employer postings, compare similar openings and track applications. The catalog pulls from public job boards. The app compares job titles and skills using TF-IDF and cosine similarity.
 
-## Case Studies
+[Explore jobs](https://jasonbinong.github.io/beyond-apply/) · [Case study](https://jasonbinong.github.io/beyond-apply-case-study.html) · [Source](https://github.com/jasonbinong/Nexus-AI)
 
-- [Nexus AI Case Study](https://jasonbinong.github.io/nexus-case-study.html)
-- [CareerLens Case Study](https://jasonbinong.github.io/careerlens-case-study.html)
-- [LearnWise Case Study](https://jasonbinong.github.io/learnwise-case-study.html)
-- [15 Weeks at UMBC Case Study](https://jasonbinong.github.io/umbc-game-case-study.html)
+## 15 Weeks at UMBC · Game development
 
-## How To Run
+Pick one of six student paths and balance seven competing priorities. I adapted my Java and Processing simulation for the browser with saved progress and multiple endings.
 
-Open `index.html` in a browser.
+[Play a semester](https://jasonbinong.github.io/15-Weeks-At-UMBC/) · [Case study](https://jasonbinong.github.io/umbc-game-case-study.html) · [Source](https://github.com/jasonbinong/15-Weeks-At-UMBC)
 
-## Deploy With GitHub Pages
+## Local preview
 
-1. Create a GitHub repository named `Jason-Binong-Portfolio` or `jasonbinong.github.io`.
-2. Upload these files to the repository.
-3. Go to **Settings** -> **Pages**.
-4. Choose **Deploy from a branch**.
-5. Select the `main` branch and `/root`.
-6. Save.
+Run `python -m http.server 8000` from the repository root and open http://localhost:8000. Project launch buttons point to live deployments. For local TransferIQ testing, open http://localhost:8000/transferiq/ and run the following checks with Node.js.
 
-If the repository is named `jasonbinong.github.io`, the portfolio will publish at:
-
-```text
-https://jasonbinong.github.io/
+```sh
+cd transferiq
+node test-study.cjs
+node test-lab.cjs
+node test-challenge.cjs
 ```
 
-If the repository is named `Jason-Binong-Portfolio`, it will publish at:
-
-```text
-https://jasonbinong.github.io/Jason-Binong-Portfolio/
-```
+[Résumé](assets/Jason-Binong-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/jason-binong-59195a391/)
