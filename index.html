@@ -100,4 +100,4 @@ $('pin').onclick=()=>pick((active+1)%3)
 document.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pick((active+(e.key==='ArrowRight'?1:2))%3);if(buttons.includes(document.activeElement))buttons[active].focus()}}
 
 pick(0)
-</script></html>
+</script><script defer src="analytics.js" data-site=""></script></html>
