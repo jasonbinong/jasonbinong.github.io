@@ -1,0 +1,7 @@
+.headshot{display:grid;position:relative;overflow:hidden;background:linear-gradient(150deg,#365b4a,#12281e);border-radius:10px;width:85px;aspect-ratio:11/14;flex:none}
+.headshot svg,.headshot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.headshot:has(img) svg{display:none}
+.playerBio{display:flex;gap:16px;align-items:center;margin:20px 0;overflow-wrap:anywhere}
+.playerBio h2{line-height:1.08;font-size:clamp(19px,3vw,27px)}
+.row .headshot{width:36px}
+@media(max-width:540px){.row .headshot{width:29px}.playerBio .headshot{width:65px}}

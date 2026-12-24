@@ -24,8 +24,12 @@ global.document={getElementById:id=>ids[id]??={
 }}
 global.Option=class{}
 global.fetch=async()=>({ok:true,json:async()=>reports})
-const launch=Function('esc','names',fs.readFileSync('lab.js','utf8').replace('startLab().catch','return startLab().catch'))
-launch(s=>s,{}).then(()=>{
+const launch=Function('esc','names','scoutingCard',fs.readFileSync('lab.js','utf8').replace('startLab().catch','return startLab().catch'))
+const card=Function('document','esc','names',fs.readFileSync('cards.js','utf8')+';return scoutingCard')({addEventListener(){}},s=>s,{})
+const sample=reports[2025].players
+assert(card(sample.find(p=>p.id===983989),sample).includes('/536916.png'))
+assert(!card({...sample[0],id:-1},sample).includes('<img'))
+launch(s=>s,{},card).then(()=>{
  for(const [year,r] of Object.entries(reports)){
   ids.vYear.value=year
   for(const field of ['forecast','forest','boost']){
@@ -35,6 +39,7 @@ launch(s=>s,{}).then(()=>{
    const mae=known.reduce((s,p)=>s+Math.abs(p[field]-p.out),0)/known.length
    assert.equal(+mae.toFixed(2),r.metrics[field])
    assert.equal(ids.accuracy.innerHTML.split('<circle').length-1,known.length)
+   assert(ids.leftPickInfo.innerHTML.includes('Percentiles'))
    assert(ids.drivers.innerHTML.includes('Starting value'))
   }
  }

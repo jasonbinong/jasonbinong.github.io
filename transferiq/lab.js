@@ -46,7 +46,7 @@ async function startLab(){
    if(ranked.length)box.selectedIndex=Math.min(i,ranked.length-1)
    box.onchange=()=>{
     const p=ranked[box.selectedIndex]
-    get(id+'Info').innerHTML=p?`<p>${esc(p.role)} · ${names[p.league]} · Age ${p.age}</p>
+    get(id+'Info').innerHTML=p?scoutingCard(p,values)+`<p>${esc(p.role)} · ${names[p.league]} · Age ${p.age}</p>
      <p>${p.minutes} min · ${p.ga.toFixed(2)} G+A / 90</p>
      <p>Starting value <b>${euro(p.cost)}</b><br>One-year forecast <b>${euro(p.forecast)}</b><br>Projected upside <b>${delta(100*(p.forecast/p.cost-1))}</b></p>
      <hr>Observed a year later · ${euro(p.out)}`:'No matching players'

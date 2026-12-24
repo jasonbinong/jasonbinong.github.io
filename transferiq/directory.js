@@ -72,17 +72,9 @@ $('leagues').onclick=e=>{if(e.target.dataset.league!==undefined){league=e.target
 $('rows').onclick=e=>{const b=e.target.closest('[data-player]');if(!b)return;id=+b.dataset.player;board();if(innerWidth<=880)$('profile').scrollIntoView()}
 $('profile').onclick=e=>{if(e.target.id==='back')$('filters').scrollIntoView()}
 for(const k of ['prev','next'])$(k).onclick=()=>{page+=k==='next'?1:-1;id=null;board();$('filters').scrollIntoView()}
-let current=true,nowPlayers=[],archive=[],photos={},shown=null,updated=''
-function portrait(p){
- const photo=photos[p.photo]
- const color=/^[a-f0-9]{6}$/i.test(p.color)?p.color:'497662'
- return `<span class="shirt" aria-hidden="true"><svg viewBox="0 0 80 80"><path fill="#${color}" stroke="#aac8bd" d="M27 7Q40 23 53 7L63 11L78 30L64 39L59 32V73H21V32L16 39L2 30L17 11Z"/><text x="40" y="51" text-anchor="middle" fill="white" stroke="#10221c" stroke-width="3" paint-order="stroke" font-size="24" font-weight="bold">${clean(p.jersey||p.name.split(' ').map(n=>n[0]).slice(0,2).join(''))}</text></svg>${photo?`<img src="${encodeURI(photo[0]).replaceAll('%25','%')}" loading="lazy" alt="">`:''}</span>`
-}
-document.addEventListener('error',e=>{if(e.target.matches?.('.shirt img'))e.target.remove()},true)
-function credit(p){
- const f=photos[p.photo]
- return f?`<p class="credit"><a href="${encodeURI(f[1])}">Photo by ${clean(f[2])}</a> · <a href="${encodeURI(f[4])}">${clean(f[3])}</a> · Cropped</p>`:''
-}
+let current=true,nowPlayers=[],archive=[],shown=null,updated=''
+function portrait(p){return face(p.photo)}
+function credit(p){return headshots[p.photo]?'<p class="credit"><a href="https://fantasy.premierleague.com/">Premier League portrait</a> · Kit may differ by season</p>':''}
 function seasonButtons(p){
  return ['2026–27','2025–26'].map((s,i)=>`<button type="button" data-year="${i}" aria-pressed="${current===(i===0)}" ${p&&!p.link&&current!==(i===0)?'disabled':''}>${s}</button>`).join('')
 }
@@ -143,15 +135,15 @@ $('rows').textContent=$('profile').textContent=''
 $('dataDate').textContent='Checking the latest league stats…'
 async function loadRosters(){
  const raw='https://raw.githubusercontent.com/jasonbinong/jasonbinong.github.io/main/transferiq/current.json'
- const [data,links,pics,local,remote]=await Promise.all([...['directory','links','photos','current'].map(n=>fetch(n+'.json').then(r=>r.json())),fetch(raw,{signal:AbortSignal.timeout(4500)}).then(r=>r.json()).catch(()=>null)])
+ const [data,links,local,remote]=await Promise.all([...['directory','links','current'].map(n=>fetch(n+'.json').then(r=>r.json())),fetch(raw,{signal:AbortSignal.timeout(4500)}).then(r=>r.json()).catch(()=>null)])
  const feed=remote?.year===2026&&remote?.date>=local.date&&remote.players?.length>2000?remote:local
- updated=feed.date;photos=pics
- archive=data.map(p=>({...p,pos:!p.pos||p.pos==='Missing'?'Unlisted':p.pos,key:norm(p.name+' '+(p.nation||'')),value:p.values.at(-1)?.[1]}))
+ updated=feed.date
+ archive=data.map(p=>({...p,photo:p.id,pos:!p.pos||p.pos==='Missing'?'Unlisted':p.pos,key:norm(p.name+' '+(p.nation||'')),value:p.values.at(-1)?.[1]}))
  const old=new Map(archive.map(p=>[p.id,p]))
  nowPlayers=feed.players.map(p=>{
   const link=old.get(links[p.id])
-  const entry={...p,photo:p.id,link,values:link?.values||[],moves:link?.moves||[],url:link?.url,key:norm(p.name+' '+(p.nation||''))}
-  if(link){link.photo=p.id;link.link=entry}
+  const entry={...p,photo:link?.id,link,values:link?.values||[],moves:link?.moves||[],url:link?.url,key:norm(p.name+' '+(p.nation||''))}
+  if(link){link.link=entry}
   return entry
  })
  $('rosterInfo').textContent='2026–27 · '+nowPlayers.length.toLocaleString('en-US')+' players · 96 clubs'
