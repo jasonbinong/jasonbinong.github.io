@@ -13,17 +13,26 @@ function draftPlayers(pool,budget,sort){
 }
 async function startLab(){
  const get=id=>document.getElementById(id)
- const response=await fetch('forecasts.json')
+ const response=await fetch('forecasts.json?v=models')
  if(!response.ok)throw Error()
  const reports=await response.json()
  const euro=n=>n==null?'Missing':'€'+Number(n.toFixed(2))+'m'
  const delta=n=>(n>0?'+':'')+n.toFixed(1)+'%'
  const sum=(rows,key)=>rows.reduce((a,p)=>a+p[key],0)
  get('backtests').innerHTML=Object.entries(reports).reverse().map(([year,r])=>
-   `<tr><td>${year} → ${+year+1}</td><td>${r.known} / ${r.players.length}</td><td>${euro(r.base)}</td><td>${euro(r.model)}</td><td>${r.model<r.base?'Model':'Unchanged'}</td></tr>`).join('')
+   `<tr><td>${year} → ${+year+1}</td><td>${r.known} / ${r.players.length}</td>${Object.values(r.metrics).map(x=>'<td>'+(x===Math.min(...Object.values(r.metrics))?'<b>'+euro(x)+'</b>':euro(x))+'</td>').join('')}</tr>`).join('')
  function run(){
   const report=reports[get('vYear').value]
-  const pool=report.players.filter(p=>!get('vRole').value||p.role===get('vRole').value)
+  const key=get('modelPick').value
+  const values=report.players.map(p=>({...p,forecast:p[key]}))
+  const known=values.filter(p=>p.out!=null)
+  const max=Math.ceil(Math.max(...known.flatMap(p=>[p.out,p.forecast]))/10)*10
+  const scale=v=>290*v/max
+  get('plotTitle').textContent=get('modelPick').selectedOptions[0].text+' · June '+get('vYear').value+' · '+known.length+' observed'
+  get('accuracy').innerHTML='<svg viewBox="0 0 400 365" fill="#cadbd0" font-size="12"><text x="42" y="17">Predicted (€m)</text><path d="M44 30V320H334M44 320L334 30" stroke="#799a87" fill="none"/><text x="25" y="325">0</text><text x="8" y="35">'+max+'</text><text x="324" y="338">'+max+'</text><text x="116" y="356">Observed value (€m)</text>'+known.map(p=>'<circle cx="'+(44+scale(p.out))+'" cy="'+(320-scale(p.forecast))+'" r="4" fill="#c1fa76" opacity=".63"><title>'+esc(p.name)+' · Forecast '+euro(p.forecast)+' · Observed '+euro(p.out)+'</title></circle>').join('')+'</svg>'
+  const drivers=Object.entries(report.importance[key]).sort((a,b)=>b[1]-a[1])
+  get('drivers').innerHTML=drivers.map(([name,v])=>'<div style="margin-top:14px">'+name+'<b style="float:right">'+(v<0?'−':'+')+euro(Math.abs(v))+'</b><div style="background:#395545;margin-top:6px"><div style="height:6px;background:'+(v<0?'#ffba88':'#c1fa76')+';width:'+Math.abs(v)*100/Math.max(...drivers.map(x=>Math.abs(x[1])))+'%"></div></div></div>').join('')
+  const pool=values.filter(p=>!get('vRole').value||p.role===get('vRole').value)
   const {ranked,picked,spent}=draftPlayers(pool,+get('vBudget').value,get('vSort').value)
   const observed=picked.filter(p=>p.out!=null)
   const actual=observed.length?delta(100*(sum(observed,'out')/sum(observed,'cost')-1)):'Unavailable'
@@ -45,7 +54,7 @@ async function startLab(){
    box.onchange()
   }
  }
- for(const id of ['vYear','vRole','vBudget','vSort'])get(id).onchange=run
+ for(const id of ['modelPick','vYear','vRole','vBudget','vSort'])get(id).onchange=run
  run()
 }
 

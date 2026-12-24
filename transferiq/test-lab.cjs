@@ -16,3 +16,27 @@ for(const r of Object.values(reports)){
 }
 assert.equal(draft([],20,'gain').spent,0)
 console.log('Forecast checks passed')
+const fs=require('node:fs')
+const ids={}
+global.document={getElementById:id=>ids[id]??={
+ value:({modelPick:'forecast',vYear:'2025',vBudget:'20',vSort:'gain'})[id]||'',
+ selectedOptions:[{text:'Model'}],replaceChildren(){}
+}}
+global.Option=class{}
+global.fetch=async()=>({ok:true,json:async()=>reports})
+const launch=Function('esc','names',fs.readFileSync('lab.js','utf8').replace('startLab().catch','return startLab().catch'))
+launch(s=>s,{}).then(()=>{
+ for(const [year,r] of Object.entries(reports)){
+  ids.vYear.value=year
+  for(const field of ['forecast','forest','boost']){
+   ids.modelPick.value=field
+   ids.modelPick.onchange()
+   const known=r.players.filter(p=>p.out!=null)
+   const mae=known.reduce((s,p)=>s+Math.abs(p[field]-p.out),0)/known.length
+   assert.equal(+mae.toFixed(2),r.metrics[field])
+   assert.equal(ids.accuracy.innerHTML.split('<circle').length-1,known.length)
+   assert(ids.drivers.innerHTML.includes('Starting value'))
+  }
+ }
+ console.log('All 12 model/window combinations passed')
+})

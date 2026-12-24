@@ -46,3 +46,11 @@ The default 2026-27 league figures come from ESPN team rosters, checked every fo
 Run `python forecast.py path/to/transfermarkt-datasets.duckdb` with DuckDB and NumPy. The published run uses the study archive. Run `node test-lab.cjs` and `node test-study.cjs` to verify metrics, selection and filters.
 
 For each June from 2022 through 2025, fit ridge regression (fixed penalty 10) on earlier June cohorts with observed positive follow-up values. Standardize log starting value, age, log minutes, G+A/90 and league and role indicators using training rows only. Exponentiate predicted log growth and multiply by starting valuation. Compare mean absolute error to carrying forward the starting value on the same observed players. This estimates a typical valuation change, not a sale price. The greedy shortlist does not guarantee an optimal squad. Roles reflect archive metadata and incomplete follow-up can bias errors.
+
+## Model comparison and downloads
+
+[Two-page brief](TransferIQ-report.pdf) · [Tableau workbook](Accuracy.twbx) · [Matched forecasts](accuracy.csv)
+
+Install scikit-learn 1.6.1, XGBoost 2.1.4 and ReportLab alongside DuckDB and NumPy. Run forecast.py as above, then run python accuracy.py to rebuild the packaged workbook. Run python report.py for the written brief. The brief contains interpretation and fixed figures for this snapshot and must be reviewed before reuse with another dataset.
+
+The same training rows and standardized predictors feed Ridge, Random Forest (150 trees, minimum 12 rows per leaf) and XGBoost (90 rounds, depth 3, learning rate 0.04). The test windows are descriptive historical comparisons. Each point in the workbook is a player-season, with observed value on the horizontal axis and estimated value on the vertical axis in € millions. The full cohort errors use only available outcomes. The site shows the mean increase in error for ten independent shuffles per input, permuting category indicators as a group. This tests the growth model while keeping the original euro conversion fixed.
