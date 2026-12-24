@@ -3,7 +3,7 @@ const assert = require('node:assert/strict')
 async function run(){
  const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL || undefined})
  try {
-  for(const width of [375,1440]){
+  for(const width of [320,375,430,768,1440]){
    const page = await browser.newPage({viewport:{width,height:850}})
    const errors = []
    page.on('pageerror', e=>errors.push(e.message))
@@ -16,6 +16,17 @@ async function run(){
     const study=await page.getAttribute('#study','href')
     assert.ok(require('fs').existsSync(study))
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   }
+   await page.locator('.choices button').last().press('ArrowRight')
+   assert.equal(await page.innerText('#name'),'15 Weeks at UMBC')
+   await page.locator('.brand').press('ArrowLeft')
+   assert.equal(await page.innerText('#name'),'15 Weeks at UMBC')
+   await page.emulateMedia({reducedMotion:'reduce'})
+   assert.equal(await page.locator('.skyfx').evaluate(el=>getComputedStyle(el).display),'none')
+   for (const path of ['umbc-game','beyond-apply']){
+     await page.goto('http://127.0.0.1:8080/'+path+'-case-study.html')
+     await page.locator('img').evaluate(img=>img.decode())
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
    }
    assert.deepEqual(errors,[])
    console.log(width,'passed')

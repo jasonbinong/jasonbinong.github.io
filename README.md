@@ -1,5 +1,7 @@
 # Binong Arcade · Jason Binong
 
+[![Project checks](https://github.com/jasonbinong/jasonbinong.github.io/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/jasonbinong/jasonbinong.github.io/actions/workflows/quality.yml)
+
 [![Open the portfolio](assets/binong-arcade-linkedin.png)](https://jasonbinong.github.io/)
 
 I build software and analyze data. On the [live portfolio](https://jasonbinong.github.io/), use the arrow keys to switch projects and select **Start** to try one.
