@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-const draft=Function(require('fs').readFileSync('lab.js','utf8').split('async function startLab')[0]+';return draftPlayers'), reports=require('./forecasts.json')
+const draft=Function(require('fs').readFileSync('lab.js','utf8').split('async function startLab')[0]+';return draftPlayers')(), reports=require('./forecasts.json')
 for(const r of Object.values(reports)){
  const known=r.players.filter(p=>p.out!=null)
  assert.equal(known.length,r.known)
