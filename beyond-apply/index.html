@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beyond Apply</title><link rel="icon" type="image/svg+xml" href="offset.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=taxonomy-1">
+<link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="explore.css"><link rel="stylesheet" href="workspace.css?v=6"><link rel="stylesheet" href="indigo.css?v=2"></head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" aria-label="Beyond Apply navigation">
+      <div class="brand">
+        <div class="brand-mark"><img src="offset.svg" width="38" height="38" alt=""></div>
+        <div>
+          <h1>Beyond <span>Apply</span></h1>
+          <p>Career workspace</p>
+        </div>
+      </div>
+
+      <nav id="mainNav" aria-label="Main"><button class="nav-item" data-view="journey">Home</button><button class="nav-item" data-view="explore">Explore</button><button class="nav-item" data-view="applications">Applications</button><button class="nav-item" data-view="intelligence">Intelligence</button><button class="nav-item" data-view="goals">Growth</button><button class="nav-item" data-view="profile">Profile</button></nav>
+    <div id="quick"><button id="quickMatch">Role match</button><button id="newApp">＋ Add application</button><button id="initials" aria-label="Open profile">Me</button></div></aside>
+
+    <section class="workspace">
+      <nav id="sectionNav" aria-label="Section"></nav><h2 id="viewTitle" hidden>Home</h2>
+<section class="view active" id="journeyView"></section>
+<section class="view" id="focusView">
+<div class="intro"><div><small>ROLE MATCH &nbsp; / &nbsp; BEYOND APPLY</small><h2>What does your resume prove?</h2><p>Compare one job with your experience. Find the evidence, then choose a next step.</p></div><button id="tryMatch">Try an example ↗</button></div>
+<form id="matchForm"><div class="pair">
+<div><div class="cap"><label for="cv">01 &nbsp; Your resume</label><button type="button" id="loadCv">Use saved resume</button></div>
+<textarea required id="cv" maxlength="60000" placeholder="Paste your resume or load a PDF below."></textarea>
+<input type="file" id="cvPdf" accept=".pdf,application/pdf" aria-label="Upload resume PDF"></div>
+<div><div class="cap"><label for="posting">02 &nbsp; Job description</label></div>
+<textarea required id="posting" maxlength="60000" placeholder="Paste the role’s responsibilities and qualifications here."></textarea>
+<small>Include required and preferred skills.</small></div></div>
+<div class="matchFoot"><small>Matching runs in this tab. These drafts aren’t saved.</small><button type="reset">Clear</button><button class="run">Compare skills →</button></div></form>
+<p id="matchMessage" role="status"></p><div id="reportMatch" hidden></div>
+</section>
+<section class="view" id="dashboardView">
+        <section class="hero-card">
+          <div>
+            <p class="eyebrow">Career readiness</p>
+            <h3 id="readinessTitle">Building momentum</h3>
+            <p id="readinessSummary">Your operating system is ready.</p>
+          </div>
+          <div class="score-ring">
+            <span id="careerScore">0</span>
+            <small>/100</small>
+          </div>
+        </section>
+
+        <section class="challenge-strip" aria-label="IBM AI Builders Challenge overview">
+          <div>
+            <p class="eyebrow">IBM SkillsBuild AI Builders Challenge</p>
+            <h3>Beyond Apply turns scattered career prep into explainable next steps.</h3>
+            <p>
+              Built as a student-focused AI solution, Beyond Apply combines profile data, applications, skills,
+              projects, resume notes, and deadlines to produce readiness signals, priority alerts, and a weekly action plan.
+            </p>
+          </div>
+          <div class="challenge-points">
+            <span>Problem: fragmented internship prep</span>
+            <span>AI role: coaching and prioritization logic</span>
+            <span>Impact: clearer next actions for students</span>
+          </div>
+        </section>
+
+        <section class="profile-strip">
+          <form id="profileForm" class="profile-form">
+            <label>
+              Name
+              <input name="displayName" placeholder="Your name">
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" placeholder="you@example.edu">
+            </label>
+            <label>
+              Target role
+              <input name="targetRole" list="roleOptions" placeholder="Your target role">
+            </label>
+            <label>
+              Major
+              <input name="major" placeholder="Your major">
+            </label>
+            <label>
+              Graduation
+              <input name="graduation" placeholder="Expected graduation">
+            </label>
+            <label>
+              Weekly focus hours
+              <input name="weeklyHours" type="number" min="0" max="80" placeholder="8">
+            </label>
+            <button class="primary-button" type="submit">Save Profile</button>
+          </form>
+          <datalist id="roleOptions"></datalist>
+        </section>
+
+        <section class="metrics-grid">
+          <article class="metric-card"><span>Active applications</span><strong id="activeApps">0</strong></article>
+          <article class="metric-card"><span>Certs in progress</span><strong id="activeCerts">0</strong></article>
+          <article class="metric-card"><span>Portfolio projects</span><strong id="projectCount">0</strong></article>
+          <article class="metric-card"><span>Network touches</span><strong id="networkCount">0</strong></article>
+          <article class="metric-card"><span>Skill coverage</span><strong id="skillCoverage">0%</strong></article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel priority-panel">
+            <div class="panel-heading">
+              <h3>Priority Alerts</h3>
+              <span>What needs attention now</span>
+            </div>
+            <div class="alert-list" id="priorityAlerts"></div>
+          </article>
+
+          <article class="panel activity-panel">
+            <div class="panel-heading">
+              <h3>Recent Activity</h3>
+              <span>Workspace timeline</span>
+            </div>
+            <div class="activity-list" id="recentActivity"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>AI Coach</h3>
+              <span>Generated from your workspace</span>
+            </div>
+            <div class="coach-list" id="coachList"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Weekly Career Plan</h3>
+              <span>Prioritized next actions</span>
+            </div>
+            <div class="action-plan-list" id="weeklyPlan"></div>
+            <div class="button-row">
+              <button class="secondary-button" id="copyWeeklyPlanButton" type="button">Copy Plan</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Upcoming Deadlines</h3>
+              <span>Next 30 days</span>
+            </div>
+            <div class="timeline-list" id="deadlineList"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Pipeline Analytics</h3>
+              <span>Live workspace health</span>
+            </div>
+            <div class="analytics-list" id="analyticsList"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Skill Gap Map</h3>
+              <span>Target-role alignment</span>
+            </div>
+            <div class="skill-gap-list" id="dashboardSkillGaps"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Workspace Data Model</h3>
+              <span>Database-ready design</span>
+            </div>
+            <div class="schema-preview" id="schemaPreview"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h3>Readiness Timeline</h3>
+            <span>Progress signals</span>
+          </div>
+          <div class="timeline-chart" id="readinessTimeline"></div>
+        </section>
+      </section>
+
+      <section class="view" id="applicationsView">
+        <div class="dashboard-grid app-detail-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>Internship Application Tracker</h3>
+            <span id="applicationStats">0 applications</span>
+          </div>
+          <div class="list-tools">
+            <input id="applicationSearch" placeholder="Search applications">
+            <select id="applicationFilter">
+              <option value="all">All statuses</option>
+              <option>Saved</option>
+              <option>Applied</option>
+              <option>Interviewing</option>
+              <option>Offer</option>
+              <option>Rejected</option>
+              <option>Follow-up needed</option>
+              <option>Deadline approaching</option>
+            </select>
+          </div>
+          <form class="entry-form" id="applicationForm">
+            <input name="company" placeholder="Company" required>
+            <input name="role" placeholder="Role" required>
+            <select name="status">
+              <option>Saved</option>
+              <option>Applied</option>
+              <option>Interviewing</option>
+              <option>Offer</option>
+              <option>Rejected</option>
+              <option>Follow-up needed</option>
+              <option>Deadline approaching</option>
+            </select>
+            <input name="deadline" type="date" aria-label="Deadline (optional)">
+            <input name="link" placeholder="Posting link">
+            <input name="notes" placeholder="Notes / next action">
+            <button class="primary-button" type="submit">Add</button>
+          </form>
+          <div class="table-list" id="applicationsList"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>Application Detail</h3>
+            <span id="applicationDetailLabel">Select a role</span>
+          </div>
+          <div class="application-detail" id="applicationDetail"></div>
+        </article>
+        </div>
+      </section>
+
+      <section class="view studio" id="intelligenceView"></section>
+      <section class="view" id="exploreView">
+        <section class="market-hero">
+          <div>
+            <p class="eyebrow">Career taxonomy</p>
+            <h3>Explore career families, compare fit, and save opportunities into your pipeline.</h3>
+            <p>Beyond Apply maps target roles across AI, data, software, cybersecurity, cloud, product, business, research, and public-sector paths so you know what to pursue next.</p>
+          </div>
+          <div class="market-search">
+            <label>
+              Search roles
+              <input id="roleSearch" placeholder="AI, finance, research, cybersecurity">
+            </label>
+            <label>
+              Career cluster
+              <select id="roleClusterFilter">
+                <option value="all">All clusters</option>
+                <option value="AI">AI</option>
+                <option value="Data">Data</option>
+                <option value="Software">Software</option>
+                <option value="Cloud">Cloud</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Product">Product</option>
+                <option value="UX">UX</option>
+                <option value="Business">Business</option>
+                <option value="IT">IT</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="role-grid" id="roleExplorer"></section>
+
+        <section class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Opportunity examples</h3>
+              <span>Demo only</span>
+            </div>
+            <div class="opportunity-list" id="opportunityList"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Path Builder</h3>
+              <span>Role-specific next steps</span>
+            </div>
+            <div class="action-plan-list" id="pathBuilder"></div>
+          </article>
+        </section>
+      </section>
+
+      <section class="view" id="jobBoardView"><p>Demo templates only. Dates and positions are illustrative.</p>
+        <section class="market-hero">
+          <div>
+            <p class="eyebrow">Saved job board</p>
+            <h3>Browse opportunity templates and save the strongest matches to your pipeline.</h3>
+            <p>This board is a functional career-search layer for Beyond Apply. It uses role fit, skill proof, deadlines, and application status to recommend where to focus.</p>
+          </div>
+          <div class="market-search">
+            <label>
+              Search opportunities
+              <input id="jobBoardSearch" placeholder="Software, AI, data, cloud">
+            </label>
+            <label>
+              Cluster
+              <select id="jobBoardCluster">
+                <option value="all">All clusters</option>
+                <option value="AI">AI</option>
+                <option value="Data">Data</option>
+                <option value="Software">Software</option>
+                <option value="Cloud">Cloud</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Product">Product</option>
+                <option value="UX">UX</option>
+                <option value="Business">Business</option>
+                <option value="IT">IT</option>
+              </select>
+            </label>
+          </div>
+        </section>
+        <section class="job-board-grid" id="jobBoardList"></section>
+      </section>
+
+      <section class="view" id="opportunitiesView">
+        <section class="market-hero">
+          <div>
+            <p class="eyebrow">Opportunity tracker</p>
+            <h3>Track internships, fellowships, hackathons, scholarships, and career programs in one place.</h3>
+            <p>Use this as the top of the funnel before deciding what belongs in your application pipeline.</p>
+          </div>
+          <div class="market-search">
+            <label>
+              Filter
+              <select id="opportunityTypeFilter">
+                <option value="all">All types</option>
+                <option>Internship</option>
+                <option>Fellowship</option>
+                <option>Hackathon</option>
+                <option>Scholarship</option>
+                <option>Career Program</option>
+              </select>
+            </label>
+          </div>
+        </section>
+        <div class="dashboard-grid app-detail-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Opportunity Inbox</h3>
+              <span id="opportunityStats">0 saved</span>
+            </div>
+            <form class="entry-form" id="opportunityForm">
+              <input name="name" placeholder="Opportunity name" required>
+              <select name="type">
+                <option>Internship</option>
+                <option>Fellowship</option>
+                <option>Hackathon</option>
+                <option>Scholarship</option>
+                <option>Career Program</option>
+              </select>
+              <input name="organization" placeholder="Organization" required>
+              <input name="deadline" type="date" required>
+              <input name="link" placeholder="Application link">
+              <input name="notes" placeholder="Why it matters / next step">
+              <button class="primary-button" type="submit">Add</button>
+            </form>
+            <div class="card-list" id="opportunitiesList"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Opportunity Strategy</h3>
+              <span>What to prioritize</span>
+            </div>
+            <div class="coach-list" id="opportunityStrategy"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="certificationsView">
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>Certification Tracker</h3>
+            <span>Study pipeline</span>
+          </div>
+          <form class="entry-form" id="certificationForm">
+            <input name="name" placeholder="Certification" required>
+            <input name="provider" placeholder="Provider" required>
+            <input name="progress" type="number" min="0" max="100" placeholder="Progress %" required>
+            <input name="target" type="date" required>
+            <input name="link" placeholder="Course / credential link">
+            <button class="primary-button" type="submit">Add</button>
+          </form>
+          <div class="card-list" id="certificationsList"></div>
+        </article>
+      </section>
+
+      <section class="view" id="projectsView">
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>Project Portfolio</h3>
+            <span>Evidence for recruiters</span>
+          </div>
+          <form class="entry-form" id="projectForm">
+            <input name="name" placeholder="Project name" required>
+            <input name="stack" placeholder="Tech stack" required>
+            <select name="stage">
+              <option>Planning</option>
+              <option>Building</option>
+              <option>Published</option>
+              <option>Improving</option>
+            </select>
+            <input name="link" placeholder="GitHub, live site, or project link">
+            <input name="impact" placeholder="Impact / result">
+            <button class="primary-button" type="submit">Add</button>
+          </form>
+          <div class="card-list" id="projectsList"></div>
+        </article>
+      </section>
+
+      <section class="view" id="networkingView">
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>Networking CRM</h3>
+            <span>Follow-ups and relationships</span>
+          </div>
+          <form class="entry-form" id="networkForm">
+            <input name="name" placeholder="Person" required>
+            <input name="organization" placeholder="Company / community" required>
+            <select name="status">
+              <option>To contact</option>
+              <option>Messaged</option>
+              <option>Met</option>
+              <option>Follow up</option>
+            </select>
+            <input name="next" type="date" required>
+            <input name="notes" placeholder="Context / message idea">
+            <button class="primary-button" type="submit">Add</button>
+          </form>
+          <div class="table-list" id="networkingList"></div>
+        </article>
+      </section>
+
+      <section class="view" id="interviewsView">
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>Schedule an interview</h3>
+            <span>Upcoming sessions</span>
+          </div>
+          <form class="entry-form" id="interviewForm">
+            <input name="role" placeholder="Target role" required>
+            <input name="company" placeholder="Company" required>
+            <select name="type">
+              <option>Behavioral</option>
+              <option>Technical</option>
+              <option>Case</option>
+              <option>Portfolio review</option>
+            </select>
+            <input name="date" type="date" required>
+            <input name="notes" placeholder="Practice focus">
+            <button class="primary-button" type="submit">Add</button>
+          </form>
+          <div class="card-list" id="interviewsList"></div>
+        </article>
+      </section>
+
+      <section class="view" id="skillsView">
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Skill Inventory</h3>
+              <span>Proof-backed skills</span>
+            </div>
+            <form class="entry-form" id="skillForm">
+              <input name="name" placeholder="Skill" required>
+              <select name="category">
+                <option>Data</option>
+                <option>AI</option>
+                <option>Software</option>
+                <option>Cloud</option>
+                <option>Business</option>
+              </select>
+              <input name="level" type="number" min="0" max="100" placeholder="Confidence %" required>
+              <input name="evidence" placeholder="Project, cert, or coursework proof">
+              <button class="primary-button" type="submit">Add</button>
+            </form>
+            <div class="card-list" id="skillsList"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Role Fit Analyzer</h3>
+              <span id="roleFitLabel">0% aligned</span>
+            </div>
+            <div class="skill-gap-list" id="skillsGapList"></div>
+            <div class="button-row">
+              <button class="primary-button" id="downloadSqlButton" type="button">Download SQL Schema</button>
+              <button class="secondary-button" id="downloadPlanButton" type="button">Download Career Plan</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="resumeView">
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Resume Review</h3>
+              <span id="resumeUploadStatus">PDF or text</span>
+            </div>
+            <div class="resume-upload-zone">
+              <label>
+                Upload resume PDF
+                <input id="resumePdfInput" type="file" accept="application/pdf">
+              </label>
+              <p>Upload a PDF to extract the text, save it in the vault, and generate an honest review.</p>
+            </div>
+            <textarea id="resumeDraft" spellcheck="false"></textarea>
+            <div class="button-row">
+              <button class="primary-button" id="reviewResumeButton" type="button">Review Resume</button>
+              <button class="secondary-button" id="saveResumeButton" type="button">Save Notes</button>
+              <button class="secondary-button" id="downloadResumeButton" type="button">Download TXT</button>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Resume Coach</h3>
+              <span>Instant checklist</span>
+            </div>
+            <div class="coach-list" id="resumeCoach"></div>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>Resume Bullet Builder</h3>
+            <span>Action + tool + result</span>
+          </div>
+          <form class="entry-form bullet-form" id="bulletBuilderForm">
+            <input name="action" placeholder="Action verb, e.g. Built" required>
+            <input name="tool" placeholder="Tool or method, e.g. FastAPI + SQLite" required>
+            <input name="project" placeholder="Project or workflow" required>
+            <input name="result" placeholder="Measurable result or user impact" required>
+            <button class="primary-button" type="submit">Build Bullet</button>
+          </form>
+          <div class="bullet-output" id="bulletOutput"></div>
+        </article>
+      </section>
+
+      <section class="view" id="aiToolsView">
+        <section class="market-hero">
+          <div>
+            <p class="eyebrow">AI career tools</p>
+            <h3>Get role-aware feedback on your resume, interviews, applications, and weekly plan.</h3>
+            <p>Beyond Apply uses your saved profile, applications, projects, skills, and resume notes to produce explainable career guidance. No data is sent to an AI provider unless you click a tool.</p>
+          </div>
+          <div class="market-search">
+            <label>
+              Tool
+              <select id="aiToolSelect">
+                <option value="resume_review">Resume Review</option>
+                <option value="cover_letter">Cover Letter Draft</option>
+                <option value="interview_prep">Interview Practice</option>
+                <option value="role_fit">Explain Role Fit</option>
+                <option value="roadmap">Role Roadmap</option>
+                <option value="weekly_plan">Weekly Career Plan</option>
+                <option value="networking_message">Networking Message</option>
+                <option value="follow_up">Application Follow-up</option>
+                <option value="opportunity_strategy">Opportunity Strategy</option>
+              </select>
+            </label>
+            <label>
+              Saved application
+              <select id="aiApplicationSelect"></select>
+            </label>
+          </div>
+        </section>
+
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Job Importer</h3>
+              <span id="jdScoreLabel">Import a role</span>
+            </div>
+            <div class="form-grid compact-form">
+              <label>
+                Source
+                <select id="jobSourceSelect">
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Intern List">Intern List</option>
+                  <option value="Handshake">Handshake</option>
+                  <option value="Simplify">Simplify</option>
+                  <option value="Company Site">Company Site</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+              <label>
+                Job URL
+                <input id="jobUrlInput" type="url" placeholder="https://company.com/careers/role">
+              </label>
+              <label>
+                Company
+                <input id="jobCompanyInput" type="text" placeholder="Company name">
+              </label>
+              <label>
+                Role
+                <input id="jobRoleInput" type="text" placeholder="AI intern, data analyst, SWE intern">
+              </label>
+              <label>
+                Deadline
+                <input id="jobDeadlineInput" type="date">
+              </label>
+            </div>
+            <textarea id="jobDescriptionInput" placeholder="Paste the job description. Beyond Apply will extract skills, keywords, resume gaps, and interview topics."></textarea>
+            <div class="button-row">
+              <button class="primary-button" id="analyzeJobButton" type="button">Analyze Job Posting</button>
+              <button class="secondary-button" id="saveAnalyzedJobButton" type="button">Save To Pipeline</button>
+            </div>
+            <div class="jd-output" id="jobAnalysisOutput"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>AI Output</h3>
+              <span id="aiProviderLabel">Local fallback ready</span>
+            </div>
+            <textarea id="aiPromptInput" placeholder="Paste a resume bullet, interview focus, or any extra context you want Beyond Apply to use."></textarea>
+            <div class="button-row">
+              <button class="primary-button" id="runAiToolButton" type="button">Run AI Tool</button>
+              <button class="secondary-button" id="copyAiOutputButton" type="button">Copy Output</button>
+            </div>
+            <div class="ai-output" id="aiOutput"></div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>AI Chat Coach</h3>
+            <span>Uses workspace context</span>
+          </div>
+          <div class="chat-thread" id="chatThread"></div>
+          <form class="chat-form" id="chatCoachForm">
+            <input name="message" placeholder="Ask Beyond Apply what to do today, how to improve a bullet, or how ready you are." required>
+            <button class="primary-button" type="submit">Send</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="view" id="profileView">
+        <section class="profile-hero panel">
+          <div>
+            <p class="eyebrow">Student profile</p>
+            <h3 id="profileNameHeading">Your Beyond Apply profile</h3>
+            <p id="profileSummary">Add your profile, target role, skills, and project proof to build a recruiter-ready career profile.</p>
+          </div>
+          <div class="score-ring">
+            <span id="profileScore">0</span>
+            <small>/100</small>
+          </div>
+        </section>
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Profile Snapshot</h3>
+              <span>Career identity</span>
+            </div>
+            <div class="profile-snapshot" id="profileSnapshot"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Proof Portfolio</h3>
+              <span>Recruiter evidence</span>
+            </div>
+            <div class="profile-proof" id="profileProof"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="accountView"><div class="header-actions">
+          <span class="sync-pill" id="syncStatus">Local mode</span>
+          <button class="secondary-button" id="clearButton" type="button">New Workspace</button>
+          <button class="secondary-button" id="sampleButton" type="button">Open demo ↗</button>
+          <button class="secondary-button" id="importButton" type="button">Import Snapshot</button>
+          <button class="primary-button" id="exportButton" type="button">Export Snapshot</button>
+          <input id="importFile" type="file" accept="application/json" hidden>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Workspace Account</h3>
+              <span id="accountStatus">Local account</span>
+            </div>
+            <form class="entry-form onboarding-form" id="accountForm">
+              <input name="workspaceName" placeholder="Workspace name" required>
+              <input name="email" type="email" placeholder="Student email" required>
+              <select name="mode">
+                <option value="Private">Private workspace</option>
+                <option value="Mentor review">Mentor review workspace</option>
+                <option value="Portfolio proof">Portfolio proof workspace</option>
+              </select>
+              <button class="primary-button" type="submit">Save Account</button>
+            </form>
+            <div class="coach-list" id="accountSummary"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Data Controls</h3>
+              <span>Privacy-first</span>
+            </div>
+            <div class="action-plan-list" id="accountControls"></div>
+            <div class="button-row">
+              <button class="secondary-button" id="downloadAccountButton" type="button">Download Data</button>
+              <button class="secondary-button" id="resetAccountButton" type="button">Reset Workspace</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="goalsView">
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>Your goals</h3>
+            <span>Track progress weekly</span>
+          </div>
+          <form class="entry-form" id="goalForm">
+            <input name="goal" placeholder="Goal" required>
+            <input name="category" placeholder="Category" required>
+            <input name="progress" type="number" min="0" max="100" placeholder="Progress %" required>
+            <input name="due" type="date" required>
+            <input name="nextStep" placeholder="Next step">
+            <button class="primary-button" type="submit">Add</button>
+          </form>
+          <div class="card-list" id="goalsList"></div>
+        </article>
+      </section>
+
+      <section class="view" id="onboardingView">
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Student Onboarding</h3>
+              <span>Build a workspace in 2 minutes</span>
+            </div>
+            <form class="entry-form onboarding-form" id="onboardingForm">
+              <select name="targetRole" required>
+                <option value="">Select a target role</option>
+                <option>AI Data Analyst Intern</option>
+                <option>Software Engineering Intern</option>
+                <option>Business Intelligence Intern</option>
+                <option>Product Analyst Intern</option>
+                <option>Cloud / Systems Intern</option>
+                <option>AI Product Builder</option>
+              </select>
+              <input name="major" placeholder="Major" required>
+              <input name="graduation" placeholder="Graduation year or term" required>
+              <input name="weeklyHours" type="number" min="0" max="80" placeholder="Weekly focus hours" required>
+              <select name="primaryGoal">
+                <option>Land an internship</option>
+                <option>Build a stronger portfolio</option>
+                <option>Prepare for interviews</option>
+                <option>Choose what to learn next</option>
+              </select>
+              <button class="primary-button" type="submit">Create Plan</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Launch Checklist</h3>
+              <span id="onboardingProgress">0% complete</span>
+            </div>
+            <div class="action-plan-list" id="onboardingChecklist"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="caseStudyView">
+        <section class="hero-card case-study-hero">
+          <div>
+            <p class="eyebrow">Product case study</p>
+            <h3>Beyond Apply turns career prep into a trackable system.</h3>
+            <p>Students usually spread applications, projects, certifications, networking, and resume drafts across disconnected tools. Beyond Apply brings those workflows into one operating system and generates readiness signals from the data students already maintain.</p>
+          </div>
+          <div class="score-ring">
+            <span id="caseStudyScore">0</span>
+            <small>/100</small>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Problem</h3>
+              <span>Student workflow gap</span>
+            </div>
+            <div class="coach-list" id="caseStudyProblem"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>System Design</h3>
+              <span>How the product works</span>
+            </div>
+            <div class="schema-preview" id="caseStudySystem"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Evidence</h3>
+              <span>Current workspace</span>
+            </div>
+            <div class="analytics-list" id="caseStudyEvidence"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Next Version</h3>
+              <span>Startup path</span>
+            </div>
+            <div class="action-plan-list" id="caseStudyRoadmap"></div>
+          </article>
+        </section>
+
+        <section class="challenge-strip challenge-strip-light" aria-label="Challenge submission story">
+          <div>
+            <p class="eyebrow">Challenge submission story</p>
+            <h3>Why this belongs in the AI Builders Challenge</h3>
+            <p>
+              The product shows how AI-assisted decision support can be applied to a practical student problem:
+              turning messy career preparation data into explainable guidance without hiding the evidence behind each recommendation.
+            </p>
+          </div>
+          <div class="challenge-points">
+            <span>Target user: college students seeking internships</span>
+            <span>Product walkthrough: dashboard, coach, weekly plan, backend report</span>
+            <span>Next step: connect IBM Granite or watsonx for generated coaching</span>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="edit-dialog" id="editDialog">
+    <form method="dialog" class="edit-panel" id="editForm">
+      <div class="panel-heading">
+        <h3 id="editTitle">Edit Item</h3>
+        <button class="delete-button" value="cancel" type="submit">Close</button>
+      </div>
+      <div class="edit-fields" id="editFields"></div>
+      <div class="button-row">
+        <button class="primary-button" id="saveEditButton" value="default" type="submit">Save Changes</button>
+        <button class="secondary-button" value="cancel" type="submit">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="app.js?v=market1"></script><script src="focus.js?v=market1"></script>
+<script src="journey.js"></script><script src="assets/brands/icons.js"></script><script src="employers.js"></script><script src="skills.js"></script><script src="search-engine.js?v=5"></script><script src="intelligence.js"></script><script src="studio.js?v=market1"></script><script src="practice.js"></script><script src="navigation.js?v=offset"></script></body>
+</html>
+
+
