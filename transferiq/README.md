@@ -1,5 +1,9 @@
 # TransferIQ
-[Player directory](https://jasonbinong.github.io/transferiq/) · [Scouting study](https://jasonbinong.github.io/transferiq/study.html) · [Tableau Public](https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard) · [Data source](https://github.com/dcaribou/transfermarkt-datasets)
+[Scouting study](https://jasonbinong.github.io/transferiq/) · [Player directory](https://jasonbinong.github.io/transferiq/directory.html#directory) · [Tableau Public](https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard) · [Data source](https://github.com/dcaribou/transfermarkt-datasets)
+
+## Fee benchmark
+
+Run `python evaluate.py` after rebuilding players.csv (Python 3.10+). Each positive fee is held out once. Fit ordinary least squares on the other valuations and fees, clipping negative estimates to zero. Compare mean absolute errors with the raw valuations. This same-window comparison cannot establish future performance.
 
 ## Player directory and match results
 

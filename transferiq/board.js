@@ -4,14 +4,31 @@ for(const role of new Set(players.map(p=>p.role_name))) $('role').add(new Option
 let page=0,selected
 const money=x=>x==null?'Unreported':'€'+x+'m'
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+
+const ranks=players.map(p=>({
+ ...p,
+ output:100*players.filter(q=>(q.goals+q.assists)*p.minutes<(p.goals+p.assists)*q.minutes).length/(players.length-1),
+ cheap:100*players.filter(q=>q.value_m>p.value_m).length/(players.length-1)
+}))
+$('leagueStats').innerHTML=Object.entries(names).map(([id,name])=>{
+ const values=players.filter(p=>p.value_m<=20&&p.league===id).map(p=>p.ga90).sort((a,b)=>a-b)
+ const median=(values[Math.floor(values.length/2)]+values[Math.floor((values.length-1)/2)])/2
+ return {name,median,n:values.length}
+}).sort((a,b)=>b.median-a.median).map(x=>'<div>'+x.name+'<strong>'+x.median.toFixed(2)+'</strong><small>'+x.n+' players</small></div>').join('')
+$('evaluation').innerHTML='<p>Mean absolute error across '+evaluation.n+' positive fees at all valuations</p><b>Market value &nbsp; €'+evaluation.baseline+'m</b><br>Linear regression &nbsp; €'+evaluation.model+'m<p>The simpler estimate was slightly closer on average.</p>'
 function draw(){
+ const weight=[.7,.9,.4][$('priority').selectedIndex]
+
  const cap=[5,10,20,40,Infinity][$('cap').selectedIndex]
- const rows=players.filter(p=>p.value_m<=cap&&(!$('league').value||p.league===$('league').value)&&(!$('role').value||p.role_name===$('role').value)&&(p.player+' '+p.club).toLowerCase().includes($('search').value.trim().toLowerCase()))
+ const rows=ranks.map(x=>({...x,score:weight===.7?x.score:weight*x.output+(1-weight)*x.cheap})).filter(p=>p.value_m<=cap&&(!$('league').value||p.league===$('league').value)&&(!$('role').value||p.role_name===$('role').value)&&(p.player+' '+p.club).toLowerCase().includes($('search').value.trim().toLowerCase()))
  const metric=['score','ga90','value_m','minutes'][$('sort').selectedIndex]
  rows.sort((a,b)=>(metric==='value_m'?1:-1)*(a[metric]-b[metric]))
+
+ const deals=rows.filter(x=>x.fee_m>0)
+ $('report').textContent=Math.round(weight*100)+'% output + '+Math.round((1-weight)*100)+'% affordability · '+deals.length+' positive fees recorded'+(deals.length&&isFinite(cap)?' · '+deals.filter(x=>x.fee_m>cap).length+' above budget':'')
  const p=rows.find(x=>x.player_id===selected)||rows[page*10]
  $('count').textContent=rows.length+' players'
- $('detail').innerHTML=p?`<small>Scout report / ${p.score.toFixed(1)} pts</small><h2>${esc(p.player)}</h2>${esc(p.club)} · ${names[p.league]}<p>${p.role_name} · Age ${p.age}</p><b>${p.goals} goals + ${p.assists} assists</b> in ${p.minutes} min<p>${money(p.value_m)} valuation · ${p.valued}</p><hr><small>What happened next</small><p>${p.fee_m?money(p.fee_m)+' to '+esc(p.destination):'No positive summer fee recorded'}</p>${p.next_minutes?p.next_ga+' G+A in '+p.next_minutes+' min':'No tracked minutes'} · 2025/26`:'No matches. Try a higher ceiling or reset the filters.'
+ $('detail').innerHTML=p?`<small>Scout report / ${p.score.toFixed(1)} pts</small><h2>${esc(p.player)}</h2>${esc(p.club)} · ${names[p.league]}<p>${p.role_name} · Age ${p.age}</p><b>${p.goals} goals + ${p.assists} assists</b> in ${p.minutes} min<p>${money(p.value_m)} valuation · ${p.valued}</p><p>Output percentile: ${p.output.toFixed(0)} · Affordability percentile: ${p.cheap.toFixed(0)} across all 244 players.</p><hr><small>What happened next</small><p>${p.fee_m?money(p.fee_m)+' to '+esc(p.destination):'No positive summer fee recorded'}</p>${p.next_minutes?p.next_ga+' G+A in '+p.next_minutes+' min':'No tracked minutes'} · 2025/26`:'No matches. Try a higher ceiling or reset the filters.'
  const xmax=Math.ceil(Math.max(5,...rows.map(x=>x.value_m))/5)*5
  let svg=''
  for(let i=0;i<=3;i++)svg+=`<path d="M40 ${265-i*80}h480" stroke="#3d5047"/><text x="5" y="${270-i*80}">${(i*.5).toFixed(1)}</text>`
