@@ -1,306 +1,103 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Jason Binong builds football analytics tools and full-stack software, and evaluates AI model outputs. Open scouting study, Beyond Apply and 15 Weeks at UMBC.">
-  <title>Jason Binong | Data Analytics & Software Development</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=35">
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Jason Binong home">
-      <span class="brand-logo" aria-hidden="true">JB</span>
-      <span>Jason Binong</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#work">Work</a>
-      <a href="#case-study">Case Study</a>
-      <a href="#skills">Skills</a>
-      <a href="#about">About</a>
-      <a href="#resume">Resume</a>
-    </nav>
-    <a class="nav-cta" href="https://mail.google.com/mail/?view=cm&fs=1&to=binongjason7@gmail.com" target="_blank" rel="noopener">Contact Me</a>
-  </header>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jason Binong | Binong Arcade</title><meta name="description" content="Explore Jason Binong’s projects in machine learning, software and game development."><meta property="og:title" content="Binong Arcade | Jason Binong"><meta property="og:image" content="https://jasonbinong.github.io/assets/binong-arcade.png"><meta property="og:description" content="Three cartridges. One portfolio. Explore TransferIQ, Beyond Apply and 15 Weeks at UMBC.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#090b15;color:#fff7e1;font:16px 'Space Grotesk',Arial,sans-serif;--gold:#ffcb50;--edge:#514966;--muted:#c5bfd5}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 65% 30%,#312344,transparent 68%),radial-gradient(#ffffff16 1px,transparent 1px);background-size:auto,24px 24px;z-index:-1}
+main{width:min(1190px,91%);margin:auto}button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{border:0;background:none}button:hover,a:hover{color:var(--gold)}:focus-visible{outline:3px solid white;outline-offset:4px}
+header,nav,.flex,footer,.links{display:flex;align-items:center;gap:22px}header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff24}header nav{font-size:15px;font-weight:600}
+.brand{font:bold 23px 'Pixelify Sans',monospace;display:flex;gap:12px;align-items:center}.brand svg{width:39px}
+.pixel,h1,h2,.btn{font-family:'Pixelify Sans','Courier New',monospace;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;gap:10px;color:#17121a;background:var(--gold);box-shadow:inset 0 3px #ffe898,inset 0 -4px #b87928,0 3px #02030b;border:2px solid #0a0810;border-radius:7px;font-size:18px;transition:.15s}
+.btn:hover{color:#120f1c;transform:translateY(-2px);background:#ffdf83}.outline{background:#211e32;color:white;border:1px solid #716687;box-shadow:inset 0 -3px #0e0f19}
+.hero{display:grid;grid-template-columns:40% 60%;align-items:center;padding:42px 0 30px}
+small,.tag{font:700 12px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.6px;color:var(--gold)}
+h1{font-size:clamp(66px,7.4vw,108px);line-height:.86;margin:22px 0 24px;letter-spacing:-.055em;text-shadow:0 5px #63566a,0 9px #05070f}
+h1 span{color:var(--gold);text-shadow:0 5px #965321,0 9px #05070f}
+h2{font-size:clamp(25px,2.4vw,36px);margin:4px 0 10px;line-height:1.12}
+p{line-height:1.55;margin:8px 0;color:var(--muted)}.hero p{max-width:365px;margin-bottom:20px;padding-right:14px}
+.scene{position:relative}.scene img{width:100%;display:block;mask-image:radial-gradient(ellipse closest-side,black 85%,transparent 152%)}
+.pin{position:absolute;left:65%;top:21%;background:#12101c;color:var(--gold);border:2px solid var(--gold);font:bold 14px monospace;padding:7px 11px;border-radius:5px;box-shadow:0 4px #050710;transform:translateX(-50%);white-space:nowrap}
+.pin:after{content:"";position:absolute;left:44%;top:100%;border:9px solid transparent;border-top-color:var(--gold)}
+.pin:hover{background:var(--gold);color:#151323}
+.heart{color:#ff716b;letter-spacing:4px;font-size:22px}.hud{display:flex;justify-content:space-between;align-items:center;margin:-4px 5% 0}
+.deck{border:2px solid #847690;padding:23px;background:#141423;box-shadow:0 0 0 4px #05050c, inset 0 0 0 4px #231f35,0 12px 40px #0005;border-radius:10px;position:relative;margin:12px 0 28px}
+.tag{position:absolute;top:-15px;left:23px;padding:5px 12px;background:var(--gold);color:#24181b;box-shadow:0 3px #99651f}
+.grid{display:grid;grid-template-columns:1fr 1.7fr;gap:32px;align-items:center;margin-top:8px}
+.choices{display:grid;gap:8px}.choices button{padding:13px 14px;text-align:left;color:#eeeaf6;display:flex;align-items:center;gap:14px;border:1px solid #39374b;border-radius:5px;background:#1c1c2d;font-size:17px;font-weight:bold}
+.choices button span{color:#9894ad;font:14px monospace}.choices button[aria-pressed=true],.choices button:hover{background:#342a21;border-color:#ffcf57;color:#ffd866}.choices button[aria-pressed=true]:after{content:"▶";margin-left:auto;font-size:13px}
+.detail{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:22px}.detail img{width:100%;border-radius:6px;border:2px solid #494563}.detail p{font-size:14px}.links{font-weight:700;color:var(--gold);gap:18px;font-size:14px;margin-top:14px}.links a:hover{text-decoration:underline}
+footer{border-bottom:0;font-size:14px;color:var(--muted);padding-top:0}footer nav{gap:15px}
+dialog{background:#171625;color:white;max-width:min(500px,90vw);border:2px solid #ffc65a;border-radius:10px;padding:30px}dialog::backdrop{background:#050610cf}dialog p{margin:20px 0}
+@media(max-width:950px){.grid{grid-template-columns:1fr;gap:20px}.choices{grid-template-columns:repeat(3,1fr)}.choices button{font-size:14px;padding:10px;gap:5px}.choices button[aria-pressed=true]:after{display:none}.hero{grid-template-columns:45% 55%}.hero .flex{gap:9px}.btn{padding:11px;font-size:16px}.hero h2{font-size:22px}.hud small{font-size:10px}}
+@media(max-width:700px){.hero{display:flex;flex-direction:column;padding:26px 0 18px;align-items:stretch}.hero p{margin:12px auto 16px;padding:0}.hero>div:first-child{text-align:center}h1{font-size:clamp(39px,10vw,66px);margin:14px 0 22px}h1 br{display:none}.hero .flex{justify-content:center}.scene{margin:14px auto 0;max-width:480px}.detail{grid-template-columns:1fr;gap:14px}.detail img{max-width:400px}.deck{padding:18px 14px}.choices button{display:block;font-size:12px;text-align:center}.choices button span{display:none}.choices{gap:5px}.brand{font-size:18px;gap:6px}.brand svg{width:30px}header nav{gap:9px;font-size:13px}header{gap:6px;padding:14px 0}.desktop{display:none}footer{flex-wrap:wrap;gap:12px}.pin{font-size:11px}.hud{margin:0}.hero small{font-size:10px}}
+body{background:#0b091b}body:before{position:absolute;background:linear-gradient(90deg,#0c0920ec 0%,#100c2599 43%,transparent 75%),linear-gradient(0deg,#0b091b,transparent 24%),url(assets/sky.svg) center/100% 100%;height:730px}
+.hero{grid-template-columns:49% 51%;padding:40px 0 34px}.scene{width:min(87%,490px);margin:auto;filter:drop-shadow(0 20px 20px #0d081aaa)}
+.console{background:#332c50;padding:12px;border:5px solid #080717;border-radius:20px 20px 9px 9px;box-shadow:inset 0 4px #766195,inset 5px 0 #51436c,inset -6px 0 #211a39,0 8px #14132c,0 0 52px #e57ac522}
+.marquee{font:700 clamp(17px,2vw,30px) 'Pixelify Sans',monospace;display:flex;justify-content:space-around;align-items:center;letter-spacing:1px;background:#161029;color:var(--glow);border:3px solid #090918;box-shadow:inset 0 0 0 2px var(--glow);text-shadow:0 0 12px var(--glow);padding:10px;margin:3px 3px 10px}
+.screen{padding:12px;background:#090817;border-radius:12px;box-shadow:0 3px #766195}.scene .screen img{mask-image:none;aspect-ratio:16/9;border-radius:7px}
+.controls{display:flex;align-items:center;justify-content:space-between;padding:17px 7% 6px}
+.controls button,.controls a{background:#c5aeff;border-radius:30px;box-shadow:0 4px #735893,0 6px #0d0922,inset 0 3px #fff7;color:#170c25;border:2px solid #100922;width:41px;height:40px;display:grid;place-items:center}
+.controls a{width:48%;border-radius:9px;background:var(--glow);font:bold 20px 'Pixelify Sans',monospace;box-shadow:0 4px #865b4c,0 6px #0d0922,inset 0 3px #fff8}
+.controls :active{transform:translateY(4px)}.controls :hover{filter:brightness(1.18)}
+.detail{display:block}.detail p{max-width:510px;font-size:16px}.choices button[aria-pressed=true]{color:var(--glow);border-color:var(--glow);background:#252039}.deck{background:#151124}.hero p{color:#f0e9fc}
+@media(max-width:950px){.hero .flex{flex-wrap:wrap}.scene{width:96%}}
+@media(max-width:700px){.scene{margin-top:32px;width:94%}body:before{height:760px;background:linear-gradient(#0b091b99 0%,#0b091ba8 44%,transparent 78%,#0b091b),url(assets/sky.svg) 80% bottom/auto 100%}.controls a{font-size:16px}.hero .btn{font-size:14px}.hero{padding:24px 0 18px}.marquee{font-size:17px}}
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Jason Binong · Information Systems at UMBC</p>
-        <h1>I Build Software And Analyze Data.</h1>
-        <p class="hero-text">
-          I built TransferIQ to test how far a €20m football recruitment budget could go and Beyond Apply to explore job openings and track applications. At Handshake, I evaluate AI responses for accuracy and reasoning.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="#work"><span class="button-icon grid-icon" aria-hidden="true"></span>View Projects</a>
-          <a class="button secondary" href="https://github.com/jasonbinong" target="_blank" rel="noopener">
-            <svg class="button-icon github-mark" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-              <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.08 1.84 2.82 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5Z"/>
-            </svg>
-            GitHub
-          </a>
-          <a class="button secondary" href="https://mail.google.com/mail/?view=cm&fs=1&to=binongjason7@gmail.com" target="_blank" rel="noopener">
-            <svg class="button-icon email-mark" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-              <path d="M2.4 4h19.2A2.4 2.4 0 0 1 24 6.4v11.2a2.4 2.4 0 0 1-2.4 2.4H2.4A2.4 2.4 0 0 1 0 17.6V6.4A2.4 2.4 0 0 1 2.4 4Zm9.6 8.72L21.26 6H2.74L12 12.72ZM8.78 12 2 16.92V18h20v-1.08L15.22 12 12 14.34 8.78 12Z"/>
-            </svg>
-            Email
-          </a>
-          <a class="button secondary" href="https://www.linkedin.com/in/jason-binong-59195a391/" target="_blank" rel="noopener">
-            <svg class="button-icon linkedin-mark" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.54V9H7.1v11.45ZM22.23 0H1.76C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.76 24h20.47c.97 0 1.77-.77 1.77-1.73V1.73C24 .77 23.2 0 22.23 0Z"/>
-            </svg>
-            LinkedIn
-          </a>
-        </div>
-      </div>
+.links{flex-wrap:wrap;gap:12px}.hero .social{font-size:14px;font-weight:bold;color:var(--gold)}
+.extras{display:grid;gap:24px;grid-template-columns:1fr 1fr}.profile{display:flex;gap:26px;align-items:center}.profile svg{width:128px;flex:none;border:3px solid #726087;border-radius:12px}
+.deck:not(#work){padding:36px 28px 25px}.deck li{color:var(--muted);margin-bottom:9px}.deck ul{padding-left:20px}
+details{padding:14px 0;border-bottom:1px solid var(--edge)}summary{font-weight:bold;cursor:pointer}details a{color:var(--gold)}
+.choices button span{background:#100e1a;border:2px solid #82789c;padding:6px 7px;border-radius:3px;box-shadow:inset 0 -4px #443650;color:var(--gold)}
+#cover{aspect-ratio:16/9;object-fit:cover}
+.skyfx{position:absolute;overflow:hidden;inset:0 0 auto;height:670px;pointer-events:none;z-index:-1}
+.skyfx i{position:absolute;width:3px;height:3px;background:#fff4b3;animation:blink 3s infinite alternate;box-shadow:0 0 6px #fff4b3}
+.skyfx:before{content:"";position:absolute;top:26%;left:12%;width:80px;height:4px;background:#e899c72b;box-shadow:25px -4px #e899c72b,600px 16px #e899c72b;animation:drift 40s infinite alternate linear}
+@keyframes blink{from{opacity:.05}to{opacity:1}}@keyframes drift{to{transform:translateX(210px)}}
+@media(prefers-reduced-motion:reduce){.skyfx{display:none}}
+@media(max-width:700px){.extras{display:block}.profile{display:block}.profile svg{width:75px;display:block;margin-bottom:16px}.links{font-size:13px}.brand{font-size:16px}header nav{gap:6px}header .btn{font-size:14px}}
+</style>
+<div aria-hidden="true" class="skyfx"><i style="left:0%;top:0%;animation-delay:-0s"></i><i style="left:37%;top:23%;animation-delay:-0.5s"></i><i style="left:74%;top:46%;animation-delay:-1s"></i><i style="left:11%;top:15%;animation-delay:-1.5s"></i><i style="left:48%;top:38%;animation-delay:-2s"></i><i style="left:85%;top:7%;animation-delay:-2.5s"></i><i style="left:22%;top:30%;animation-delay:-3s"></i><i style="left:59%;top:53%;animation-delay:-3.5s"></i><i style="left:96%;top:22%;animation-delay:-4s"></i><i style="left:33%;top:45%;animation-delay:-4.5s"></i><i style="left:70%;top:14%;animation-delay:-5s"></i><i style="left:7%;top:37%;animation-delay:-0s"></i><i style="left:44%;top:6%;animation-delay:-0.5s"></i><i style="left:81%;top:29%;animation-delay:-1s"></i><i style="left:18%;top:52%;animation-delay:-1.5s"></i><i style="left:55%;top:21%;animation-delay:-2s"></i><i style="left:92%;top:44%;animation-delay:-2.5s"></i><i style="left:29%;top:13%;animation-delay:-3s"></i><i style="left:66%;top:36%;animation-delay:-3.5s"></i><i style="left:3%;top:5%;animation-delay:-4s"></i><i style="left:40%;top:28%;animation-delay:-4.5s"></i><i style="left:77%;top:51%;animation-delay:-5s"></i><i style="left:14%;top:20%;animation-delay:-0s"></i><i style="left:51%;top:43%;animation-delay:-0.5s"></i><i style="left:88%;top:12%;animation-delay:-1s"></i><i style="left:25%;top:35%;animation-delay:-1.5s"></i><i style="left:62%;top:4%;animation-delay:-2s"></i><i style="left:99%;top:27%;animation-delay:-2.5s"></i><i style="left:36%;top:50%;animation-delay:-3s"></i><i style="left:73%;top:19%;animation-delay:-3.5s"></i><i style="left:10%;top:42%;animation-delay:-4s"></i><i style="left:47%;top:11%;animation-delay:-4.5s"></i><i style="left:84%;top:34%;animation-delay:-5s"></i><i style="left:21%;top:3%;animation-delay:-0s"></i><i style="left:58%;top:26%;animation-delay:-0.5s"></i><i style="left:95%;top:49%;animation-delay:-1s"></i><i style="left:32%;top:18%;animation-delay:-1.5s"></i><i style="left:69%;top:41%;animation-delay:-2s"></i><i style="left:6%;top:10%;animation-delay:-2.5s"></i><i style="left:43%;top:33%;animation-delay:-3s"></i><i style="left:80%;top:2%;animation-delay:-3.5s"></i><i style="left:17%;top:25%;animation-delay:-4s"></i></div><main>
+<header><a class="brand" href="#"><svg viewBox="0 0 36 30" fill="#ffca48" shape-rendering="crispEdges"><path d="M6 3h24v3h3v6h3v15h-9v-3h-3v-3H12v3H9v3H0V12h3V6h3Z"/><path fill="#171525" d="M9 9h3v3h3v3h-3v3H9v-3H6v-3h3zm13 5h4v4h-4zm5-5h4v4h-4z"/></svg>Jason Binong</a><nav><a href="#about">About</a><a class="desktop" href="#skills">Skills</a><a class="desktop" href="#work">Projects</a><a class="desktop" href="https://github.com/jasonbinong">GitHub ↗</a><a class="btn outline" href="https://jasonbinong.github.io/assets/Jason-Binong-Resume.pdf">Résumé ↓</a></nav></header>
+<section class="hero"><div><small>Player 01 &nbsp; / &nbsp; Portfolio Arcade</small>
+<h1>Jason <br><span>Binong</span></h1>
+<h2>I Build Software<br>And Analyze Data.</h2>
+<p>I build games, test machine learning models and design tools for job seekers. Pick a cartridge to explore my work.</p><p class="social"><a href="https://www.linkedin.com/in/jason-binong-59195a391/">LinkedIn ↗</a> &nbsp; <a href="https://github.com/jasonbinong">GitHub ↗</a></p>
+<div class="flex"><a class="btn" href="#work">▶ Pick a Cartridge</a><a href="mailto:binongjason7@gmail.com" class="btn outline">Contact Me</a></div></div>
+<div class="scene"><div class="console"><div class="marquee"><span>✦</span> BINONG ARCADE <span>✦</span></div><div class="screen"><a id="imageLink"><img id="cover" src="assets/umbc-game-thumbnail-pixel.png" alt="15 Weeks at UMBC"></a></div><div class="controls"><button id="prev" aria-label="Previous project">◀</button><a id="start">▶ START</a><button id="pin" aria-label="Next project">▶</button></div></div></div></section>
+<section class="deck" id="work"><div class="tag">Cartridge select</div><div class="grid">
+<div class="choices"><button><span>01</span>15 Weeks at UMBC</button><button><span>02</span>TransferIQ</button><button><span>03</span>Beyond Apply</button></div>
+<div class="detail" aria-live="polite"><div><small id="stack"></small><h2 id="name"></h2><p id="copy"></p><div class="links"><a id="open"></a><a id="code">View code ↗</a><a id="study">Case study ↗</a></div></div></div></div></section>
+<section class="deck" id="about"><div class="tag">Player profile</div><div class="profile"><svg viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="Pixel robot avatar"><rect width="24" height="24" fill="#352754"/><path fill="#ffcb50" d="M11 3h2v5h-2zM9 2h6v2H9zM5 7h14v2h2v9h-2v2H5v-2H3V9h2z"/><path fill="#10101b" d="M6 10h12v6H6z"/><path fill="#83ffca" d="M8 11h2v3H8zm6 0h2v3h-2z"/><path fill="#a66eff" d="M7 21h10v3H7z"/></svg><div><small>Information Systems · UMBC</small><h2>Jason Binong</h2><p>I like working on both the data and the interface. For TransferIQ, I tested how well three models predicted footballers’ future values. Then I built a challenge where you can try to beat them.</p><p>I’m looking for internships in applied AI, data analytics and software development.</p></div></div></section>
+<div class="extras"><section class="deck" id="skills"><div class="tag">Skill tree</div>
+<details open><summary>Data science</summary><p>Python, SQL, BigQuery and Tableau. I compared Ridge, Random Forest and XGBoost across 665 player-seasons.</p><a href="transferiq/#lab">Compare forecasts ↗</a></details>
+<details><summary>Software engineering</summary><p>JavaScript, FastAPI and SQLite. I built job search, application tracking and recommendations based on skills and job titles.</p><a href="beyond-apply/">Explore Beyond Apply ↗</a></details>
+<details><summary>Game development</summary><p>Java and Processing. I adapted my semester simulation for the web with saved progress and multiple endings.</p><a href="umbc-game-case-study.html">Read the case study ↗</a></details></section>
+<section class="deck" id="experience"><div class="tag">Achievement vault</div><small>Experience</small><h2>AI Data Trainer Fellow</h2><p>At Handshake, I’ve evaluated more than 1,000 AI outputs for accuracy, reasoning and consistency.</p><br><small>Certifications</small><ul><li>Google Data Analytics Professional Certificate</li><li>IBM Artificial Intelligence Fundamentals</li><li>Oracle Cloud Infrastructure 2025 Certified Foundations Associate</li></ul></section></div><footer><span>© Jason Binong · Binong Arcade</span><nav><a href="https://www.linkedin.com/in/jason-binong-59195a391/">LinkedIn ↗</a><a href="https://github.com/jasonbinong">GitHub ↗</a><a href="mailto:binongjason7@gmail.com">Email ↗</a></nav></footer>
+</main>
+<script>
+const $=s=>document.getElementById(s),buttons=[...document.querySelectorAll('.choices button')]
+const games=[
+['15 Weeks at UMBC','Java + Processing','Balance grades, money and health in a semester simulation with multiple endings.','umbc-game-thumbnail-pixel','15-Weeks-At-UMBC/','15-Weeks-At-UMBC','gameroom','Game Room','Play game'],
+['TransferIQ','Python + BigQuery','See how three models forecast football player values, then try to beat them with €50m.','transferiq-recruitment','transferiq/','jasonbinong.github.io/tree/main/transferiq','library','Library','Open study'],
+['Beyond Apply','JavaScript + FastAPI','Find openings, compare in-demand skills and keep track of applications.','beyond-apply','beyond-apply/','Nexus-AI','dorm','Dorm','Open app']]
+let active=0
+function pick(i){
+ active=i
+ const [title,stack,copy,file,url,repo,room,label,link]=games[i]
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ $('start').href='https://jasonbinong.github.io/'+url
+ $('start').setAttribute('aria-label','Open '+title)
+ document.documentElement.style.setProperty('--glow',['#ffc650','#6bffbf','#b4a3ff'][i])
+ $('cover').src='assets/'+file+'.png';$('cover').alt=title
+ $('imageLink').href=$('open').href='https://jasonbinong.github.io/'+url
+ $('study').href=['umbc-game-case-study.html','transferiq/TransferIQ-report.pdf','nexus-case-study.html'][i]
+ $('code').href='https://github.com/jasonbinong/'+repo
+ $('name').textContent=title;$('stack').textContent=stack;$('copy').textContent=copy;$('open').textContent=link+' ↗'
+}
+buttons.forEach((b,i)=>b.onclick=()=>pick(i))
+$('prev').onclick=()=>pick((active+2)%3)
+$('pin').onclick=()=>pick((active+1)%3)
+document.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pick((active+(e.key==='ArrowRight'?1:2))%3);if(buttons.includes(document.activeElement))buttons[active].focus()}}
 
-      <div class="hero-art" aria-hidden="true">
-        <span class="hero-cube cube-one"></span>
-        <span class="hero-cube cube-two"></span>
-        <span class="hero-cube cube-three"></span>
-        <span class="hero-cube cube-four"></span>
-        <span class="hero-cube cube-five"></span>
-        <span class="hero-wire wire-blue"></span>
-        <span class="hero-wire wire-lime-a"></span>
-        <span class="hero-wire wire-lime-b"></span>
-        <span class="hero-node node-blue-a"></span>
-        <span class="hero-node node-blue-b"></span>
-        <span class="hero-node node-lime"></span>
-      </div>
-
-
-    </section>
-
-    <section class="section-strip" aria-label="Project focus areas">
-      <span>AI Evaluation</span>
-      <span>Data Analysis</span>
-      <span>Full-Stack Development</span>
-      <span>Information Systems</span>
-      <span>Data Visualization</span>
-    </section>
-
-    <section class="stack-strip" aria-label="Featured technology stack">
-      <span>JavaScript</span>
-      <span>Python</span>
-      <span>FastAPI</span>
-      <span>SQLite</span>
-      <span>SQL</span>
-      <span>BigQuery</span><span>Tableau</span><span>Power BI</span>
-      <span>GitHub Pages</span>
-      <span>Render</span>
-    </section>
-
-    <section class="section" id="work">
-      <div class="section-heading">
-        <p class="eyebrow">Selected Work</p>
-        <h2>Featured Projects</h2>
-        <p>Explore a football recruitment study, a career tracker, and a strategy game.</p>
-      </div>
-
-      <div class="project-grid">
-        <article class="project-card">
-          <img src="assets/transferiq-recruitment.png" alt="TransferIQ football recruitment study">
-          <div class="project-content">
-            <div class="project-badges"><span>Sports analytics</span><span>SQL</span></div>
-            <div class="project-meta"><span>Football</span><span>SQL + BigQuery + Tableau</span></div>
-            <h3>TransferIQ</h3>
-            <p>I used BigQuery to screen 244 young attackers and Python to forecast one-year changes in player value. Test a recruitment budget against four historical seasons.</p>
-            <div class="project-actions">
-              <a href="transferiq/?v=forecast">Explore TransferIQ</a>
-              <a href="https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard">Tableau Public</a>
-              <a href="https://github.com/jasonbinong/jasonbinong.github.io/tree/main/transferiq">GitHub</a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card featured">
-          <img src="assets/beyond-apply.png" alt="Beyond Apply project thumbnail">
-          <div class="project-content">
-            <div class="project-badges" aria-label="Beyond Apply project status">
-              <span>Interactive demo</span>
-              <span>Case study</span>
-            </div>
-            <div class="project-meta">
-              <span>Career Intelligence</span>
-              <span>JavaScript + Python</span>
-            </div>
-            <h3>Beyond Apply</h3>
-            <p>I built Beyond Apply to help students see which skills employers mention, find similar openings and track applications in one place.</p>
-            <div class="project-impact">
-              <strong>Data</strong>
-              <span>The December 2026 snapshot covered 73,733 listings across 1,204 employers.</span>
-            </div>
-            <div class="project-stack">
-              <strong>Stack</strong>
-              <span>JavaScript, Python, FastAPI, SQLite, GitHub Pages</span>
-            </div>
-            <ul>
-              <li>Connected skill and employer charts to filtered job searches.</li>
-              <li>Ranked similar roles using TF-IDF and cosine similarity on job titles and skills.</li>
-              <li>Built an application tracker with interview dates and follow-up reminders.</li>
-            </ul>
-            <div class="project-actions">
-              <a href="/beyond-apply/" target="_blank" rel="noopener">Live App</a>
-              <a href="https://github.com/jasonbinong/Nexus-AI" target="_blank" rel="noopener">GitHub</a>
-              <a href="nexus-case-study.html">Case Study</a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card">
-          <img src="assets/umbc-game-thumbnail-pixel.png?v=2" alt="15 Weeks at UMBC project thumbnail">
-          <div class="project-content">
-            <div class="project-badges" aria-label="15 Weeks at UMBC project status">
-              <span>Live</span>
-              <span>Browser game</span>
-              <span>Case study</span>
-              <span>GitHub</span>
-            </div>
-            <div class="project-meta">
-              <span>Interactive Systems</span>
-              <span>Java + Processing + JavaScript</span>
-            </div>
-            <h3>15 Weeks at UMBC</h3>
-            <p>Balance grades, money, and health over a simulated semester. I adapted my Java and Processing game for the browser with saved progress and multiple endings.</p>
-            <div class="project-impact">
-              <strong>Impact</strong>
-              <span>Transforms campus-life decisions into a playable simulation with tracked stats, achievements, and semester outcomes.</span>
-            </div>
-            <div class="project-stack">
-              <strong>Stack</strong>
-              <span>JavaScript, HTML/CSS, Game State Logic, Browser Storage, GitHub Pages</span>
-            </div>
-            <ul>
-              <li>Built meaningful tradeoff systems across seven connected student variables.</li>
-              <li>Added save/load support, achievements, multiple endings, and profile-specific events.</li>
-              <li>Converted the original Processing project into a deployable browser game.</li>
-            </ul>
-            <div class="project-proof">
-              <strong>Proof of Work</strong>
-              <span>Decision Engine, Seven Tracked Stats, Save/Load, Achievements, and Multiple Endings.</span>
-            </div>
-            <div class="project-actions">
-              <a href="https://jasonbinong.github.io/15-Weeks-At-UMBC/" target="_blank" rel="noopener">Play Game</a>
-              <a href="https://github.com/jasonbinong/15-Weeks-At-UMBC" target="_blank" rel="noopener">GitHub</a>
-              <a href="umbc-game-case-study.html">Case Study</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="case-study" id="case-study">
-      <div class="case-copy">
-        <p class="eyebrow">TransferIQ · Data visualization</p>
-        <h2>How far does €20 million go in football?</h2>
-        <p>I used SQL in BigQuery to screen 244 young attackers across five European leagues. In June 2025, 138 had estimated market values within a €20 million budget.</p>
-        <p>Of those 138, only 32 had a positive transfer fee on record that summer. <strong>11 of the 32 exceeded the budget.</strong> Nick Woltemade’s fee reached €75 million against a €17 million estimate.</p>
-        <p>I’d use market value to build a shortlist, then check the asking price before sending a scout.</p>
-        <div class="case-link-row">
-          <a class="button primary" href="https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard" target="_blank" rel="noopener">Explore in Tableau</a>
-          <a class="button secondary dark" href="transferiq/?v=forecast">Read the study</a>
-        </div>
-      </div>
-      <figure class="case-media fee-chart">
-        <figcaption>Five highest reported fees on the shortlist</figcaption>
-        <div class="key"><span>Estimated value</span><span>Summer 2025 fee</span></div>
-        <div class="pair"><strong>Nick Woltemade</strong><div class="track"><i style="width:22.666666666666664%"></i><span><span class="bar-label">Estimate </span>€17m</span></div><div class="track"><i style="width:100%"></i><span><span class="bar-label">Fee </span>€75m</span></div></div>
-<div class="pair"><strong>Dilane Bakwa</strong><div class="track"><i style="width:24%"></i><span><span class="bar-label">Estimate </span>€18m</span></div><div class="track"><i style="width:46.666666666666664%"></i><span><span class="bar-label">Fee </span>€35m</span></div></div>
-<div class="pair"><strong>Georges Mikautadze</strong><div class="track"><i style="width:26.666666666666668%"></i><span><span class="bar-label">Estimate </span>€20m</span></div><div class="track"><i style="width:41.333333333333336%"></i><span><span class="bar-label">Fee </span>€31m</span></div></div>
-<div class="pair"><strong>Arnaud Kalimuendo</strong><div class="track"><i style="width:26.666666666666668%"></i><span><span class="bar-label">Estimate </span>€20m</span></div><div class="track"><i style="width:40%"></i><span><span class="bar-label">Fee </span>€30m</span></div></div>
-<div class="pair"><strong>Thierno Barry</strong><div class="track"><i style="width:18.666666666666668%"></i><span><span class="bar-label">Estimate </span>€14m</span></div><div class="track"><i style="width:40%"></i><span><span class="bar-label">Fee </span>€30m</span></div></div>
-        <small>Source: Transfermarkt via <a href="transferiq/players.csv">TransferIQ study data</a>. Missing fees are excluded.</small>
-      </figure>
-    </section>
-
-    <section class="section split" id="skills">
-      <div class="section-heading compact">
-        <p class="eyebrow">Capabilities</p>
-        <h2>How I work with data</h2>
-        <p>I collect and check records, write queries, and build interfaces that let people explore the results.</p>
-      </div>
-      <div class="skill-board proof-board">
-        <div><h3>Data pipelines</h3><p>I use Python to collect match results and player statistics from separate sources. Automated checks flag incomplete rosters and duplicate player IDs.</p></div>
-        <div><h3>SQL and BigQuery</h3><p>I joined player performance, valuation, and transfer records to compare estimates with reported fees. I kept missing fees separate from zeroes.</p></div>
-        <div><h3>Data visualization</h3><p>I built a Tableau scouting board with position and market value filters. TransferIQ also charts each player’s historical valuations when records are available.</p></div>
-        <div><h3>Record matching</h3><p>I matched 1,986 players across seasons using names and birth dates so fans can compare the same player across two squads or seasons.</p></div>
-        <div><h3>Backend development</h3><p>I built Beyond Apply’s FastAPI endpoints to store applications in SQLite, import and export workspaces, and generate career reports.</p></div>
-        <div><h3>AI evaluation</h3><p>At Handshake, I use scoring rubrics to rank model responses and flag factual errors, flawed reasoning, and inconsistencies across text, code, images, and video.</p></div>
-      </div>
-    </section>
-
-    <section class="section about-section" id="about">
-      <div class="section-heading">
-        <p class="eyebrow">About</p>
-        <h2>What I look for in a project</h2>
-        <p>I’m studying Information Systems at the University of Maryland, Baltimore County. I like projects where I get to work on both the data and the interface. In TransferIQ, that meant figuring out how to recognize a player who changed clubs, then making it easy to switch seasons without losing that player’s profile.</p>
-      </div>
-      <div class="about-proof-grid" aria-label="Portfolio focus areas">
-        <div>
-          <strong>Experience</strong>
-          <span>As an AI Data Trainer Fellow at Handshake, I’ve evaluated more than 1,000 AI outputs.</span>
-        </div>
-        <div>
-          <strong>Certifications</strong>
-          <span>Google Data Analytics Professional Certificate, IBM Artificial Intelligence Fundamentals, and Oracle Cloud Infrastructure 2025 Certified Foundations Associate.</span>
-        </div>
-        <div>
-          <strong>Interests</strong>
-          <span>I’m interested in internships in data analytics, software development, and applied AI.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="resume-section" id="resume">
-      <div class="resume-copy">
-        <p class="eyebrow">Resume</p>
-        <h2>My Resume</h2>
-        <p>See my experience at Handshake, technical projects, certifications, and Information Systems coursework.</p>
-      </div>
-      <div class="resume-card">
-        <div class="resume-card-top">
-          <span class="resume-icon" aria-hidden="true">PDF</span>
-          <div>
-            <strong>My Resume</strong>
-          </div>
-        </div>
-        <div class="resume-details" aria-label="Resume highlights">
-          <span>Data Analytics</span>
-          <span>AI Evaluation</span>
-          <span>Software Development</span>
-        </div>
-        <div class="resume-actions">
-          <a class="button primary" href="assets/Jason-Binong-Resume.pdf?v=20261214" target="_blank" rel="noopener">Open Resume</a>
-          <a class="button secondary" href="https://github.com/jasonbinong" target="_blank" rel="noopener">
-            <svg class="button-icon github-mark" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-              <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.08 1.84 2.82 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5Z"/>
-            </svg>
-            GitHub
-          </a>
-          <a class="button secondary" href="https://mail.google.com/mail/?view=cm&fs=1&to=binongjason7@gmail.com" target="_blank" rel="noopener">
-            <svg class="button-icon email-mark" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-              <path d="M2.4 4h19.2A2.4 2.4 0 0 1 24 6.4v11.2a2.4 2.4 0 0 1-2.4 2.4H2.4A2.4 2.4 0 0 1 0 17.6V6.4A2.4 2.4 0 0 1 2.4 4Zm9.6 8.72L21.26 6H2.74L12 12.72ZM8.78 12 2 16.92V18h20v-1.08L15.22 12 12 14.34 8.78 12Z"/>
-            </svg>
-            Email
-          </a>
-          <a class="button secondary" href="https://www.linkedin.com/in/jason-binong-59195a391/" target="_blank" rel="noopener">
-            <svg class="button-icon linkedin-mark" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.54V9H7.1v11.45ZM22.23 0H1.76C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.76 24h20.47c.97 0 1.77-.77 1.77-1.73V1.73C24 .77 23.2 0 22.23 0Z"/>
-            </svg>
-            LinkedIn
-          </a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <span>Jason Binong</span>
-    <span>Data analytics, software development, and AI evaluation</span>
-  </footer>
-
-  <script src="script.js?v=11"></script>
-</body>
-</html>
+pick(0)
+</script></html>
