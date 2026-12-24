@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the Market | TransferIQ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1130px;padding:0 4% 60px;background:#0b1914;color:#f5faf6;font:16px/1.5 system-ui}
+a,b,em{color:#c1fa76;font-style:normal}header,.row,.slots,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{padding:24px 0;border-bottom:1px solid #365046}
+header a:first-child{font-size:24px;font-weight:bold;color:white;text-decoration:none;letter-spacing:-1px}
+h1{font-size:clamp(38px,6vw,74px);letter-spacing:-.06em;line-height:1;margin:32px 0 14px}
+h2{letter-spacing:-.03em;margin:8px 0}p{color:#c2d1c9;max-width:740px}small,label{color:#adcabc;font:600 12px monospace;letter-spacing:1px;text-transform:uppercase}
+label,.slots>*{flex:1 1 160px;min-width:0}button,input,select{border:1px solid #466655;border-radius:10px;padding:11px;background:#19342a;color:white;font:600 15px system-ui}
+input,select{width:100%;display:block;margin-top:7px}button{cursor:pointer}button:hover:not(:disabled){border-color:#c1fa76}button:disabled{opacity:.55;cursor:default}
+#reveal,#again{background:#c1fa76;color:#10291b;padding:13px 20px}
+.panel{background:linear-gradient(110deg,#163529,#112720);padding:22px;border-radius:18px;margin:22px 0;border:1px solid #315443}
+.slots{margin:16px 0;align-items:stretch}.slots>*{padding:15px;border-radius:12px;background:#0b1914;overflow-wrap:anywhere}
+.slots button{text-align:left}.slots button b{float:right}.slots span{border:1px dashed #476655;color:#abc0b5}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}td,th{padding:12px;border-bottom:1px solid #294539}th{color:#a8bdaf;font-size:13px}td small{display:block;margin-top:4px}
+.scroll{overflow:auto}#status{margin:14px 0}#pool td:first-child{white-space:normal;min-width:130px}
+@media(max-width:650px){.panel{padding:14px}.slots>*{flex-basis:100%}td,th{padding:8px;font-size:14px}.row h2{font-size:21px}}
+</style></head><body>
+<header><a href="./">↗ Transfer<em>IQ</em></a><a href="./#lab">Back to research</a></header>
+<h1>Beat the <em>Market</em></h1>
+<p>Pick three attackers with €50m. Your opponent chooses from the same pool. After one year, the larger squad value plus unspent cash wins.</p>
+<div id="game">
+<div class="filters"><label>June window<select id="year"><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select></label>
+<label>Opponent<select id="model"><option value="forecast">Ridge</option><option value="forest">Random Forest</option><option value="boost">XGBoost</option></select></label></div>
+<div class="panel"><div class="row"><h2 id="cash">€50m available</h2><small id="count"></small></div>
+<div class="slots" id="picks"></div><div class="row"><button id="clear">Clear squad</button><button id="reveal" disabled>Reveal results →</button></div></div>
+<div class="filters"><label>Find a player<input type="search" id="search" placeholder="Name or position"></label>
+<label>Sort by<select id="order"><option value="ga">Most G+A per 90</option><option value="cost">Lowest value</option><option value="age">Youngest</option><option value="minutes">Most minutes</option></select></label></div>
+<div id="status" role="status">Loading players…</div>
+<div class="scroll"><table><thead><tr><th>Attacker</th><th>Value</th><th>Pick</th><th>Age</th><th>Min</th><th>G+A/90</th></tr></thead><tbody id="pool"></tbody></table></div>
+</div>
+<div id="result" hidden tabindex="-1"></div>
+<p>Only players with a recorded follow-up are eligible. The model maximizes projected euro appreciation across all affordable trios. Both squads may select the same player. Changing years resets the squad.</p>
+<p>Grades reflect your margin over the model. A means at least €10m ahead, B means a smaller win, C means a tie, D means a loss of up to €10m and E means a larger loss. This historical exercise excludes fees, wages and transaction costs.</p>
+<script type="module" src="challenge.js"></script></body></html>
