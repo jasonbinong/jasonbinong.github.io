@@ -42,8 +42,8 @@ function draw(){
  for(const el of document.querySelectorAll('[data-id]'))el.onclick=()=>{selected=+el.dataset.id;page=Math.floor(rows.findIndex(x=>x.player_id===selected)/10);draw()}
 }
 function refresh(){page=0;selected=null;draw()}
-for(const e of document.querySelectorAll('select,input'))e.oninput=refresh
-$('reset').onclick=()=>{for(const e of document.querySelectorAll('select'))e.selectedIndex=0;$('cap').selectedIndex=2;$('search').value='';refresh()}
+for(const e of document.querySelectorAll('#board select,#board input'))e.oninput=refresh
+$('reset').onclick=()=>{for(const e of document.querySelectorAll('#board select'))e.selectedIndex=0;$('cap').selectedIndex=2;$('search').value='';refresh()}
 $('prev').onclick=()=>{page--;selected=null;draw()}
 $('next').onclick=()=>{page++;selected=null;draw()}
 draw()

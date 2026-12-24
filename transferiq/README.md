@@ -40,3 +40,9 @@ Built a SQL recruitment screen for 244 footballers across five European leagues 
 
 ## Player seasons
 The default 2026-27 league figures come from ESPN team rosters, checked every four hours by players.yml using python3 transferiq/rosters.py. Missing data stays blank (a dash in the UI). Minutes and market estimates are historical only. The site checks raw main and falls back to the deployed snapshot. Season rollover requires updating the year and rebuilding links. The 2025-26 Transfermarkt archive remains independently searchable. Cross-season links use normalized names and birthdays. Wikimedia Commons portraits have individual attribution on profiles. Shirt icons cover unavailable images.
+
+## Historical valuation forecasts
+
+Run `python forecast.py path/to/transfermarkt-datasets.duckdb` with DuckDB and NumPy. The published run uses the study archive. Run `node test-lab.cjs` and `node test-study.cjs` to verify metrics, selection and filters.
+
+For each June from 2022 through 2025, fit ridge regression (fixed penalty 10) on earlier June cohorts with observed positive follow-up values. Standardize log starting value, age, log minutes, G+A/90 and league and role indicators using training rows only. Exponentiate predicted log growth and multiply by starting valuation. Compare mean absolute error to carrying forward the starting value on the same observed players. This estimates a typical valuation change, not a sale price. The greedy shortlist does not guarantee an optimal squad. Roles reflect archive metadata and incomplete follow-up can bias errors.

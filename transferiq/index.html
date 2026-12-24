@@ -16,13 +16,30 @@ article strong{display:block;font-size:64px;letter-spacing:-4px;line-height:1.2;
 #leagueStats div{background:#192722;padding:16px;border-radius:12px}#leagueStats strong{display:block;margin:10px 0}
 @media(max-width:760px){article{display:block;padding:24px 0}article aside{margin-top:26px}article strong{font-size:44px}header nav{gap:12px}}
 </style>
-<header><a class="logo" href="./">↗ Transfer<em>IQ</em></a><nav><a href="#board">Shortlist</a><a href="#analysis">Findings</a><a href="#method">Method</a><a href="directory.html?v=research#directory">Player directory ↗</a></nav></header>
+<header><a class="logo" href="./">↗ Transfer<em>IQ</em></a><nav><a href="#lab">Forecasts</a><a href="#board">Shortlist</a><a href="#analysis">Findings</a><a href="#method">Method</a><a href="directory.html?v=research#directory">Player directory ↗</a></nav></header>
 
 <article><div><small>Recruitment study &nbsp; / &nbsp; Jason Binong &nbsp; / &nbsp; June 2025</small>
 <h1>Who could a <em>€20m</em> budget really buy?</h1>
 <p>I screened 244 young attackers across Europe’s five major leagues for a Premier League club. Of the 138 valued within budget, only 32 had a positive transfer fee recorded that summer.</p>
-<a class="primary" href="#board">Build a shortlist ↓</a><a href="#analysis">Read the findings</a></div>
+<a class="primary" href="#lab">Simulate a shortlist ↓</a><a href="#analysis">Read the findings</a></div>
 <aside><small>Above budget · Summer 2025</small><strong>11 of 32</strong><div id="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>Each block represents one recorded deal. The highlighted fees exceeded €20m.</aside></article>
+<div id="lab" class="block">
+<small>Predictive study &nbsp; / &nbsp; June 2022–2025</small>
+<h2>Which players could gain value?</h2>
+<p>Choose a June scouting window and a total budget. The simulator takes up to three attackers with positive projected growth, skipping anyone who would exceed the remaining budget. Compare individual candidates below.</p>
+<nav><label>Window<select id="vYear"><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select></label>
+<label>Total budget<select id="vBudget"><option value="5">€5m</option><option value="10">€10m</option><option selected value="20">€20m</option><option value="40">€40m</option><option value="80">€80m</option></select></label>
+<label>Position<select id="vRole"><option value="">All attackers</option><option>Centre-Forward</option><option>Right Winger</option><option>Left Winger</option><option>Attacking Midfield</option><option>Second Striker</option></select></label>
+<label>Rank by<select id="vSort"><option value="gain">Projected gain (€)</option><option value="rate">Projected growth (%)</option></select></label></nav>
+<aside id="draft" style="margin-top:20px;border-left:4px solid #c1fa76" aria-live="polite">Loading forecasts…</aside>
+<p>Budget uses estimated values. Observed change measures appreciation for tracked picks only. It excludes fees, wages and resale costs, so it cannot tell us the club’s profit.</p>
+<section><aside><label>Compare player A<select id="leftPick"></select></label><div id="leftPickInfo"></div></aside><aside><label>Compare player B<select id="rightPick"></select></label><div id="rightPickInfo"></div></aside></section>
+<h2>Did the model beat an unchanged valuation?</h2>
+<p>In three of four windows, yes. In 2025 the average absolute error fell from €9.26m to €8.22m. In 2023 the model did worse. Errors remain large enough to warrant individual review.</p>
+<div style="overflow:auto"><table><thead><tr><th>June to June</th><th>Tracked</th><th>Unchanged error</th><th>Model error</th><th>Lower error</th></tr></thead><tbody id="backtests"></tbody></table></div>
+<details style="margin-top:20px"><summary>How the forecasts work</summary><p>Each June, a ridge regression learns one-year log valuation changes from earlier cohorts starting in 2013. It uses starting value, age, minutes, goals plus assists per 90, position and league. The 2025 model used 2,118 historical player-seasons. The ranking uses forecast minus starting value or that difference divided by starting value.</p>
+<p>Each value is the latest estimate from December through May. Missing follow-ups are excluded from errors, especially important in 2022. Archive positions may reflect later changes, and players can recur across seasons. Coverage and selection bias limit these historical tests. The separate fee experiment below predicts a different outcome.</p><a href="forecast.py">Python model</a> · <a href="forecasts.json">Forecast data</a></details>
+</div>
 <div class="block" id="board"><small>01 &nbsp; / &nbsp; Scouting simulator</small><h2>Set your recruitment brief</h2>
 <p>Use the estimates available on June 1, 2025. Rank by scoring output or give more weight to affordability. Select a dot or player to see how the deal turned out.</p>
 
@@ -39,4 +56,4 @@ article strong{display:block;font-size:64px;letter-spacing:-4px;line-height:1.2;
 <aside><small>03 &nbsp; / &nbsp; Fee prediction</small><h2>Does a model help?</h2><div id="evaluation"></div><p>I held out each deal in turn and fitted a linear regression on the remaining valuations and fees. This tests the same summer’s recorded deals only. Future seasons and players without reported fees remain untested.</p><a href="evaluate.py">Model code ↗</a></aside></section></div>
 <footer id="method"><small>04 / Validation · Original balanced ranking</small><h2>How did the shortlist hold up?</h2><p>At the original €20m ceiling, eight of the top ten recorded 900+ big-five league minutes the following season, compared with 70 of the other 128. The sample is small. Leaving these leagues also means dropping out of view.</p><details><summary>Scoring, assumptions and limitations</summary><p>Players aged 18–25 with 900+ minutes in 2024/25 and a valuation between December 1 and May 31. The score defaults to 70% goals plus assists per 90 percentile and 30% low valuation percentile across all 244 players. Filters preserve that baseline. Output uses 90% performance and affordability uses 60% low valuation. Ties share the lowest rank. Output uses 90% performance and affordability uses 60% low valuation. These are judgment weights. Positions use the source snapshot, clubs reflect the last league appearance, and minutes span all five leagues. No adjustment for penalties, league strength, wages, injuries or tactical fit.</p><p>Summer fees show the first positive fee from June 1 through September 1, 2025, potentially including loan fees. Missing values can mean no move or no qualifying record. Follow-up covers 2025/26 league appearances only. Neither fee nor follow-up enters the score.</p></details>
 <nav class="research"><a href="scouting.sql">BigQuery SQL</a><a href="https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard">Tableau Public</a></nav><p>Independent analysis by Jason Binong. Data via <a href="https://github.com/dcaribou/transfermarkt-datasets">Transfermarkt datasets</a>.</p><nav><a href="players.csv" download>Download CSV</a><a href="https://github.com/jasonbinong/jasonbinong.github.io/tree/main/transferiq">Source & methodology</a></nav></footer>
-<script src="players.js"></script><script src="evaluation.js"></script><script src="board.js?v=research2"></script></html>
+<script src="players.js"></script><script src="evaluation.js"></script><script src="board.js?v=research3"></script><script src="lab.js"></script></html>
