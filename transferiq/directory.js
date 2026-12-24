@@ -108,7 +108,7 @@ document.addEventListener('click',e=>{
 function route(){
  setSeason(true)
  const [path,query]=location.hash.slice(1).split('?')
- const view=['clubs','results','directory'].includes(path)?path:'home'
+ const view=['clubs','results','directory'].includes(path)?path:'directory'
  const params=new URLSearchParams(query)
  const code=Object.hasOwn(leagues,params.get('league'))?params.get('league'):''
  for(const panel of document.querySelectorAll('[data-view]'))panel.hidden=panel.dataset.view!==view

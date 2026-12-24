@@ -2,9 +2,9 @@
 <title>TransferIQ • European football</title>
 <link rel="stylesheet" href="directory.css">
 <link rel="stylesheet" href="home.css">
-<header><a class="logo" href="./" aria-label="TransferIQ home">↗ Transfer<span>IQ</span></a><nav><a href="./">Study</a><a href="#results">Results</a><a href="#clubs">Clubs</a><a href="#directory">Players</a></nav></header>
+<header><a class="logo" href="./?v=research" aria-label="TransferIQ home">↗ Transfer<span>IQ</span></a><nav><a href="./?v=research">Study</a><a href="#results">Results</a><a href="#clubs">Clubs</a><a href="#directory">Players</a></nav></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
 <div class="welcome"><div><small>European football &nbsp; / &nbsp; Big Five</small><h1>Football at a glance</h1>
 <form id="lookup" action="#directory"><input aria-label="Find players or clubs" id="query" type="search" placeholder="Search players or clubs" required><button>Search ↗</button></form>
 <p id="rosterInfo">2026–27 players · 2025–26 archive</p></div>
@@ -27,7 +27,7 @@
 <div class="layout"><section><div class="line"><b id="count" aria-live="polite">Loading players…</b><small id="totals">League totals</small></div>
 <div id="rows"></div><div class="line"><button id="prev">← Prev</button><span id="page"></span><button id="next">Next →</button></div></section>
 <aside id="profile" aria-live="polite"></aside></div></div>
-<nav class="research"><small>Research</small><a href="./">€20m scouting study</a><a href="https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard">Tableau ↗</a></nav>
+<nav class="research"><small>Research</small><a href="./?v=research">€20m scouting study</a><a href="https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard">Tableau ↗</a></nav>
 <footer><details><summary>Coverage and sources</summary><p>Current league stats come from <a href="https://www.espn.com/soccer/">ESPN</a> squad records, checked every four hours. Missing stats appear as dashes. We link profiles across seasons using names and birth dates. Wikimedia Commons photo credits appear on each profile.</p><p>The <a href="https://github.com/dcaribou/transfermarkt-datasets">Transfermarkt archive</a> stops in July 2026. Players appear through league match records, named lineups including unused substitutes, or 2025–26 player records attached to participating clubs. Club lists can include players who moved during the season. Age is at June 30, 2026. Missing appearances can reflect incomplete records. Starts come from lineups. Apps require positive minutes.</p><p>Valuation and transfer histories begin July 2023. Latest valuations vary by player and end June 12, 2026 at the latest. Transfer fees may include loans. Zero recorded fees may reflect moves without a reported payment. Market estimates are distinct from fees. <a href="https://www.football-data.co.uk/data.php">Football-Data</a> supplies the separate results feed. Dates indicate matches played.</p></details><p>Jason Binong &nbsp; / &nbsp; <a href="https://github.com/jasonbinong/jasonbinong.github.io/tree/main/transferiq">Source & methodology ↗</a></p></footer></main>
 <style>
 #scores .line{padding:12px 0}#scores .tabs{margin-top:20px}#team{max-width:360px}
@@ -38,4 +38,4 @@
 .fixture small{color:#b8cfc6;letter-spacing:.4px}#fresh.stale{color:#ffd493}
 </style>
 <link rel="stylesheet" href="seasons.css">
-<script src="directory.js?v=seasons3"></script></html>
+<script src="directory.js?v=research"></script></html>
