@@ -1,139 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="15 Weeks at UMBC case study by Jason Binong: a campus-life strategy game.">
-  <title>15 Weeks at UMBC Case Study | Jason Binong</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15 Weeks at UMBC | Case study by Jason Binong</title>
+<meta name="description" content="What would you sacrifice to keep your grades up? I turned a semester at UMBC into a browser game where even getting enough sleep has a cost.">
+<meta property="og:image" content="https://jasonbinong.github.io/assets/umbc-game-thumbnail-pixel.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&amp;family=Space+Grotesk:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="studies.css">
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html#top" aria-label="Jason Binong home">
-      <span class="brand-mark">JB</span>
-      <span>Jason Binong</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="index.html#work">Work</a>
-      <a href="nexus-case-study.html">Beyond Apply</a>
-      <a href="careerlens-case-study.html">CareerLens</a>
-      <a href="learnwise-case-study.html">LearnWise</a>
-    </nav>
-    <a class="nav-cta" href="https://jasonbinong.github.io/15-Weeks-At-UMBC/" target="_blank" rel="noopener">Play Game</a>
-  </header>
-
-  <main>
-    <section class="case-hero">
-      <div>
-        <p class="eyebrow">Case Study</p>
-        <h1>15 Weeks at UMBC: a campus-life strategy game about student tradeoffs.</h1>
-        <p class="hero-text">
-          15 Weeks at UMBC turns a semester into a choice-based system where every decision changes health, food, grades, money, stress, support, and career readiness.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="https://jasonbinong.github.io/15-Weeks-At-UMBC/" target="_blank" rel="noopener">Play Game</a>
-          <a class="button secondary" href="https://github.com/jasonbinong/15-Weeks-At-UMBC" target="_blank" rel="noopener">GitHub</a>
-          <a class="button secondary" href="index.html#work">Back to Portfolio</a>
-        </div>
-      </div>
-      <div class="case-hero-media light">
-        <img src="assets/umbc-game-thumbnail-pixel.png?v=1" alt="15 Weeks at UMBC arcade-style thumbnail">
-      </div>
-    </section>
-
-    <section class="case-detail-grid">
-      <article>
-        <p class="eyebrow">Problem</p>
-        <h2>Student life is full of tradeoffs that are hard to see in the moment.</h2>
-        <p>Students balance class, food, rest, work, social life, studying, and long-term career goals. The game makes those invisible tradeoffs visible through stats, events, and endings.</p>
-      </article>
-      <article>
-        <p class="eyebrow">Players</p>
-        <h2>Students who recognize the pressure of a full semester.</h2>
-        <p>The game is built for students who understand that one choice rarely affects only one part of life. A study choice can improve grades but raise stress. A work choice can help money but hurt rest.</p>
-      </article>
-      <article>
-        <p class="eyebrow">Product</p>
-        <h2>A browser-playable campus strategy game.</h2>
-        <p>The original class-style Processing idea became a deployable web game with arcade visuals, save/load support, achievements, weekly decisions, and pass/fail semester outcomes.</p>
-      </article>
-      <article>
-        <p class="eyebrow">Technology</p>
-        <h2>Processing roots with a JavaScript deployment path.</h2>
-        <p>The project combines the original Java/Processing logic with HTML, CSS, and JavaScript so it can run publicly on GitHub Pages as a polished browser game.</p>
-      </article>
-    </section>
-
-    <section class="architecture-section">
-      <div class="section-heading">
-        <p class="eyebrow">System Design</p>
-        <h2>How choices become a semester outcome.</h2>
-      </div>
-      <div class="architecture-map" aria-label="15 Weeks at UMBC system diagram">
-        <div>
-          <strong>Player Profile</strong>
-          <span>Starting path, semester goals, and student situation</span>
-        </div>
-        <div>
-          <strong>Weekly Events</strong>
-          <span>Choices around study, work, meals, rest, social life, and campus resources</span>
-        </div>
-        <div>
-          <strong>Stat Engine</strong>
-          <span>Health, food, grades, money, stress, support, and career readiness shifts</span>
-        </div>
-        <div>
-          <strong>Ending Logic</strong>
-          <span>Pass/fail outcome, achievements, and reflection at the end of the semester</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-detail-grid compact-cards">
-      <article>
-        <p class="eyebrow">What I Built</p>
-        <h2>Core features</h2>
-        <ul>
-          <li>Decision engine with seven connected student stats.</li>
-          <li>Weekly event loop with meaningful yes/no choices and visible consequences.</li>
-          <li>Arcade-inspired interface, UMBC color cues, and pixel-style scene artwork.</li>
-          <li>Save/load support, achievements, multiple endings, and final semester results.</li>
-        </ul>
-      </article>
-      <article>
-        <p class="eyebrow">What I Learned</p>
-        <h2>Interactive systems thinking</h2>
-        <ul>
-          <li>How to turn real student behavior into game mechanics.</li>
-          <li>How to balance fun, clarity, and consequence in a choice-based system.</li>
-          <li>How to move from a local class project into a deployed product.</li>
-          <li>How visual style changes the perceived quality of the same logic.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section class="roadmap-section">
-      <div>
-        <p class="eyebrow">Roadmap</p>
-        <h2>Where the game could go next.</h2>
-      </div>
-      <div class="roadmap-list">
-        <span>More UMBC locations</span>
-        <span>Expanded character paths</span>
-        <span>Leaderboard mode</span>
-        <span>More semester endings</span>
-        <span>Audio and arcade effects</span>
-        <span>Student feedback testing</span>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>Jason Binong</span>
-    <span>15 Weeks at UMBC case study</span>
-  </footer>
-</body>
-</html>
+<body style="--accent:#ffcb50">
+<nav><a href="./">◀ BINONG ARCADE</a><span>Jason Binong / Case study</span></nav>
+<main>
+<header>
+<div><small>01 / GAME DESIGN</small>
+<h1>15 Weeks at UMBC</h1>
+<p>What would you sacrifice to keep your grades up? I turned a semester at UMBC into a browser game where even getting enough sleep has a cost.</p>
+<div class="links"><a href="15-Weeks-At-UMBC/">▶ Play the game</a><a href="https://github.com/jasonbinong/15-Weeks-At-UMBC">View code ↗</a></div></div>
+<img src="assets/umbc-game-thumbnail-pixel.png" alt="15 Weeks at UMBC project preview">
+</header>
+<section>
+<small>DECISION BREAKDOWN</small>
+<h2>Week 2 • Morning Grind</h2>
+<p>You stayed up late and have an early class. Here’s how I scored each choice before any student-specific events or other consequences.</p>
+<div class="grid">
+<div><h3>Go to class anyway</h3><p>Grades +8 · Health −5 · Food −2 · Stress +3</p></div>
+<div><h3>Sleep in and review later</h3><p>Health +9 · Grades −6 · Stress −4</p></div>
+<div><h3>Ask a classmate for notes</h3><p>Grades +4 · Support +5 · Food +2 · Money −1</p></div>
+</div>
+</section>
+<article>
+<div><small>BEHIND THE BUILD</small><h2>How do you make a second playthrough feel different?</h2></div>
+<div><p>I adapted my Java and Processing game for the web using JavaScript. Each week pairs a campus scene with three choices. Each choice changes a subset of seven stats, so I can adjust a decision without rewriting the game loop.</p><p>Six student paths change the starting conditions and add events. In week 11, an honors student gains three grade points but loses five health points and takes on seven more stress points. Try that week as a commuter and compare the results. Browser storage lets you resume a run between classes.</p></div>
+</article>
+</main>
+<footer><a href="./">← All projects</a><a href="beyond-apply-case-study.html">Next study · Beyond Apply →</a></footer>
+</body></html>

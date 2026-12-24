@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond Apply | Case study by Jason Binong</title>
+<meta name="description" content="When I search for internships, the hardest part is deciding which openings deserve a closer look. I built Beyond Apply to compare roles, spot skill gaps and track applications in one place.">
+<meta property="og:image" content="https://jasonbinong.github.io/assets/beyond-apply.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&amp;family=Space+Grotesk:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="studies.css">
+</head>
+<body style="--accent:#beb1ff">
+<nav><a href="./">◀ BINONG ARCADE</a><span>Jason Binong / Case study</span></nav>
+<main>
+<header>
+<div><small>03 / SOFTWARE ENGINEERING</small>
+<h1>Beyond Apply</h1>
+<p>When I search for internships, the hardest part is deciding which openings deserve a closer look. I built Beyond Apply to compare roles, spot skill gaps and track applications in one place.</p>
+<div class="links"><a href="beyond-apply/">Open Beyond Apply ↗</a><a href="https://github.com/jasonbinong/Nexus-AI">View code ↗</a></div></div>
+<img src="assets/beyond-apply.png" alt="Beyond Apply project preview">
+</header>
+<section>
+<small>PRODUCT WALKTHROUGH</small>
+<h2>From a Python search to a shortlist</h2>
+<p>Try this path with a skill you already use. Python is a good starting point.</p>
+<div class="grid">
+<div><h3>01  Find openings</h3><p>In Intelligence, select Internships and filter by Python. Open a posting to see what the employer asks for.</p></div>
+<div><h3>02  Compare roles</h3><p>Choose Find similar roles. Look for skills that keep coming up across different employers.</p></div>
+<div><h3>03  Plan the next step</h3><p>Save a role to Applications or turn a missing skill into a weekly goal in Growth.</p></div>
+</div>
+</section>
+<article>
+<div><small>BEHIND THE BUILD</small><h2>What happens when job boards go offline?</h2></div>
+<div><p>I built a Python and SQLite catalog around public employer feeds, including Greenhouse and Lever. The refresh process merges duplicate listings by URL or by matching employer, title and location. If fewer than 75% of sources respond, it keeps the previous export. That protects the search results during an outage, but older listings can linger.</p><p>The JavaScript interface uses keyword overlap to help compare roles. A match tells you which terms appear in your résumé. It can’t measure proficiency or predict an interview. Check the timestamp and confirm the opening on the employer’s site before applying.</p></div>
+</article>
+</main>
+<footer><a href="./">← All projects</a><a href="umbc-game-case-study.html">Next study · 15 Weeks at UMBC →</a></footer>
+</body></html>
