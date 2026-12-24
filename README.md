@@ -14,7 +14,7 @@ Can a model beat the simple strategy of carrying last year's player value forwar
 
 Search employer postings, compare similar openings and track applications. The catalog pulls from public job boards. The app compares job titles and skills using TF-IDF and cosine similarity.
 
-[Explore jobs](https://jasonbinong.github.io/beyond-apply/) · [Case study](https://jasonbinong.github.io/beyond-apply-case-study.html) · [Source](https://github.com/jasonbinong/Nexus-AI)
+[Explore jobs](https://jasonbinong.github.io/beyond-apply/) · [Case study](https://jasonbinong.github.io/beyond-apply-case-study.html) · [Source](https://github.com/jasonbinong/beyond-apply)
 
 ## 15 Weeks at UMBC · Game development
 
