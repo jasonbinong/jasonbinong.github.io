@@ -27,11 +27,9 @@ LEFT JOIN prices n ON n.player_id=s.player_id AND n.y=s.y+1
 WHERE years between 18 and 25 AND v.price>0
 AND p.sub_position in ('Centre-Forward','Left Winger','Right Winger','Second Striker','Attacking Midfield')
 ORDER BY s.y,s.player_id
-""").fetchall()
-data=[]
-for pid,y,m,g,a,l,name,r,age,cost,out in rows:
-    data.append(dict(id=pid,year=y,minutes=int(m),ga=round(90*(g+a)/m,3),league=l,name=name,role=r,age=age,cost=cost,out=out))
-assert len({(p['id'],p['year']) for p in data})==len(data)
+""").df()
+from evaluation import prepare
+data = prepare(rows)
 
 def features(p):
     return [np.log(p['cost']),p['age'],np.log(p['minutes']),p['ga']]+[
