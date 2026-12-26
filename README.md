@@ -1,5 +1,7 @@
 # Binong Arcade · Jason Binong
 
+[Architecture and decisions](#architecture-and-decisions)
+
 [![Project checks](https://github.com/jasonbinong/jasonbinong.github.io/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/jasonbinong/jasonbinong.github.io/actions/workflows/quality.yml)
 
 [![Open the portfolio](assets/binong-arcade-linkedin.png)](https://jasonbinong.github.io/)
@@ -36,3 +38,15 @@ node test-challenge.cjs
 ```
 
 [Résumé](assets/Jason-Binong-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/jason-binong-59195a391/)
+
+
+## Architecture and decisions
+
+```mermaid
+flowchart LR
+ A[Project selector] --> B[Live app]
+ A --> C[Case study]
+ A --> D[Source repository]
+```
+
+The arcade uses ordinary links for destinations and keyboard controls for switching projects. Static hosting keeps navigation independent of analytics. Only fixed event labels are counted when browser privacy settings allow it.

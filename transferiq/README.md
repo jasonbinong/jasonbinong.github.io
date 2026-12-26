@@ -1,5 +1,7 @@
 # TransferIQ
 
+[Architecture and decisions](#architecture-and-decisions)
+
 [Model evaluation and pandas pipeline](EVALUATION.md) · [Validation tests](test_evaluation.py)
 [Scouting study](https://jasonbinong.github.io/transferiq/) · [Player directory](https://jasonbinong.github.io/transferiq/directory.html#directory) · [Tableau Public](https://public.tableau.com/app/profile/jason.binong/viz/TransferIQ-EuropeanFootballScoutingBoard/ScoutingBoard) · [Data source](https://github.com/dcaribou/transfermarkt-datasets)
 
@@ -60,3 +62,16 @@ The same training rows and standardized predictors feed Ridge, Random Forest (15
 ## Beat the Market
 
 [Play a historical window](https://jasonbinong.github.io/transferiq/challenge.html). Choose three attackers within €50m. The opponent evaluates every affordable trio for maximum projected euro gain. The winner has the higher observed valuation plus unspent cash after one year. Only players with recorded follow-ups qualify, so selection bias applies. Outcomes are hidden in the interface but available in the public study data. Run node test-challenge.cjs with Node 24 to check eligibility, budget enforcement, outcome independence of model picks, scoring and replay.
+
+## Architecture and decisions
+
+```mermaid
+flowchart LR
+ A[DuckDB snapshots] --> B[June cohorts] --> C[Rolling tests] --> D[Forecasts and SHAP] --> E[Browser dashboard]
+```
+
+[Explore the model audit](https://jasonbinong.github.io/transferiq/explain.html). Each window fits the training data independently. Interventional linear SHAP explains log growth, while permutation measures sensitivity in euros. Missing valuations are excluded from scoring.
+
+### Local scenario API
+
+Use Python 3.12 and run `pip install fastapi uvicorn httpx`, then `python -m unittest test_shap test_api` and `uvicorn predict_api:app --host 127.0.0.1`. Open /docs for inputs. POST /predict scores hypothetical inputs with June 2025 parameters. It does not fetch current valuations. Keep it local until hosting, request limits and monitoring are configured.

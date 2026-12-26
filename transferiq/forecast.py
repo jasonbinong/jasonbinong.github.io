@@ -37,6 +37,8 @@ def features(p):
 
 from sklearn.ensemble import RandomForestRegressor
 from xgboost import XGBRegressor
+from shap_ridge import export
+explanations={}
 reports={}
 groups={'Starting value':[0], 'Age':[1], 'Minutes':[2], 'G+A per 90':[3], 'League':list(range(4,9)), 'Position':list(range(9,14))}
 rng=np.random.default_rng(17)
@@ -52,6 +54,7 @@ for y in range(2022,2026):
     boost=XGBRegressor(n_estimators=90,max_depth=3,learning_rate=.04,random_state=17,n_jobs=2).fit(X,target)
     models={'forecast':lambda z:z@beta+target.mean(),'forest':forest.predict,'boost':boost.predict}
     Z=(np.array(list(map(features,test)))-mu)/sd
+    explanations[y]=export(X,Z,beta,target,groups,mu,sd)
     prices=np.array([p['cost'] for p in test])
     actual=np.array([p['out'] for p in test],dtype=float)
     ok=np.isfinite(actual)
@@ -76,3 +79,5 @@ for y in range(2022,2026):
                     metrics=metrics,importance=importance,players=test)
     print(y,metrics)
 (root/'forecasts.json').write_text(json.dumps(reports,allow_nan=False,separators=(',',':')),encoding='utf8')
+
+(root/'shap.json').write_text(json.dumps(explanations,separators=(',',':'),allow_nan=False))
