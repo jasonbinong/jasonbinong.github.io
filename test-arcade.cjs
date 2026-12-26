@@ -36,6 +36,12 @@ async function run(){
    }
    await page.goto('http://127.0.0.1:8080/transferiq/explain.html')
    await page.waitForSelector('#effects .row',{timeout:5000})
+   const first=await page.innerText('#estimate')
+   assert.match(first,/One-year estimate .*13\.64m/)
+   await page.fill('#scenario input[name=minutes]','2500')
+   await page.click('#calculate')
+   assert.notEqual(await page.innerText('#estimate'),first)
+   assert.equal(await page.locator('#scenarioBars .row').count(),6)
    for(const year of ['2022','2023','2024','2025']){
     await page.selectOption('#year',year)
     await page.selectOption('#player',{index:1})

@@ -1,13 +1,30 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Model audit | TransferIQ</title><style>
 *{box-sizing:border-box}body{margin:auto;padding:32px 5%;max-width:1050px;background:#101916;color:#f6faf3;font:16px/1.55 system-ui}a,small{color:#c5fd79}h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.055em;line-height:1.05}article{padding:clamp(14px,3vw,32px);margin:22px 0;border:1px solid #345548;border-radius:20px;background:#182923}h2{margin:0 0 16px;letter-spacing:-.04em}select{font:inherit;color:inherit;background:#101916;padding:10px;border:1px solid #709280;border-radius:8px;max-width:100%}p{max-width:75ch;color:#c5d6ce}.row{display:grid;grid-template-columns:30% 1fr 25%;align-items:center;gap:6px;padding:7px 0;font-size:clamp(13px,2vw,16px)}b{text-align:right;font-variant-numeric:tabular-nums}.track{background:#32483f;border-radius:5px}i{display:block;border-radius:5px;height:14px;background:#bcf978}i.neg{background:#ffab86}.split{background:linear-gradient(90deg,#32483f 49.6%,#fff 50%,#32483f 50.4%)}
+#scenario{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+#scenario :is(select,input,button){display:block;width:100%;box-sizing:border-box;padding:12px;font:inherit;border:1px solid #709280;border-radius:8px;background:#101916;color:#fff}
+#scenario button{background:#c5fd79;color:#101916;font-weight:700;cursor:pointer;align-self:end}
+#estimate{font-size:1.2rem;color:#c5fd79} :focus-visible{outline:3px solid #c5fd79;outline-offset:3px}
 </style><a href="./">← TransferIQ</a><main><h1>What moves a valuation?</h1>
 <label>Forecast window <select id="year" disabled></select></label>
 <article><small>01 / HELD-OUT RESULTS</small><h2>Mean absolute error</h2><p id="summary" role="status">Loading forecasts…</p><div id="scores"></div></article>
 <article><small>02 / RIDGE · LINEAR SHAP</small><h2>Inside a prediction</h2><label>Player <select id="player" disabled></select></label><p id="result" aria-live="polite"></p><div id="effects"></div><p>Orange moves the prediction down, green moves it up. Each bar shows the percentage change from one factor alone. Multiply the factors together to recover the forecast.</p></article>
 <article><small>03 / GLOBAL IMPORTANCE</small><h2>Which inputs matter most?</h2><label>Measure <select id="metric"><option value="shap">Ridge · mean absolute SHAP</option><option value="forecast">Ridge · permutation</option><option value="forest">Random forest · permutation</option><option value="boost">XGBoost · permutation</option></select></label><p id="note"></p><div id="features"></div></article>
+<article id="simulate"><small>04 / SCENARIO LAB · JUNE 2025 RIDGE</small>
+<h2>What if a player gets more minutes?</h2>
+<p>Try a hypothetical attacker. Change one input at a time to see how this historical model would estimate their value a year later. The inputs stay on this device. This is a model exercise, not a current price or a causal estimate.</p>
+<form id="scenario">
+<label>Starting value (€m)<input name="cost" type="number" min="0.001" max="300" step="0.001" required value="10"></label>
+<label>Age<input name="age" type="number" min="18" max="25" required value="22"></label>
+<label>Minutes<input name="minutes" type="number" min="900" max="5000" required value="1800"></label>
+<label>Goals + assists per 90<input name="ga" type="number" min="0" max="5" step="0.001" required value="0.5"></label>
+<label>League<select name="league"><option value="GB1">Premier League</option><option value="ES1">La Liga</option><option value="L1">Bundesliga</option><option value="IT1">Serie A</option><option value="FR1">Ligue 1</option></select></label>
+<label>Position<select name="role"><option>Centre-Forward</option><option>Left Winger</option><option>Right Winger</option><option>Second Striker</option><option>Attacking Midfield</option></select></label>
+<button id="calculate" disabled>Estimate value →</button>
+</form><p role="status" id="estimate"></p><div id="scenarioBars"></div>
+<p>Bars show each input’s individual multiplier as a percentage relative to the model reference. Large or unusual inputs may be outside the training distribution.</p></article>
 <h2 id="method">How the study works</h2>
 <p>Each June, select attackers and attacking midfielders aged 18–25 with at least 900 minutes in the five major European leagues. Use the latest December–May valuation and pre-June appearances. Train on earlier cohorts with known outcomes, standardizing inputs on training data alone. Forecast the next year’s log value ratio, then transform back to euros.</p>
 <p>All four methods are scored on the same observed outcomes. Missing follow-ups can bias results. Players may recur across years, and recorded positions may reflect later changes. Estimates describe market valuations, not actual fees.</p>
 <p>For Ridge, each interventional SHAP value equals the fitted coefficient times the standardized input’s deviation from its training mean. Combine league and position indicators within each group. The reference is the mean training log growth applied to the selected starting value. Correlated inputs can share information. These explanations describe model behavior, not causation.</p>
-<p>Permutation tests shuffle one group ten times within a window and measure the change in error. Negative values mean shuffling helped on average. Small differences can reflect sampling noise.</p><a href="accuracy.csv">Download scored observations</a></main><script src="explain.js"></script></html>
+<p>Permutation tests shuffle one group ten times within a window and measure the change in error. Negative values mean shuffling helped on average. Small differences can reflect sampling noise.</p><a href="accuracy.csv">Download scored observations</a></main><script src="explain.js?v=2"></script></html>

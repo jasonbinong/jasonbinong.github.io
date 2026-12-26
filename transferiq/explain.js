@@ -36,5 +36,23 @@ async function load(){
  }
  year.disabled=player.disabled=false
  year.onchange=()=>render(true);metric.onchange=player.onchange=()=>render(false);render(true)
+ const form=el('scenario'), frozen=shap['2025']
+ function simulate(event){
+  event?.preventDefault()
+  const data=Object.fromEntries(new FormData(form))
+  const x=[Math.log(+data.cost),+data.age,Math.log(+data.minutes),+data.ga,
+   ...['L1','FR1','IT1','GB1','ES1'].map(k=>Number(k===data.league)),
+   ...['Centre-Forward','Left Winger','Right Winger','Second Striker','Attacking Midfield'].map(k=>Number(k===data.role))]
+  const terms=x.map((v,i)=>(v-frozen.mean[i])*frozen.weights[i]/frozen.scale[i])
+  const sum=a=>a.reduce((v,w)=>v+w,0)
+  const parts=[...terms.slice(0,4),sum(terms.slice(4,9)),sum(terms.slice(9))]
+  const value=data.cost*Math.exp(frozen.base+sum(parts))
+  el('estimate').textContent='Reference '+eur(data.cost*Math.exp(frozen.base))+' · One-year estimate '+eur(value)+' · '+(value>=data.cost?'+':'')+((value/data.cost-1)*100).toFixed(1)+'% from start'
+  chart('scenarioBars',Object.fromEntries(Object.keys(frozen.effects).map((k,i)=>[k,100*Math.expm1(parts[i])])),x=>(x>0?'+':'')+x.toFixed(1)+'%',true)
+ }
+ el('calculate').disabled=false
+ form.addEventListener('submit',simulate)
+ form.addEventListener('input',()=>{el('estimate').textContent='Estimate again to apply changes.';el('scenarioBars').replaceChildren()})
+ simulate()
 }
 load().catch(()=>el('summary').textContent='Could not load model data. Refresh to retry.')
