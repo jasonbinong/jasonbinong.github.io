@@ -68,6 +68,16 @@ details{padding:14px 0;border-bottom:1px solid var(--edge)}summary{font-weight:b
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
 a:focus-visible,button:focus-visible{outline:3px solid #ffcf62;outline-offset:4px}
 @media(max-width:600px){.controls button,.choices button,nav a,.links a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}.links{flex-wrap:wrap}}
+#contact{width:420px;margin:auto;padding:clamp(19px,5vw,30px);background:linear-gradient(150deg,#302349,#151424 70%);box-shadow:0 6px #674573,0 24px 75px #050412aa}
+#contact h2{font-size:clamp(28px,6vw,36px);line-height:1.1;margin:12px 0 0;color:#fff7e1}
+#contact p{margin:10px 0 18px;color:var(--muted);line-height:1.5}
+#contact .close{position:absolute;top:10px;right:10px;width:44px;height:44px;font:26px Arial}
+#contact input{display:block;width:100%;padding:13px 4px;text-align:center;border:1px solid #685484;border-radius:6px;background:#100d20;color:white;font:16px 'Space Grotesk',Arial,sans-serif}
+#contact .btn{width:100%;margin-top:10px}
+#contact .links{display:flex;justify-content:space-evenly;gap:8px;flex-wrap:wrap;font-weight:600;color:#e1ccff}
+#contact .links a{padding:10px 0}
+#contact [role=status]{display:block;text-align:center;font-size:14px;color:var(--gold);margin-top:10px;min-height:18px}
+body:has(#contact[open]){overflow:hidden}
 </style><body><a href="#work" class="skip">Skip to projects</a>
 <div aria-hidden="true" class="skyfx"><i style="left:0%;top:0%;animation-delay:-0s"></i><i style="left:37%;top:23%;animation-delay:-0.5s"></i><i style="left:74%;top:46%;animation-delay:-1s"></i><i style="left:11%;top:15%;animation-delay:-1.5s"></i><i style="left:48%;top:38%;animation-delay:-2s"></i><i style="left:85%;top:7%;animation-delay:-2.5s"></i><i style="left:22%;top:30%;animation-delay:-3s"></i><i style="left:59%;top:53%;animation-delay:-3.5s"></i><i style="left:96%;top:22%;animation-delay:-4s"></i><i style="left:33%;top:45%;animation-delay:-4.5s"></i><i style="left:70%;top:14%;animation-delay:-5s"></i><i style="left:7%;top:37%;animation-delay:-0s"></i><i style="left:44%;top:6%;animation-delay:-0.5s"></i><i style="left:81%;top:29%;animation-delay:-1s"></i><i style="left:18%;top:52%;animation-delay:-1.5s"></i><i style="left:55%;top:21%;animation-delay:-2s"></i><i style="left:92%;top:44%;animation-delay:-2.5s"></i><i style="left:29%;top:13%;animation-delay:-3s"></i><i style="left:66%;top:36%;animation-delay:-3.5s"></i><i style="left:3%;top:5%;animation-delay:-4s"></i><i style="left:40%;top:28%;animation-delay:-4.5s"></i><i style="left:77%;top:51%;animation-delay:-5s"></i><i style="left:14%;top:20%;animation-delay:-0s"></i><i style="left:51%;top:43%;animation-delay:-0.5s"></i><i style="left:88%;top:12%;animation-delay:-1s"></i><i style="left:25%;top:35%;animation-delay:-1.5s"></i><i style="left:62%;top:4%;animation-delay:-2s"></i><i style="left:99%;top:27%;animation-delay:-2.5s"></i><i style="left:36%;top:50%;animation-delay:-3s"></i><i style="left:73%;top:19%;animation-delay:-3.5s"></i><i style="left:10%;top:42%;animation-delay:-4s"></i><i style="left:47%;top:11%;animation-delay:-4.5s"></i><i style="left:84%;top:34%;animation-delay:-5s"></i><i style="left:21%;top:3%;animation-delay:-0s"></i><i style="left:58%;top:26%;animation-delay:-0.5s"></i><i style="left:95%;top:49%;animation-delay:-1s"></i><i style="left:32%;top:18%;animation-delay:-1.5s"></i><i style="left:69%;top:41%;animation-delay:-2s"></i><i style="left:6%;top:10%;animation-delay:-2.5s"></i><i style="left:43%;top:33%;animation-delay:-3s"></i><i style="left:80%;top:2%;animation-delay:-3.5s"></i><i style="left:17%;top:25%;animation-delay:-4s"></i></div><main>
 <header><a class="brand" href="#"><svg viewBox="0 0 36 30" fill="#ffca48" shape-rendering="crispEdges"><path d="M6 3h24v3h3v6h3v15h-9v-3h-3v-3H12v3H9v3H0V12h3V6h3Z"/><path fill="#171525" d="M9 9h3v3h3v3h-3v3H9v-3H6v-3h3zm13 5h4v4h-4zm5-5h4v4h-4z"/></svg>Jason Binong</a><nav><a href="#about">About</a><a class="desktop" href="#skills">Skills</a><a class="desktop" href="#work">Projects</a><a class="desktop" href="https://github.com/jasonbinong">GitHub ↗</a><a class="btn outline" href="https://jasonbinong.github.io/assets/Jason-Binong-Resume.pdf">Résumé ↓</a></nav></header>
@@ -88,6 +98,46 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffcf62;outline-offset:4p
 <details><summary>Software &amp; interaction design</summary><p>I adapted a Java and Processing simulation for the web in JavaScript. Players see how weekly choices affect grades, finances and health.</p><a href="umbc-game-case-study.html">Read the case study ↗</a></details></section>
 <section class="deck" id="experience"><div class="tag">Achievement vault</div><small>Experience</small><h2>AI Data Trainer Fellow</h2><p>At Handshake, I’ve evaluated 1,000+ AI outputs across code, text, images and video for accuracy and reasoning.</p><br><small>Community</small><p>As an Adobe Student Ambassador at UMBC, I help students discover creative tools. I’m also a member of ColorStack.</p><br><small>Certifications</small><ul><li>Google Data Analytics Professional Certificate</li><li>IBM Artificial Intelligence Fundamentals</li><li>Oracle Cloud Infrastructure 2025 Certified Foundations Associate</li></ul></section></div><footer><span>© Jason Binong · Binong Arcade</span><nav><a href="https://www.linkedin.com/in/jason-binong-59195a391/">LinkedIn ↗</a><a href="https://github.com/jasonbinong">GitHub ↗</a><a href="mailto:binongjason7@gmail.com">Email ↗</a></nav></footer><p style="color:var(--muted);font-size:13px">This site uses <a href="https://www.goatcounter.com/privacy">GoatCounter</a> for cookie-free traffic and click counts. Global Privacy Control and Do Not Track disable these counters.</p>
 </main>
+<dialog id="contact" aria-labelledby="contact-title">
+ <button class="close" aria-label="Close contact window">&times;</button>
+ <small>&#9733; Binong Arcade</small>
+ <h2 id="contact-title">Get in Touch</h2>
+ <p>Have an opportunity, a question, or an idea? Let's connect.</p>
+ <input aria-label="Email address" readonly value="binongjason7@gmail.com">
+ <button class="btn" autofocus>Copy Email</button>
+ <span role="status"></span>
+ <div class="links"><a href="mailto:binongjason7@gmail.com">Send Email</a><a href="https://www.linkedin.com/in/jason-binong-59195a391/">LinkedIn &#8599;</a></div>
+</dialog>
+<script>
+{
+ const panel=document.getElementById('contact')
+ const address=panel.querySelector('input'), notice=panel.querySelector('[role=status]')
+ if(panel.showModal)document.querySelectorAll('main a[href^="mailto:"]').forEach(link=>{
+  link.setAttribute('aria-haspopup','dialog')
+  link.addEventListener('click',event=>{
+   event.preventDefault()
+   notice.textContent=''
+   panel.showModal()
+  })
+ })
+ panel.querySelector('.close').onclick=()=>panel.close()
+ panel.onclick=event=>{
+  if(event.target!==panel)return
+  const rect=panel.getBoundingClientRect()
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)panel.close()
+ }
+ panel.querySelector('.btn').onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(address.value)
+   notice.textContent='Email copied!'
+  }catch{
+   address.focus()
+   address.select()
+   notice.textContent='Address selected. Use Copy to finish.'
+  }
+ }
+}
+</script>
 <script>
 const $=s=>document.getElementById(s),buttons=[...document.querySelectorAll('.choices button')]
 const games=[
