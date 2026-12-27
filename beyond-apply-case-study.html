@@ -33,6 +33,10 @@
 <div><small>BEHIND THE BUILD</small><h2>What happens when job boards go offline?</h2></div>
 <div><p>I built a Python and SQLite catalog around public employer feeds, including Greenhouse and Lever. The refresh process merges duplicate listings by URL or by matching employer, title and location. If fewer than 75% of sources respond, it keeps the previous export. That protects the search results during an outage, but older listings can linger.</p><p>Workspace edits stay local by default. Signed-in users can enable automatic backups for the session. A revision check pauses uploads if another device has changed the cloud copy.</p><p>The JavaScript interface uses keyword overlap to help compare roles. A match tells you which terms appear in your résumé. It can’t measure proficiency or predict an interview. Check the timestamp and confirm the opening on the employer’s site before applying.</p></div>
 </article>
+<article>
+<div><small>AI EVALUATION</small><h2>Can the coach back up its advice?</h2></div>
+<div><p>In testing, a model turned a simple SQL report into a claim about complex analysis. I changed its job to selecting excerpts. The app checks each source ID and full quotation against the posting or resume before showing practice questions. It hides unsupported lines and reports the match rate for each response.</p><p>Fourteen synthetic cases cover altered numbers, invented skills, missing citations and other errors. A matching quote confirms what the source says. It cannot establish proficiency.</p><a href="https://github.com/jasonbinong/beyond-apply/blob/main/test-coach.cjs">View the checks</a></div>
+</article>
 </main>
 <footer><a href="./">← All projects</a><a href="umbc-game-case-study.html">Next study · 15 Weeks at UMBC →</a></footer>
 </body></html>

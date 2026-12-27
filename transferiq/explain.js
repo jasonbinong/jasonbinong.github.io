@@ -37,7 +37,10 @@ async function load(){
  year.disabled=player.disabled=false
  year.onchange=()=>render(true);metric.onchange=player.onchange=()=>render(false);render(true)
  const form=el('scenario'), frozen=shap['2025']
- function simulate(event){
+ let revision=0, request
+ async function simulate(event){
+  const current=++revision
+  request?.abort()
   event?.preventDefault()
   const data=Object.fromEntries(new FormData(form))
   const x=[Math.log(+data.cost),+data.age,Math.log(+data.minutes),+data.ga,
@@ -46,13 +49,40 @@ async function load(){
   const terms=x.map((v,i)=>(v-frozen.mean[i])*frozen.weights[i]/frozen.scale[i])
   const sum=a=>a.reduce((v,w)=>v+w,0)
   const parts=[...terms.slice(0,4),sum(terms.slice(4,9)),sum(terms.slice(9))]
-  const value=data.cost*Math.exp(frozen.base+sum(parts))
-  el('estimate').textContent='Reference '+eur(data.cost*Math.exp(frozen.base))+' · One-year estimate '+eur(value)+' · '+(value>=data.cost?'+':'')+((value/data.cost-1)*100).toFixed(1)+'% from start'
+  let value=data.cost*Math.exp(frozen.base+sum(parts))
+  let source='Browser preview'
+  const keys=Object.keys(frozen.effects)
+  if(event){
+   el('estimate').textContent='Checking cloud forecast...'
+   el('scenarioBars').replaceChildren()
+   const controller=request=new AbortController()
+   const timer=setTimeout(()=>controller.abort(),4000)
+   try{
+    const response=await fetch('https://transferiq-api-0y33.onrender.com/predict',{
+     method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,
+     headers:{'Content-Type':'application/json'},body:JSON.stringify(data)
+    })
+    if(!response.ok)throw Error()
+    const result=await response.json()
+    const matches=(a,b,tolerance)=>Number.isFinite(a)&&Math.abs(a-b)<=tolerance
+    if(result.model_year!==2025 || !matches(result.forecast_eur_m,value,0.000501)
+       || !matches(result.base_log_growth,frozen.base,1e-8)
+       || !keys.every((k,i)=>matches(result.shap_log_growth[k],parts[i],1e-8)))throw Error()
+    value=result.forecast_eur_m
+    keys.forEach((k,i)=>parts[i]=result.shap_log_growth[k])
+    source='Cloud (Render)'
+   }catch{
+    source='Browser fallback'
+    value=Math.round(value*1000)/1000
+   }finally{clearTimeout(timer)}
+   if(current!==revision)return
+  }
+  el('estimate').textContent=source+' · Reference '+eur(data.cost*Math.exp(frozen.base))+' · One-year estimate '+eur(value)+' · '+(value>=data.cost?'+':'')+((value/data.cost-1)*100).toFixed(1)+'% from start'
   chart('scenarioBars',Object.fromEntries(Object.keys(frozen.effects).map((k,i)=>[k,100*Math.expm1(parts[i])])),x=>(x>0?'+':'')+x.toFixed(1)+'%',true)
  }
  el('calculate').disabled=false
  form.addEventListener('submit',simulate)
- form.addEventListener('input',()=>{el('estimate').textContent='Estimate again to apply changes.';el('scenarioBars').replaceChildren()})
+ form.addEventListener('input',()=>{revision++;request?.abort();el('estimate').textContent='Estimate again to apply changes.';el('scenarioBars').replaceChildren()})
  simulate()
 }
 load().catch(()=>el('summary').textContent='Could not load model data. Refresh to retry.')

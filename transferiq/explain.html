@@ -12,7 +12,7 @@
 <article><small>03 / GLOBAL IMPORTANCE</small><h2>Which inputs matter most?</h2><label>Measure <select id="metric"><option value="shap">Ridge · mean absolute SHAP</option><option value="forecast">Ridge · permutation</option><option value="forest">Random forest · permutation</option><option value="boost">XGBoost · permutation</option></select></label><p id="note"></p><div id="features"></div></article>
 <article id="simulate"><small>04 / SCENARIO LAB · JUNE 2025 RIDGE</small>
 <h2>What if a player gets more minutes?</h2>
-<p>Try a hypothetical attacker. Change one input at a time to see how this historical model would estimate their value a year later. The inputs stay on this device. This is a model exercise, not a current price or a causal estimate.</p>
+<p>Try a hypothetical attacker. Change one input at a time to see how this historical model would estimate their value a year later. Submitting sends these six inputs to the TransferIQ API on Render. If it takes over four seconds, your browser calculates the estimate. This is a model exercise, not a current price or a causal estimate.</p>
 <form id="scenario">
 <label>Starting value (€m)<input name="cost" type="number" min="0.001" max="300" step="0.001" required value="10"></label>
 <label>Age<input name="age" type="number" min="18" max="25" required value="22"></label>
@@ -27,4 +27,4 @@
 <p>Each June, select attackers and attacking midfielders aged 18–25 with at least 900 minutes in the five major European leagues. Use the latest December–May valuation and pre-June appearances. Train on earlier cohorts with known outcomes, standardizing inputs on training data alone. Forecast the next year’s log value ratio, then transform back to euros.</p>
 <p>All four methods are scored on the same observed outcomes. Missing follow-ups can bias results. Players may recur across years, and recorded positions may reflect later changes. Estimates describe market valuations, not actual fees.</p>
 <p>For Ridge, each interventional SHAP value equals the fitted coefficient times the standardized input’s deviation from its training mean. Combine league and position indicators within each group. The reference is the mean training log growth applied to the selected starting value. Correlated inputs can share information. These explanations describe model behavior, not causation.</p>
-<p>Permutation tests shuffle one group ten times within a window and measure the change in error. Negative values mean shuffling helped on average. Small differences can reflect sampling noise.</p><a href="accuracy.csv">Download scored observations</a></main><script src="explain.js?v=2"></script></html>
+<p>Permutation tests shuffle one group ten times within a window and measure the change in error. Negative values mean shuffling helped on average. Small differences can reflect sampling noise.</p><a href="accuracy.csv">Download scored observations</a></main><script src="explain.js?v=3"></script></html>
