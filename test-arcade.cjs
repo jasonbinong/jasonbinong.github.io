@@ -40,6 +40,8 @@ async function run(){
    assert.match(first,/One-year estimate .*13\.64m/)
    await page.fill('#scenario input[name=minutes]','2500')
    await page.click('#calculate')
+   // The cloud request can take four seconds before the local fallback renders.
+   await page.waitForSelector('#scenarioBars .row',{timeout:10000})
    assert.notEqual(await page.innerText('#estimate'),first)
    assert.equal(await page.locator('#scenarioBars .row').count(),6)
    for(const year of ['2022','2023','2024','2025']){
