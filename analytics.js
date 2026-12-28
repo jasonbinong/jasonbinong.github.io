@@ -1,10 +1,32 @@
 (() => {
+  const key = 'binongarcade.analytics.off'
+  if (location.hash === '#noanalytics' || location.hash === '#restoreanalytics') {
+    const off = location.hash === '#noanalytics'
+    let message
+    try {
+      if (off) localStorage.setItem(key, '1')
+      else localStorage.removeItem(key)
+      message = off ? 'Portfolio analytics off in this browser.' : 'Portfolio analytics preference reset.'
+    } catch {
+      message = 'Analytics skipped this time. Browser storage unavailable.'
+    }
+    const notice = document.createElement('button')
+    notice.textContent = message + '  ×'
+    notice.style.cssText = 'position:fixed;top:12px;left:12px;max-width:90vw;z-index:99999;background:#211842;color:white;padding:14px;border:1px solid gold;border-radius:10px'
+    notice.onclick = () => notice.remove()
+    document.body.append(notice)
+    return
+  }
+  function optedOut() {
+    try { return localStorage.getItem(key) === '1' } catch { return true }
+  }
   const site = document.currentScript.dataset.site
   if (!site || location.hostname !== 'jasonbinong.github.io' ||
       navigator.globalPrivacyControl || navigator.doNotTrack === '1') return
 
   // Only send fixed labels. Never include URL parameters, link text or form values.
   function count(label) {
+    if (optedOut()) return
     const url = new URL('https://' + site + '.goatcounter.com/count')
     url.searchParams.set('p', '/' + label)
     fetch(url, {mode:'no-cors', credentials:'omit', referrerPolicy:'no-referrer',
