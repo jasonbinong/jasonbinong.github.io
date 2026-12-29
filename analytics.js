@@ -21,7 +21,7 @@
     try { return localStorage.getItem(key) === '1' } catch { return true }
   }
   const site = document.currentScript.dataset.site
-  if (!site || location.hostname !== 'jasonbinong.github.io' ||
+  if (!site || !['jasonbinong.github.io','jasonbinong.dev','www.jasonbinong.dev'].includes(location.hostname) ||
       navigator.globalPrivacyControl || navigator.doNotTrack === '1') return
 
   // Only send fixed labels. Never include URL parameters, link text or form values.

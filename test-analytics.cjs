@@ -1,10 +1,10 @@
 const assert = require('node:assert/strict')
 const vm = require('node:vm')
 const source = require('node:fs').readFileSync('analytics.js','utf8')
-function simulate(site, preferences = {}, hash = '', storage = new Map()){
+function simulate(site, preferences = {}, hash = '', storage = new Map(), origin = 'https://jasonbinong.dev'){
   const sent = [], listeners = {}
   let timer
-  const origin = 'https://jasonbinong.github.io'
+
   vm.runInNewContext(source, {
     URL, navigator: preferences, location: new URL(origin+'/?private=ignored'+hash),
     localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
@@ -40,4 +40,5 @@ assert.equal(simulate('example',{},'',storage).length,5)
 assert.deepEqual(simulate('example',{doNotTrack:'1'}),[])
 assert.deepEqual(simulate('example',{globalPrivacyControl:true}),[])
 assert.deepEqual(simulate('example'),['/portfolio','/launch/transferiq','/click/resume','/study/transferiq','/engagement/30-seconds'])
+assert.deepEqual(simulate('example',{},'',new Map(),'https://example.net'),[])
 console.log('Analytics labels and privacy checks passed')
