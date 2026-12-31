@@ -25,10 +25,22 @@
       navigator.globalPrivacyControl || navigator.doNotTrack === '1') return
 
   // Only send fixed labels. Never include URL parameters, link text or form values.
+  const sources = {github: 'github.com', linkedin: 'linkedin.com', handshake: 'joinhandshake.com', agensi: 'agensi.io'}
+  function referral() {
+    const tag = new URL(location.href).searchParams.get('src')
+    if (Object.hasOwn(sources, tag)) return sources[tag]
+    if (!document.referrer) return
+    try {
+      const host = new URL(document.referrer).hostname
+      return Object.values(sources).find(domain => host === domain || host.endsWith('.' + domain))
+    } catch { return }
+  }
+  const source = referral()
   function count(label) {
     if (optedOut()) return
     const url = new URL('https://' + site + '.goatcounter.com/count')
     url.searchParams.set('p', '/' + label)
+    if (source && label === 'portfolio') url.searchParams.set('r', 'https://' + source + '/')
     fetch(url, {mode:'no-cors', credentials:'omit', referrerPolicy:'no-referrer',
       cache:'no-store', keepalive:true}).catch(() => {})
   }
